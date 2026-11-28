@@ -11,6 +11,8 @@ import 'package:PiliPlus/common/widgets/route_aware_mixin.dart';
 import 'package:PiliPlus/models/common/nav_bar_config.dart';
 import 'package:PiliPlus/pages/home/view.dart';
 import 'package:PiliPlus/pages/main/controller.dart';
+import 'package:PiliPlus/pages/main/tv_destination.dart';
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/plugin/pl_player/controller.dart';
 import 'package:PiliPlus/plugin/pl_player/models/play_status.dart';
 import 'package:PiliPlus/utils/android/android_helper.dart';
@@ -85,7 +87,9 @@ class _MainAppState extends PopScopeState<MainApp>
         windowManager.setBrightness(brightness);
       }
     }
-    if (!_mainController.useSideBar) {
+    if (TvNavigation.enabledOf(context)) {
+      _mainController.useBottomNav = false;
+    } else if (!_mainController.useSideBar) {
       _mainController.useBottomNav = MediaQuery.sizeOf(context).isPortrait;
     }
   }
@@ -273,8 +277,10 @@ class _MainAppState extends PopScopeState<MainApp>
     final route = ModalRoute.of(context);
     if (didPop || route?.isCurrent != true || route?.isFirst != true) return;
     if (PlatformUtils.isTV) {
-      if (_mainController.selectedIndex.value != 0) {
-        _mainController.setIndex(0);
+      final home = _mainController.navigationBars.indexOf(NavigationBarType.home);
+      final rootTab = home < 0 ? 0 : home;
+      if (_mainController.selectedIndex.value != rootTab) {
+        _mainController.setIndex(rootTab);
         return;
       }
       final now = DateTime.now();
@@ -390,7 +396,7 @@ class _MainAppState extends PopScopeState<MainApp>
 
   Widget _sideBar() {
     if (_mainController.navigationBars.length > 1) {
-      if (context.isTablet && _mainController.optTabletNav) {
+      if (!PlatformUtils.isTV && context.isTablet && _mainController.optTabletNav) {
         return Padding(
           padding: const .only(top: 25),
           child: MediaQuery.removePadding(
@@ -432,7 +438,10 @@ class _MainAppState extends PopScopeState<MainApp>
         () => NavigationRail(
           groupAlignment: 0.5,
           labelType: .selected,
-          leading: userAndSearchVertical(),
+          scrollable: PlatformUtils.isTV,
+          leading: PlatformUtils.isTV ? null : userAndSearchVertical(),
+          trailing: PlatformUtils.isTV ? userAndSearchVertical() : null,
+          trailingAtBottom: !PlatformUtils.isTV,
           backgroundColor: Colors.transparent,
           onDestinationSelected: _mainController.setIndex,
           selectedIndex: _mainController.selectedIndex.value,
@@ -458,18 +467,30 @@ class _MainAppState extends PopScopeState<MainApp>
   @override
   Widget build(BuildContext context) {
     Widget child;
+    final tv = TvNavigation.enabledOf(context);
+    final pages = [
+      for (final (index, destination) in _mainController.navigationBars.indexed)
+        if (tv)
+          Obx(() => TvDestination(
+            selected: _mainController.selectedIndex.value == index,
+            afterSwitch: _mainController.hasSwitchedDestination,
+            child: destination.page,
+          ))
+        else
+          destination.page,
+    ];
     if (_mainController.mainTabBarView) {
       child = TabBarView(
         controller: _mainController.controller,
         physics: const NeverScrollableScrollPhysics(),
         scrollDirection: _mainController.useBottomNav ? .horizontal : .vertical,
-        children: _mainController.navigationBars.map((i) => i.page).toList(),
+        children: pages,
       );
     } else {
       child = PageView(
         controller: _mainController.controller,
         physics: const NeverScrollableScrollPhysics(),
-        children: _mainController.navigationBars.map((i) => i.page).toList(),
+        children: pages,
       );
     }
 

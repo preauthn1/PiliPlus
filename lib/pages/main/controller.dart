@@ -37,6 +37,7 @@ class MainController extends GetxController
   bool useBottomNav = false;
   late dynamic controller;
   final RxInt selectedIndex = 0.obs;
+  bool hasSwitchedDestination = false;
 
   final RxInt dynCount = 0.obs;
   late DynamicBadgeMode dynamicBadgeMode;
@@ -233,7 +234,8 @@ class MainController extends GetxController
     }
     this.navigationBars = navigationBars;
     final defPage = Pref.defaultHomePage;
-    selectedIndex.value = navigationBars.indexOf(defPage);
+    final index = navigationBars.indexOf(defPage);
+    selectedIndex.value = index < 0 ? 0 : index;
   }
 
   void checkDefaultSearch([bool shouldCheck = false]) {
@@ -289,6 +291,7 @@ class MainController extends GetxController
 
     final currentNav = navigationBars[value];
     if (value != selectedIndex.value) {
+      hasSwitchedDestination = true;
       selectedIndex.value = value;
       if (mainTabBarView) {
         controller.animateTo(value);
