@@ -32,6 +32,7 @@ import 'package:PiliPlus/utils/global_data.dart';
 import 'package:PiliPlus/utils/image_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
@@ -150,6 +151,8 @@ class ImageGridView extends StatelessWidget {
     HapticFeedback.mediumImpact();
     final item = picArr[index];
     showMenu(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       position: PageUtils.menuPosition(offset),
       items: [
@@ -262,6 +265,19 @@ class ImageGridView extends StatelessWidget {
               onTap: onTap,
               child: child,
             );
+            if (PlatformUtils.isTV) {
+              final image = child;
+              child = Builder(builder: (itemContext) => TvGestureDetector(
+                onTap: onTap,
+                onLongPress: enableImgMenu ? () {
+                  final box = itemContext.findRenderObject() as RenderBox?;
+                  if (box != null && box.attached && box.hasSize) {
+                    _showMenu(context, index, box.localToGlobal(box.size.center(Offset.zero)));
+                  }
+                } : null,
+                child: image,
+              ));
+            }
             return LayoutId(id: index, child: child);
           });
         },

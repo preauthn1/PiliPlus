@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -30,7 +31,7 @@ class MemberCoinLikeItem extends StatelessWidget {
       aid: item.param,
     );
     return Card(
-      child: InkWell(
+      child: TvInkWell(
         onTap: () async {
           if (item.isPgc == true) {
             if (item.uri?.isNotEmpty == true) {
@@ -53,6 +54,7 @@ class MemberCoinLikeItem extends StatelessWidget {
             }
           }
         },
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         borderRadius: const .all(.circular(12)),

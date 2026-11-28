@@ -3,6 +3,8 @@ import 'dart:convert' show jsonDecode, utf8;
 import 'dart:io' show Platform, File;
 import 'dart:typed_data' show Uint8List;
 
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
@@ -924,7 +926,7 @@ class HeaderControlState extends State<HeaderControl>
                 SliverToBoxAdapter(
                   child: SizedBox(
                     height: 45,
-                    child: GestureDetector(
+                    child: TvGestureDetector(
                       onTap: () => SmartDialog.showToast(
                         '标灰画质需要bilibili会员（已是会员？请关闭无痕模式）；4k和杜比视界播放效果可能不佳',
                       ),
@@ -1165,7 +1167,7 @@ class HeaderControlState extends State<HeaderControl>
               const Expanded(child: Text('保存字幕')),
               const Text('格式: ', style: TextStyle(fontSize: 14)),
               Builder(
-                builder: (context) => PopupMenuButton<SubtitleFormat>(
+                builder: (context) => TvPopupMenuButton<SubtitleFormat>(
                   tooltip: '',
                   initialValue: format,
                   onSelected: (value) {
@@ -1583,6 +1585,9 @@ class HeaderControlState extends State<HeaderControl>
         return ListTile(
           dense: true,
           contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+          onTap: PlatformUtils.isTV
+              ? () => Utils.copyText(item.content.text)
+              : null,
           onLongPress: () => Utils.copyText(item.content.text),
           title: Text(
             item.content.text,

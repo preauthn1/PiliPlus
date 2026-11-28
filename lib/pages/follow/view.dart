@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -95,7 +97,7 @@ class _FollowPageState extends State<FollowPage> {
               icon: const Icon(Icons.search_outlined),
               tooltip: '搜索',
             ),
-            PopupMenuButton(
+            TvPopupMenuButton(
               icon: const Icon(Icons.more_vert),
               itemBuilder: (context) => [
                 PopupMenuItem(
@@ -139,7 +141,7 @@ class _FollowPageState extends State<FollowPage> {
                   final item = _followController.tabs[index];
                   int? count = item.count;
                   if (BiliUtils.isCustomFollowTag(item.tagid)) {
-                    return GestureDetector(
+                    return TvGestureDetector(
                       behavior: HitTestBehavior.translucent,
                       onLongPress: () {
                         Feedback.forLongPress(context);

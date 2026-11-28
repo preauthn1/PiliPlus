@@ -165,6 +165,8 @@ class PgcIntroController extends CommonIntroController {
                   (item) => item.epId == epId,
                 );
                 showModalBottomSheet(
+                  useRootNavigator: PlatformUtils.isTV,
+                  requestFocus: PlatformUtils.isTV ? true : null,
                   context: context,
                   isScrollControlled: true,
                   useSafeArea: true,

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -229,7 +230,7 @@ class _NoteListPageState extends State<NoteListPage>
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              GestureDetector(
+              TvGestureDetector(
                 onTap: () => Get.toNamed('/member?mid=${item.author!.mid}'),
                 child: NetworkImgLayer(
                   height: 34,
@@ -244,7 +245,7 @@ class _NoteListPageState extends State<NoteListPage>
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    GestureDetector(
+                    TvGestureDetector(
                       onTap: () =>
                           Get.toNamed('/member?mid=${item.author!.mid}'),
                       child: Row(

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -142,7 +143,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        GestureDetector(
+        TvGestureDetector(
           onTap: () => PageUtils.imageView(
             imgList: [SourceModel(url: item.cover!)],
           ),
@@ -283,7 +284,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
           if (isLandscape) ...desc(),
         ],
       );
-      return GestureDetector(
+      return TvGestureDetector(
         onTap: () => widget.showIntroDetail(
           item,
           introController.videoTags.value,
@@ -313,7 +314,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
 
     // pugv
     Widget upInfo(int mid, String avatar, String name, {String? role}) =>
-        GestureDetector(
+        TvGestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => Get.toNamed('/member?mid=$mid'),
           child: Row(

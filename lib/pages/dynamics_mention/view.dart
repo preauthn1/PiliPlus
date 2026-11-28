@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -33,6 +35,8 @@ class DynMentionPanel extends StatefulWidget {
     ValueChanged<double>? onCachePos,
   }) {
     return showModalBottomSheet(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: Get.context!,
       useSafeArea: true,
       isScrollControlled: true,
@@ -132,7 +136,7 @@ class _DynMentionPanelState
                 () => _controller.enableClear.value
                     ? Padding(
                         padding: const EdgeInsets.only(right: 12),
-                        child: GestureDetector(
+                        child: TvGestureDetector(
                           child: Container(
                             padding: const EdgeInsetsDirectional.all(2),
                             decoration: BoxDecoration(

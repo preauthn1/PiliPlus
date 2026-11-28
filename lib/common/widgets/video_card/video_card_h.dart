@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -41,7 +42,8 @@ class VideoCardH extends StatelessWidget {
       child: Stack(
         clipBehavior: .none,
         children: [
-          InkWell(
+          TvInkWell(
+            opensMenu: true,
             onLongPress: onLongPress,
             onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
             onTap:

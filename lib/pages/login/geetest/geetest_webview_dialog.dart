@@ -1,6 +1,7 @@
 import 'dart:convert' show base64, jsonDecode, jsonEncode, utf8;
 import 'dart:io' show Platform;
 
+import 'package:PiliPlus/common/widgets/tv_web_input.dart';
 import 'package:PiliPlus/http/browser_ua.dart';
 import 'package:PiliPlus/http/init.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -204,79 +205,81 @@ class _GeetestWebviewDialogState extends State<GeetestWebviewDialog> {
 
     return Stack(
       children: [
-        InAppWebView(
-          webViewEnvironment: webViewEnvironment,
-          initialSettings: InAppWebViewSettings(
-            clearCache: true,
-            javaScriptEnabled: true,
-            forceDark: ForceDark.AUTO,
-            useHybridComposition: false,
-            algorithmicDarkeningAllowed: true,
-            useShouldOverrideUrlLoading: true,
-            userAgent: BrowserUa.mob,
-            mixedContentMode: .MIXED_CONTENT_ALWAYS_ALLOW,
+        TvWebInput(
+          child: InAppWebView(
+            webViewEnvironment: webViewEnvironment,
+            initialSettings: InAppWebViewSettings(
+              clearCache: true,
+              javaScriptEnabled: true,
+              forceDark: ForceDark.AUTO,
+              useHybridComposition: false,
+              algorithmicDarkeningAllowed: true,
+              useShouldOverrideUrlLoading: true,
+              userAgent: BrowserUa.mob,
+              mixedContentMode: .MIXED_CONTENT_ALWAYS_ALLOW,
 
-            incognito: true,
-            allowFileAccess: false,
-            allowsLinkPreview: false,
-            allowContentAccess: false,
-            useOnDownloadStart: false,
-            geolocationEnabled: false,
-            thirdPartyCookiesEnabled: false,
-            enterpriseAuthenticationAppLinkPolicyEnabled: false,
-            saveFormData: false,
-            safeBrowsingEnabled: false,
-            isFraudulentWebsiteWarningEnabled: false,
-            domStorageEnabled: false,
-            databaseEnabled: false,
-            cacheEnabled: false,
-            cacheMode: .LOAD_NO_CACHE,
+              incognito: true,
+              allowFileAccess: false,
+              allowsLinkPreview: false,
+              allowContentAccess: false,
+              useOnDownloadStart: false,
+              geolocationEnabled: false,
+              thirdPartyCookiesEnabled: false,
+              enterpriseAuthenticationAppLinkPolicyEnabled: false,
+              saveFormData: false,
+              safeBrowsingEnabled: false,
+              isFraudulentWebsiteWarningEnabled: false,
+              domStorageEnabled: false,
+              databaseEnabled: false,
+              cacheEnabled: false,
+              cacheMode: .LOAD_NO_CACHE,
 
-            horizontalScrollBarEnabled: false,
-            verticalScrollBarEnabled: false,
-            overScrollMode: .NEVER,
+              horizontalScrollBarEnabled: false,
+              verticalScrollBarEnabled: false,
+              overScrollMode: .NEVER,
 
-            pageZoom: Platform.isIOS ? 3 : 1,
-          ),
-          initialData: InAppWebViewInitialData(
-            data:
-                '<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width"></head><body><script src="$_geetestJsUri"></script><script>R=flutter_inappwebview.callHandler</script></body></html>',
-          ),
-          onWebViewCreated: (ctr) {
-            ctr
-              ..addJavaScriptHandler(
-                handlerName: 'success',
-                callback: (args) {
-                  if (args.isNotEmpty) {
-                    if (args[0] case Map<String, dynamic> data) {
-                      Get.back(result: data);
-                      return;
+              pageZoom: Platform.isIOS ? 3 : 1,
+            ),
+            initialData: InAppWebViewInitialData(
+              data:
+                  '<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width"></head><body><script src="$_geetestJsUri"></script><script>R=flutter_inappwebview.callHandler</script></body></html>',
+            ),
+            onWebViewCreated: (ctr) {
+              ctr
+                ..addJavaScriptHandler(
+                  handlerName: 'success',
+                  callback: (args) {
+                    if (args.isNotEmpty) {
+                      if (args[0] case Map<String, dynamic> data) {
+                        Get.back(result: data);
+                        return;
+                      }
                     }
-                  }
-                  debugPrint('geetest invalid result: $args');
-                },
-              )
-              ..addJavaScriptHandler(
-                handlerName: 'error',
-                callback: (args) {
-                  debugPrint('geetest error: $args');
-                },
-              )
-              ..addJavaScriptHandler(
-                handlerName: 'close',
-                callback: (args) => Get.back(),
-              );
-          },
-          onLoadStop: (ctr, _) async {
-            final config = await _future;
-            if (!mounted) return;
-            if (config case Success(:final response)) {
-              ctr.evaluateJavascript(source: _showJs(response));
-            } else {
-              config.toast();
-              Get.back();
-            }
-          },
+                    debugPrint('geetest invalid result: $args');
+                  },
+                )
+                ..addJavaScriptHandler(
+                  handlerName: 'error',
+                  callback: (args) {
+                    debugPrint('geetest error: $args');
+                  },
+                )
+                ..addJavaScriptHandler(
+                  handlerName: 'close',
+                  callback: (args) => Get.back(),
+                );
+            },
+            onLoadStop: (ctr, _) async {
+              final config = await _future;
+              if (!mounted) return;
+              if (config case Success(:final response)) {
+                ctr.evaluateJavascript(source: _showJs(response));
+              } else {
+                config.toast();
+                Get.back();
+              }
+            },
+          ),
         ),
         Positioned(
           left: 8,

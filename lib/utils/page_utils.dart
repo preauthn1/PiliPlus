@@ -96,6 +96,8 @@ abstract final class PageUtils {
 
     if (context.mounted) {
       showModalBottomSheet(
+        useRootNavigator: PlatformUtils.isTV,
+        requestFocus: PlatformUtils.isTV ? true : null,
         context: context,
         builder: (context) => SharePanel(
           content: content,
@@ -151,6 +153,8 @@ abstract final class PageUtils {
     required FavMixin ctr,
   }) {
     showModalBottomSheet(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -491,7 +495,7 @@ abstract final class PageUtils {
           return SafeArea(
             child: CustomFractionallySizedBox(
               maxWidth: maxWidth,
-              widthFactor: isPortrait ? 1.0 : 0.5,
+              widthFactor: isPortrait || (PlatformUtils.isTV && MediaQuery.sizeOf(context).width < 720) ? 1.0 : 0.5,
               heightFactor: isPortrait ? 0.7 : 1.0,
               alignment: isPortrait ? .bottomCenter : .centerRight,
               child: Padding(

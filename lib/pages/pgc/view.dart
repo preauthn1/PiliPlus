@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/more_btn.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -191,7 +192,7 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
               },
             )
           : const SizedBox.shrink(),
-    Error(:final errMsg) => GestureDetector(
+    Error(:final errMsg) => TvGestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: controller.queryPgcTimeline,
       child: Container(

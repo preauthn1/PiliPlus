@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' show max;
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/button/toolbar_icon_button.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/text_field/controller.dart'
@@ -243,7 +244,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
       required Icon icon,
       required String title,
     }) {
-      return GestureDetector(
+      return TvGestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: Column(

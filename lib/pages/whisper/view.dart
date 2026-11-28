@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/skeleton/whisper_item.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -65,7 +67,7 @@ class _WhisperPageState extends State<WhisperPage> {
           Obx(() {
             final threeDotItems = _controller.threeDotItems.value;
             if (threeDotItems != null && threeDotItems.isNotEmpty) {
-              return PopupMenuButton(
+              return TvPopupMenuButton(
                 itemBuilder: (context) {
                   return threeDotItems
                       .map(
@@ -159,7 +161,7 @@ class _WhisperPageState extends State<WhisperPage> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: List.generate(_controller.msgFeedTopItems.length, (index) {
             final item = _controller.msgFeedTopItems[index];
-            return GestureDetector(
+            return TvGestureDetector(
               behavior: HitTestBehavior.opaque,
               child: Padding(
                 padding: const EdgeInsets.all(10),

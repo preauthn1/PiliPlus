@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -164,7 +166,7 @@ class _HistoryPageState extends State<HistoryPage>
         onPressed: () => Get.toNamed('/historySearch'),
         icon: const Icon(Icons.search_outlined),
       ),
-      PopupMenuButton(
+      TvPopupMenuButton(
         itemBuilder: (_) => [
           PopupMenuItem(
             onTap: () => _historyController.baseCtr.onPauseHistory(context),
@@ -266,7 +268,7 @@ class _HistoryPageState extends State<HistoryPage>
                   ),
                 ),
               ),
-              GestureDetector(
+              TvGestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => _historyController.baseCtr.onPauseHistory(context),
                 child: Padding(

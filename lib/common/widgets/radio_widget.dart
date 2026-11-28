@@ -79,6 +79,7 @@ class RadioWidgetState<T> extends State<RadioWidget<T>> with RadioClient<T> {
     );
     return InkWell(
       onTap: _handleTap,
+      autofocus: PlatformUtils.isTV && checked,
       focusNode: focusNode,
       child: widget.padding == null
           ? child

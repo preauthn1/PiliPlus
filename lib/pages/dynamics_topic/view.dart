@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dynamic_sliver_app_bar/dynamic_sliver_app_bar.dart';
@@ -204,7 +206,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                 height: kToolbarHeight,
                 alignment: Alignment.centerLeft,
                 margin: const EdgeInsets.only(left: 45, right: 78),
-                child: GestureDetector(
+                child: TvGestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => Get.toNamed(
                     '/member?mid=${response.topicCreator!.uid}',
@@ -321,7 +323,7 @@ class _DynTopicPageState extends State<DynTopicPage>
             // https://www.bilibili.com/v/topic/detail?topic_id=${_controller.topicId}
             icon: const Icon(MdiIcons.share),
           ),
-          PopupMenuButton(
+          TvPopupMenuButton(
             itemBuilder: (context) {
               return [
                 PopupMenuItem(

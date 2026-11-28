@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/models/common/enum_with_label.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:flutter/material.dart' hide ListTile;
@@ -47,6 +48,14 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
   final _key = PlatformUtils.isDesktop ? null : GlobalKey();
 
   void _showButtonMenu(TapUpDetails details, T value) {
+    if (PlatformUtils.isTV) {
+      showTvMenu<T>(context, widget.itemBuilder(context), value).then((picked) {
+        if (mounted && picked != null && picked != value) {
+          widget.onSelected(picked, _refresh);
+        }
+      });
+      return;
+    }
     final thisOffset = details.globalPosition - details.localPosition;
     final double dx;
     if (PlatformUtils.isDesktop) {
@@ -58,11 +67,12 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
       dx = thisOffset.dx + titleOffset.dx;
     }
     showMenu<T?>(
+      useRootNavigator: PlatformUtils.isTV,
       context: context,
       position: RelativeRect.fromLTRB(dx, thisOffset.dy + 5, dx, 0),
       items: widget.itemBuilder(context),
       initialValue: value,
-      requestFocus: false,
+      requestFocus: PlatformUtils.isTV,
     ).then<void>((T? newValue) {
       if (!mounted) {
         return;
@@ -89,6 +99,8 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
     Widget? trailing;
     final desc = Text(
       descStr,
+      maxLines: 2,
+      overflow: .ellipsis,
       style: TextStyle(
         fontSize: widget.descFontSize,
         color: widget.enabled
@@ -103,7 +115,10 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
         title = Row(
           spacing: 12,
           mainAxisSize: .min,
-          children: [title, desc],
+          children: [
+            Flexible(child: title),
+            Flexible(child: desc),
+          ],
         );
       case DescPosType.trailing:
         trailing = desc;

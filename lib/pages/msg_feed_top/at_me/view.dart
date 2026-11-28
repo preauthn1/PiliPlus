@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/skeleton/msg_feed_top.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
@@ -112,7 +113,7 @@ class _AtMePageState extends State<AtMePage> {
                 },
                 onLongPress: onLongPress,
                 onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
-                leading: GestureDetector(
+                leading: TvGestureDetector(
                   onTap: () => Get.toNamed('/member?mid=${item.user?.mid}'),
                   child: NetworkImgLayer(
                     width: 45,

@@ -106,10 +106,12 @@ class _FavSortPageState extends State<FavSortPage> with ReorderMixin {
       itemCount: sortList.length,
       itemBuilder: (context, index) {
         final item = sortList[index];
-        return SizedBox(
+        return reorderRow(index: index, length: sortList.length, move: onReorderItem,
+          child: SizedBox(
           key: ValueKey(item.id),
           height: 110,
           child: FavVideoCardH(item: item),
+        ),
         );
       },
     );

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/animated_height.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -196,7 +197,7 @@ class _PgcIndexPageState extends State<PgcIndexPage>
       ),
       if (count > 5) ...[
         const SizedBox(height: 8),
-        GestureDetector(
+        TvGestureDetector(
           behavior: .opaque,
           onTap: _ctr.isExpand.toggle,
           child: Center(

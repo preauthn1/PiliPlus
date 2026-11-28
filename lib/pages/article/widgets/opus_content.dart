@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/emote_span.dart';
@@ -209,7 +211,7 @@ class OpusContent extends StatelessWidget {
           switch (element.paraType) {
             case 1 || 4:
               final isQuote = element.paraType == 4;
-              Widget widget = Text.rich(
+              Widget widget = TvRichText(
                 textAlign: element.align == 1 ? TextAlign.center : null,
                 TextSpan(
                   children: element.text?.nodes
@@ -268,7 +270,7 @@ class OpusContent extends StatelessWidget {
                   );
                 }
                 final images = this.images();
-                return GestureDetector(
+                return TvGestureDetector(
                   onTap: () => PageUtils.imageView(
                     imgList: images,
                     initialPage: images.indexWhere((e) => e.url == pic.url),
@@ -305,7 +307,7 @@ class OpusContent extends StatelessWidget {
                 return const Divider();
               }
             case 5 when (element.list?.items?.isNotEmpty == true):
-              return Text.rich(
+              return TvRichText(
                 TextSpan(
                   children: element.list!.items!.mapIndexed((i, entry) {
                     return TextSpan(
@@ -563,7 +565,7 @@ class OpusContent extends StatelessWidget {
                   final goods = element.linkCard!.card!.goods!;
                   child = Column(
                     children: goods.items!.map((e) {
-                      return GestureDetector(
+                      return TvGestureDetector(
                         onTap: () {
                           if (e.jumpUrl?.isNotEmpty == true) {
                             PiliScheme.routePushFromUrl(e.jumpUrl!);
@@ -705,10 +707,10 @@ class OpusContent extends StatelessWidget {
                   color: colorScheme.onInverseSurface,
                 ),
                 width: .infinity,
-                child: Text.rich(renderer.span!),
+                child: TvRichText(renderer.span!),
               );
             case 8 when (element.heading?.nodes?.isNotEmpty == true):
-              return Text.rich(
+              return TvRichText(
                 TextSpan(
                   children: element.heading!.nodes!
                       .map(
@@ -725,7 +727,7 @@ class OpusContent extends StatelessWidget {
             default:
               if (kDebugMode) debugPrint('unknown type ${element.paraType}');
               if (element.text?.nodes?.isNotEmpty == true) {
-                return Text.rich(
+                return TvRichText(
                   textAlign: element.align == 1 ? TextAlign.center : null,
                   TextSpan(
                     children: element.text!.nodes!
@@ -947,7 +949,7 @@ Widget opusCollection(ThemeData theme, ModuleCollection item) {
                   crossAxisAlignment: .start,
                   children: [
                     Text(item.title!),
-                    Text.rich(
+                    TvRichText(
                       TextSpan(
                         children: [
                           WidgetSpan(

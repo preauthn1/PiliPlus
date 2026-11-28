@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -104,7 +106,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           final videoDetail = introController.videoDetail.value;
           final isLoading = videoDetail.bvid == null;
           return SliverToBoxAdapter(
-            child: GestureDetector(
+            child: TvGestureDetector(
               onTap: () {
                 if (isLoading) return;
                 feedBack();
@@ -221,7 +223,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
   }
 
   Widget _buildArgueInfo(String argueMsg) {
-    return Text.rich(
+    return TvRichText(
       TextSpan(
         children: [
           WidgetSpan(
@@ -265,7 +267,8 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
     VideoDetailData videoDetail, {
     bool isExpand = false,
   }) {
-    return GestureDetector(
+    return TvGestureDetector(
+      longPressLabel: '复制标题',
       onLongPress: () {
         Feedback.forLongPress(context);
         Utils.copyText(videoDetail.title ?? '');
@@ -276,7 +279,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
 
   List<Widget> _infos(VideoDetailData videoDetail) => [
     const SizedBox(height: 8, width: .infinity),
-    GestureDetector(
+    TvGestureDetector(
       onTap: () => Utils.copyText('${videoDetail.bvid}'),
       child: Text(
         videoDetail.bvid ?? '',
@@ -414,7 +417,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           style: const TextStyle(fontSize: 16),
         );
       }
-      return Text.rich(
+      return TvRichText(
         textSpan,
         maxLines: isExpand ? null : 2,
         overflow: isExpand ? null : .ellipsis,
@@ -767,7 +770,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
     void onTap() => Get.toNamed(
       '/member?mid=${item.mid}&from_view_aid=${videoDetailCtr.aid}',
     );
-    return GestureDetector(
+    return TvGestureDetector(
       behavior: .opaque,
       onTap: () {
         if (item.mid == ownerMid &&
@@ -883,7 +886,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
 
   Widget _buildAvatar(
     VoidCallback onPushMember,
-  ) => GestureDetector(
+  ) => TvGestureDetector(
     onTap: onPushMember,
     behavior: .opaque,
     onSecondaryTap:
@@ -975,7 +978,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
   Widget get _aiBtn => Positioned(
     right: 8,
     child: Center(
-      child: GestureDetector(
+      child: TvGestureDetector(
         behavior: .opaque,
         onTap: () async {
           if (introController.aiConclusionResult == null) {

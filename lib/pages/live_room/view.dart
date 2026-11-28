@@ -2,6 +2,8 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:ui';
 
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -329,7 +331,10 @@ class _LiveRoomPageState extends State<LiveRoomPage>
           Positioned(
             left: padding.left + 25,
             bottom: 25,
-            width: fullScreenSCWidth,
+            width: fullScreenSCWidth.clamp(
+              1.0,
+              (width - padding.left - 25).clamp(1.0, double.infinity),
+            ),
             child: Obx(() {
               final item = _liveRoomController.fsSC.value;
               if (item == null) {
@@ -368,11 +373,30 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         ],
       );
     }
-    return popScope(
-      canPop: !isFullScreen && !plPlayerController.isDesktopPip,
-      onPopInvokedWithResult: plPlayerController.onPopInvokedWithResult,
-      child: player,
+    final scopeChild = player;
+    Widget buildScope(bool controlsBlockBack, bool superChatOpen) => popScope(
+      canPop:
+          !isFullScreen &&
+          !plPlayerController.isDesktopPip &&
+          !controlsBlockBack &&
+          !superChatOpen,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop && superChatOpen) {
+          _liveRoomController.fsSC.value = null;
+        } else {
+          plPlayerController.onPopInvokedWithResult(didPop, result);
+        }
+      },
+      child: scopeChild,
     );
+    return PlatformUtils.isTV
+        ? Obx(
+            () => buildScope(
+              plPlayerController.showControls.value,
+              _liveRoomController.fsSC.value != null,
+            ),
+          )
+        : buildScope(false, false);
   }
 
   Widget get childWhenDisabled {
@@ -505,7 +529,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
     );
   }
 
-  Widget get onlineWidget => GestureDetector(
+  Widget get onlineWidget => TvGestureDetector(
     onTap: _showRank,
     child: Obx(() {
       if (_liveRoomController.onlineCount.value case final onlineCount?) {
@@ -525,6 +549,8 @@ class _LiveRoomPageState extends State<LiveRoomPage>
     if (_liveRoomController.ruid case final ruid?) {
       final heightFactor = PlatformUtils.isMobile && !isPortrait ? 1.0 : 0.7;
       showModalBottomSheet(
+        useRootNavigator: PlatformUtils.isTV,
+        requestFocus: PlatformUtils.isTV ? true : null,
         context: context,
         useSafeArea: true,
         clipBehavior: .hardEdge,
@@ -558,7 +584,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                 if (roomInfoH5 == null) {
                   return const SizedBox.shrink();
                 }
-                return GestureDetector(
+                return TvGestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () =>
                       Get.toNamed('/member?mid=${roomInfoH5.roomInfo?.uid}'),
@@ -616,7 +642,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         //   onPressed: _liveRoomController.queryLiveUrl,
         //   icon: const Icon(Icons.refresh, size: 20),
         // ),
-        PopupMenuButton(
+        TvPopupMenuButton(
           icon: const Icon(Icons.more_vert, size: 20),
           itemBuilder: (BuildContext context) {
             final liveUrl =
@@ -791,7 +817,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         border: Border(top: BorderSide(color: Color(0x1AFFFFFF))),
         color: Color(0x1AFFFFFF),
       ),
-      child: GestureDetector(
+      child: TvGestureDetector(
         onTap: _liveRoomController.onSendDanmaku,
         behavior: .opaque,
         child: Padding(
@@ -850,7 +876,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                       child: Stack(
                         clipBehavior: Clip.none,
                         children: [
-                          InkWell(
+                          TvInkWell(
                             overlayColor: overlayColor(colorScheme),
                             customBorder: const CircleBorder(),
                             onTapDown: _liveRoomController.onLikeTapDown,

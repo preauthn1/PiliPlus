@@ -13,6 +13,7 @@ import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/accounts/account.dart';
 import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
 import 'package:PiliPlus/utils/storage.dart';
+import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
@@ -155,79 +156,99 @@ class MineController extends CommonDataController<FavFolderData, FavFolderData>
     anonymity.value = newVal;
     if (newVal) {
       SmartDialog.dismiss();
-      SmartDialog.show<bool>(
-        clickMaskDismiss: false,
-        usePenetrate: true,
-        displayTime: const Duration(seconds: 2),
-        alignment: Alignment.bottomCenter,
-        builder: (context) {
-          final theme = Theme.of(context);
-          final style = TextStyle(
-            color: theme.colorScheme.onSecondaryContainer,
-          );
-          return ColoredBox(
-            color: theme.colorScheme.secondaryContainer,
-            child: Padding(
-              padding: EdgeInsets.only(
-                top: 15,
-                left: 20,
-                right: 20,
-                bottom: MediaQuery.viewPaddingOf(context).bottom + 15,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      const Icon(MdiIcons.incognito, size: 20),
-                      const SizedBox(width: 10),
-                      Text('已进入无痕模式', style: theme.textTheme.titleMedium),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    '搜索不携带身份信息\n'
-                    '不产生查询或播放记录\n'
-                    '点赞等其它操作不受影响\n'
-                    '播放进度信息跟随视频取流\n'
-                    '(前往隐私设置了解详情)',
-                    style: theme.textTheme.bodySmall,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      TextButton(
-                        onPressed: () {
-                          SmartDialog.dismiss(result: true);
-                          SmartDialog.showToast('已设为永久无痕模式');
-                        },
-                        child: Text('保存为永久', style: style),
-                      ),
-                      const SizedBox(width: 10),
-                      TextButton(
-                        onPressed: () {
-                          SmartDialog.dismiss();
-                          SmartDialog.showToast('已设为临时无痕模式');
-                        },
-                        child: Text('仅本次（默认）', style: style),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      ).then((res) {
-        if (res == false) {
-          return;
+      final tv = PlatformUtils.isTV;
+      void dismiss(BuildContext context, [bool? result]) {
+        if (tv) {
+          Navigator.pop(context, result);
+        } else {
+          SmartDialog.dismiss(result: result);
         }
-        res == true
-            ? Accounts.set(AccountType.heartbeat, AnonymousAccount())
-            : Accounts.accountMode[AccountType.heartbeat.index] =
-                  AnonymousAccount();
-      });
+      }
+
+      Widget choices(BuildContext context) {
+        final theme = Theme.of(context);
+        final style = TextStyle(
+          color: theme.colorScheme.onSecondaryContainer,
+        );
+        return ColoredBox(
+          color: theme.colorScheme.secondaryContainer,
+          child: Padding(
+            padding: EdgeInsets.only(
+              top: 15,
+              left: 20,
+              right: 20,
+              bottom: MediaQuery.viewPaddingOf(context).bottom + 15,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    const Icon(MdiIcons.incognito, size: 20),
+                    const SizedBox(width: 10),
+                    Text('已进入无痕模式', style: theme.textTheme.titleMedium),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  '搜索不携带身份信息\n'
+                  '不产生查询或播放记录\n'
+                  '点赞等其它操作不受影响\n'
+                  '播放进度信息跟随视频取流\n'
+                  '(前往隐私设置了解详情)',
+                  style: theme.textTheme.bodySmall,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    TextButton(
+                      onPressed: () {
+                        dismiss(context, true);
+                        SmartDialog.showToast('已设为永久无痕模式');
+                      },
+                      child: Text('保存为永久', style: style),
+                    ),
+                    const SizedBox(width: 10),
+                    TextButton(
+                      onPressed: () {
+                        dismiss(context);
+                        SmartDialog.showToast('已设为临时无痕模式');
+                      },
+                      autofocus: tv,
+                      child: Text('仅本次（默认）', style: style),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+
+      (tv
+              ? showDialog<bool>(
+                  context: Get.context!,
+                  builder: (context) => Dialog(
+                    child: SingleChildScrollView(child: choices(context)),
+                  ),
+                )
+              : SmartDialog.show<bool>(
+                  clickMaskDismiss: false,
+                  usePenetrate: true,
+                  displayTime: const Duration(seconds: 2),
+                  alignment: Alignment.bottomCenter,
+                  builder: choices,
+                ))
+          .then((res) {
+            if (res == false) {
+              return;
+            }
+            res == true
+                ? Accounts.set(AccountType.heartbeat, AnonymousAccount())
+                : Accounts.accountMode[AccountType.heartbeat.index] =
+                      AnonymousAccount();
+          });
     } else {
       Accounts.set(AccountType.heartbeat, Accounts.main);
       SmartDialog.dismiss(result: false);

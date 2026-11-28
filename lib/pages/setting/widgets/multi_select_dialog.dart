@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -29,6 +30,10 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final initial =
+        widget.initValues.where(widget.values.containsKey).firstOrNull ??
+        widget.values.keys.firstOrNull;
+    final tv = TvNavigation.enabledOf(context);
     return AlertDialog(
       clipBehavior: Clip.hardEdge,
       title: Text(widget.title),
@@ -43,6 +48,7 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
                 builder: (context) {
                   bool isChecked = _tempValues.contains(i.key);
                   return CheckboxListTile(
+                    autofocus: tv && i.key == initial,
                     dense: true,
                     value: isChecked,
                     title: Text(

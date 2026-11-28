@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -33,8 +34,9 @@ class LiveCardVApp extends StatelessWidget {
     return Stack(
       children: [
         Card(
-          child: InkWell(
+          child: TvInkWell(
             onTap: () => PageUtils.toLiveRoom(item.roomid),
+            opensMenu: true,
             onLongPress: onLongPress,
             onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
             borderRadius: const .all(.circular(12)),

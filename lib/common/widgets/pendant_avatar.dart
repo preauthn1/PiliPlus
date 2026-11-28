@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/extra_hittest_stack.dart';
@@ -77,7 +78,7 @@ class PendantAvatar extends StatelessWidget {
       type: ImageType.avatar,
     );
     if (onTap != null) {
-      avatar = GestureDetector(
+      avatar = TvGestureDetector(
         behavior: .opaque,
         onTap: onTap,
         child: avatar,
@@ -108,7 +109,7 @@ class PendantAvatar extends StatelessWidget {
     final fontSize = liveFontSize ?? 13.0;
     return Positioned(
       bottom: liveBottom ?? 0.0,
-      child: GestureDetector(
+      child: TvGestureDetector(
         onTap: () => PageUtils.toLiveRoom(roomId),
         child: Container(
           padding: const .symmetric(horizontal: 5, vertical: 1),

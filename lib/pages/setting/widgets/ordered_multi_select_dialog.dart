@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/pages/setting/widgets/checkbox_num_list_tile.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
@@ -33,6 +34,10 @@ class _OrderedMultiSelectDialogState<T>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final initial =
+        widget.initValues.where(widget.values.containsKey).firstOrNull ??
+        widget.values.keys.firstOrNull;
+    final tv = TvNavigation.enabledOf(context);
     return AlertDialog(
       clipBehavior: Clip.hardEdge,
       title: Text(widget.title),
@@ -46,6 +51,7 @@ class _OrderedMultiSelectDialogState<T>
               return Builder(
                 builder: (context) {
                   return OrderedCheckboxListTile(
+                    autofocus: tv && i.key == initial,
                     dense: true,
                     value: _tempValues[i.key],
                     title: Text(

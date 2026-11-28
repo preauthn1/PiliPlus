@@ -1,5 +1,6 @@
 import 'dart:async' show Timer;
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
 import 'package:PiliPlus/models_new/live/live_superchat/item.dart';
@@ -104,6 +105,8 @@ class _SuperChatCardState extends State<SuperChatCard> {
       _cancelTimer();
     }
     showMenu(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       position: PageUtils.menuPosition(offset),
       items: [
@@ -203,7 +206,7 @@ class _SuperChatCardState extends State<SuperChatCard> {
       mainAxisSize: .min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        GestureDetector(
+        TvGestureDetector(
           onTapUp: showMenu,
           onSecondaryTapUp: PlatformUtils.isDesktop ? showMenu : null,
           child: Container(

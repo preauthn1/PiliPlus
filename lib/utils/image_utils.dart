@@ -19,6 +19,7 @@ import 'package:PiliPlus/utils/utils.dart';
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart' show Get, GetNavigation;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:live_photo_maker/live_photo_maker.dart';
 import 'package:saver_gallery/saver_gallery.dart';
@@ -56,21 +57,30 @@ abstract final class ImageUtils {
         : await Permission.photos.request();
     if (status == PermissionStatus.denied ||
         status == PermissionStatus.permanentlyDenied) {
-      SmartDialog.show(
-        builder: (context) => AlertDialog(
-          title: const Text('提示'),
-          content: const Text('存储权限未授权'),
-          actions: [
-            TextButton(
-              onPressed: () {
+      final tv = PlatformUtils.isTV;
+      Widget dialog(BuildContext context) => AlertDialog(
+        title: const Text('提示'),
+        content: const Text('存储权限未授权'),
+        actions: [
+          TextButton(
+            autofocus: tv,
+            onPressed: () {
+              if (tv) {
+                Navigator.pop(context);
+              } else {
                 SmartDialog.dismiss();
-                openAppSettings();
-              },
-              child: const Text('去授权'),
-            ),
-          ],
-        ),
+              }
+              openAppSettings();
+            },
+            child: const Text('去授权'),
+          ),
+        ],
       );
+      if (tv) {
+        showDialog<void>(context: Get.context!, builder: dialog);
+      } else {
+        SmartDialog.show(builder: dialog);
+      }
       return false;
     } else {
       return true;

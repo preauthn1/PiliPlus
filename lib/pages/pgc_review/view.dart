@@ -1,3 +1,4 @@
+import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/models/common/pgc_review_type.dart';
@@ -124,6 +125,8 @@ class _PgcReviewPageState extends State<PgcReviewPage>
                   onPressed: () {
                     Get.back();
                     showModalBottomSheet(
+                      useRootNavigator: PlatformUtils.isTV,
+                      requestFocus: PlatformUtils.isTV ? true : null,
                       context: context,
                       useSafeArea: true,
                       isScrollControlled: true,

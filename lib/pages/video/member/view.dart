@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/skeleton/video_card_h.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -244,7 +245,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
     children: [
       Row(
         children: [
-          GestureDetector(
+          TvGestureDetector(
             onTap: () => Utils.copyText(memberInfoModel.name ?? ''),
             child: Text(
               memberInfoModel.name ?? '',
@@ -388,7 +389,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
             ? NumUtils.numFormat(userStat['likes'])
             : '';
     }
-    return GestureDetector(
+    return TvGestureDetector(
       onTap: onTap,
       child: Text(
         '$num${type.title}',
@@ -400,7 +401,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
     );
   }
 
-  Widget _buildAvatar(String face) => GestureDetector(
+  Widget _buildAvatar(String face) => TvGestureDetector(
     onTap: () => PageUtils.imageView(
       imgList: [SourceModel(url: face)],
     ),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -137,7 +138,7 @@ class _ArticleListPageState extends State<ArticleListPage> with GridMixin {
                   ),
                   if (_controller.author != null) ...[
                     const SizedBox(height: 10),
-                    GestureDetector(
+                    TvGestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: () =>
                           Get.toNamed('/member?mid=${_controller.author!.mid}'),

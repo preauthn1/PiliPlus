@@ -18,9 +18,15 @@ void imageSaveDialog({
   String? bvid,
 }) {
   final double imgWidth = MediaQuery.sizeOf(Get.context!).shortestSide - 16;
-  SmartDialog.show(
-    animationType: .centerScale_otherSlide,
-    builder: (context) {
+  final tv = PlatformUtils.isTV;
+  Widget content(BuildContext context) {
+      void dismiss() {
+        if (tv) {
+          Navigator.of(context).pop();
+        } else {
+          SmartDialog.dismiss();
+        }
+      }
       final colorScheme = ColorScheme.of(context);
       final height = imgWidth / Style.aspectRatio16x9;
       return Padding(
@@ -63,7 +69,7 @@ void imageSaveDialog({
                           iconSize: _iconSize,
                           tooltip: '稍后再看',
                           onPressed: () => {
-                            SmartDialog.dismiss(),
+                            dismiss(),
                             UserHttp.toViewLater(aid: aid, bvid: bvid),
                           },
                           icon: const Icon(Icons.watch_later_outlined),
@@ -74,7 +80,7 @@ void imageSaveDialog({
                             iconSize: _iconSize,
                             tooltip: '分享',
                             onPressed: () {
-                              SmartDialog.dismiss();
+                              dismiss();
                               ImageUtils.onShareImg(cover);
                             },
                             icon: const Icon(Icons.share),
@@ -87,7 +93,7 @@ void imageSaveDialog({
                               cover,
                             ]);
                             if (saveStatus) {
-                              SmartDialog.dismiss();
+                              dismiss();
                             }
                           },
                           icon: const Icon(Icons.download),
@@ -101,8 +107,17 @@ void imageSaveDialog({
           ),
         ),
       );
-    },
-  );
+  }
+  if (tv) {
+    showDialog<void>(
+      context: Get.context!,
+      builder: (context) => Dialog(
+        child: SingleChildScrollView(child: content(context)),
+      ),
+    );
+  } else {
+    SmartDialog.show(animationType: .centerScale_otherSlide, builder: content);
+  }
 }
 
 class _ImageDecoration extends Decoration {

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -90,7 +91,7 @@ class _FavTopicPageState extends State<FavTopicPage>
                   return Material(
                     color: theme.colorScheme.onInverseSurface,
                     borderRadius: const BorderRadius.all(Radius.circular(6)),
-                    child: InkWell(
+                    child: TvInkWell(
                       onTap: () => Get.toNamed(
                         '/dynTopic',
                         parameters: {
@@ -98,6 +99,7 @@ class _FavTopicPageState extends State<FavTopicPage>
                           'name': item.name!,
                         },
                       ),
+                      opensMenu: true,
                       onLongPress: onLongPress,
                       onSecondaryTap: PlatformUtils.isMobile
                           ? null

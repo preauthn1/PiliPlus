@@ -74,6 +74,10 @@ class _FullScreenScSizeState extends State<FullScreenScSize> {
       appBar: AppBar(
         title: const Text('全屏 SC 大小设置'),
         actions: [
+          if (PlatformUtils.isTV) ...[
+            IconButton(tooltip: '缩小', onPressed: () => _resize(-10), icon: const Icon(Icons.remove)),
+            IconButton(tooltip: '放大', onPressed: () => _resize(10), icon: const Icon(Icons.add)),
+          ],
           TextButton(onPressed: _onReset, child: const Text('重置')),
         ],
       ),
@@ -126,6 +130,11 @@ class _FullScreenScSizeState extends State<FullScreenScSize> {
         ],
       ),
     );
+  }
+
+  void _resize(double step) {
+    setState(() => _width = (_width + step).clamp(25.0, MediaQuery.sizeOf(context).width - 64));
+    GStorage.setting.put(SettingBoxKey.fullScreenSCWidth, _width);
   }
 
   void _onHorizontalDragUpdate(DragUpdateDetails details) {

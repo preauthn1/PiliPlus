@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
@@ -135,6 +136,8 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
               onPressed: () {
                 Get.back();
                 showModalBottomSheet(
+                  useRootNavigator: PlatformUtils.isTV,
+                  requestFocus: PlatformUtils.isTV ? true : null,
                   context: context,
                   useSafeArea: true,
                   isScrollControlled: true,
@@ -180,7 +183,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
 
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: TvInkWell(
         onTap: isLongReview
             ? () => Get.toNamed(
                 '/articlePage',
@@ -190,6 +193,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                 },
               )
             : null,
+        opensMenu: true,
         onLongPress: !isLongReview ? showMore : null,
         onSecondaryTap: !isLongReview && !PlatformUtils.isMobile
             ? showMore
@@ -199,7 +203,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              GestureDetector(
+              TvGestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => Get.toNamed('/member?mid=${item.author!.mid}'),
                 child: Row(

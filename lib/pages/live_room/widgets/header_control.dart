@@ -1,6 +1,7 @@
 import 'dart:io' show Platform;
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/draggable_sheet/dyn.dart';
 import 'package:PiliPlus/common/widgets/marquee.dart';
@@ -245,7 +246,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
           if (plPlayerController.videoPlayerController case final player?)
             SizedBox.square(
               dimension: 30,
-              child: PopupMenuButton(
+              child: TvPopupMenuButton(
                 iconSize: 18,
                 padding: .zero,
                 iconColor: Colors.white,
@@ -305,6 +306,8 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
   void _showLiveStreamDialog() {
     final controller = widget.liveController;
     showModalBottomSheet(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       useSafeArea: true,
       isScrollControlled: true,

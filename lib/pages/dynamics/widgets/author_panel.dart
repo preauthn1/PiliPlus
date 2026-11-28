@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
@@ -125,7 +127,7 @@ class AuthorPanel extends StatelessWidget {
     ];
     Widget header;
     if (moduleAuthor.type == 'AUTHOR_TYPE_NORMAL') {
-      header = GestureDetector(
+      header = TvGestureDetector(
         onTap: () => {
           feedBack(),
           Get.toNamed('/member?mid=${moduleAuthor.mid}'),
@@ -259,6 +261,8 @@ class AuthorPanel extends StatelessWidget {
     } catch (_) {}
 
     showModalBottomSheet(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       useSafeArea: true,
       isScrollControlled: true,

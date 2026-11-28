@@ -16,6 +16,7 @@ library;
 
 import 'dart:ui' as ui show TextHeightBehavior;
 
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
 import 'package:flutter/material.dart' hide Text;
 
 /// A run of text with a single style.
@@ -438,8 +439,10 @@ abstract class BaseText extends StatelessWidget {
         ),
       );
     }
-    return result;
+    return tvTextLinks(context, textSpan, result, expand: onExpandText);
   }
+
+  VoidCallback? get onExpandText => null;
 
   Widget createRichText({
     required TextAlign textAlign,

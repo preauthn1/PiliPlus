@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -92,7 +93,7 @@ Widget? addWidget(
                           overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(height: 1),
-                        Text.rich(
+                        TvRichText(
                           TextSpan(
                             style: TextStyle(
                               color: theme.colorScheme.outline,
@@ -242,7 +243,7 @@ Widget? addWidget(
                           ),
                         ),
                       if (content.desc?.text?.isNotEmpty == true)
-                        Text.rich(
+                        TvRichText(
                           TextSpan(
                             children: [
                               WidgetSpan(
@@ -346,7 +347,7 @@ Widget? addWidget(
                               overflow: TextOverflow.ellipsis,
                             ),
                             if (e.price?.isNotEmpty == true)
-                              Text.rich(
+                              TvRichText(
                                 TextSpan(
                                   children: [
                                     TextSpan(

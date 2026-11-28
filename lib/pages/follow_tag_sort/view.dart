@@ -89,7 +89,8 @@ class _FollowTagSortPageState extends State<FollowTagSortPage>
       ),
       itemCount: _customTags.length,
       itemBuilder: (context, index) {
-        return _buildItem(_customTags[index]);
+        return reorderRow(index: index, length: _customTags.length,
+            move: onReorderItem, child: _buildItem(_customTags[index]));
       },
     );
   }

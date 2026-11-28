@@ -349,6 +349,8 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
               onTap: () {
                 Get.back();
                 showModalBottomSheet(
+                  useRootNavigator: PlatformUtils.isTV,
+                  requestFocus: PlatformUtils.isTV ? true : null,
                   context: context,
                   isScrollControlled: true,
                   useSafeArea: true,

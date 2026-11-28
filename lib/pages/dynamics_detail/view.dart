@@ -550,6 +550,8 @@ class _DynamicDetailPageState
                         text: '转发',
                         stat: forward,
                         onPressed: (_) => showModalBottomSheet(
+                          useRootNavigator: PlatformUtils.isTV,
+                          requestFocus: PlatformUtils.isTV ? true : null,
                           context: context,
                           isScrollControlled: true,
                           useSafeArea: true,

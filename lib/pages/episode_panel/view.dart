@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
@@ -431,7 +432,7 @@ class _EpisodePanelState extends State<EpisodePanel>
         height: 110,
         child: Material(
           type: .transparency,
-          child: InkWell(
+          child: TvInkWell(
             onTap: () {
               if (isCurrentIndex) return;
               if (episode.badge == "会员" &&

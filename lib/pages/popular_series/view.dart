@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -109,7 +110,7 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
 
   Widget _buildSeriesList(PopularSeriesConfig config) {
     final colorScheme = ColorScheme.of(context);
-    Widget child = GestureDetector(
+    Widget child = TvGestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
         final number = _controller.number;

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models/common/search/search_type.dart';
 import 'package:PiliPlus/models/common/search/video_search_type.dart';
@@ -84,6 +85,8 @@ class SearchVideoController
 
   void onShowFilterDialog(BuildContext context) {
     showModalBottomSheet(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       useSafeArea: true,
       isScrollControlled: true,

@@ -1,5 +1,8 @@
 import 'dart:math' show min;
 
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -113,7 +116,7 @@ class _AudioPageState extends State<AudioPage> {
             }),
           Builder(
             builder: (context) {
-              return PopupMenuButton<ListOrder>(
+              return TvPopupMenuButton<ListOrder>(
                 tooltip: '排序',
                 icon: const Icon(Icons.sort, size: 22),
                 initialValue: _controller.order,
@@ -202,6 +205,8 @@ class _AudioPageState extends State<AudioPage> {
         initialScrollOffset: initialScrollOffset,
       );
       showModalBottomSheet(
+        useRootNavigator: PlatformUtils.isTV,
+        requestFocus: PlatformUtils.isTV ? true : null,
         context: context,
         useSafeArea: true,
         isScrollControlled: true,
@@ -281,7 +286,7 @@ class _AudioPageState extends State<AudioPage> {
                                 );
                               }
                             },
-                            title: Text.rich(
+                            title: TvRichText(
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: isCurr
@@ -328,7 +333,7 @@ class _AudioPageState extends State<AudioPage> {
                           _controller.playIndex(index);
                         }
                       },
-                      title: Text.rich(
+                      title: TvRichText(
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: isCurr
@@ -451,6 +456,8 @@ class _AudioPageState extends State<AudioPage> {
 
   void _showPlaySettings() {
     showModalBottomSheet(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -543,7 +550,7 @@ class _AudioPageState extends State<AudioPage> {
   }) {
     final isCurr = playMode == _controller.playMode.value;
     final color = isCurr ? colorScheme.primary : colorScheme.outline;
-    return GestureDetector(
+    return TvGestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
         Get.back();
@@ -583,6 +590,8 @@ class _AudioPageState extends State<AudioPage> {
 
   void _showMore() {
     showModalBottomSheet(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -919,7 +928,7 @@ class _AudioPageState extends State<AudioPage> {
                   key: const PageStorageKey(_AudioPageState),
                   children: [
                     Center(
-                      child: GestureDetector(
+                      child: TvGestureDetector(
                         onTap: () => PageUtils.imageView(
                           imgList: [SourceModel(url: cover)],
                         ),
@@ -941,7 +950,7 @@ class _AudioPageState extends State<AudioPage> {
                     ),
                     const SizedBox(height: 12),
                     if (audioItem.owner.hasName()) ...[
-                      GestureDetector(
+                      TvGestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
                           _controller.player?.pause();
@@ -973,7 +982,7 @@ class _AudioPageState extends State<AudioPage> {
                           Icons.headphones_outlined,
                           color: colorScheme.outline,
                         ),
-                        Text.rich(
+                        TvRichText(
                           TextSpan(
                             children: [
                               TextSpan(

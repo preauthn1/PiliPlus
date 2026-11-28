@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/dial_prefix.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -41,6 +43,32 @@ class _LoginPageState extends State<LoginPage> {
     _loginPageCtr.didChangeDependencies(context);
   }
 
+  Future<void> _saveCode(String authCode) async {
+    final boundary = globalKey.currentContext?.findRenderObject();
+    if (boundary is! RenderRepaintBoundary ||
+        !boundary.attached ||
+        !boundary.hasSize) {
+      return;
+    }
+    SmartDialog.showLoading(msg: '正在生成截图');
+    Uint8List? bytes;
+    try {
+      final image = await boundary.toImage(pixelRatio: 3);
+      try {
+        bytes = (await image.toByteData(format: .png))?.buffer.asUint8List();
+      } finally {
+        image.dispose();
+      }
+    } finally {
+      SmartDialog.dismiss(status: SmartStatus.loading);
+    }
+    if (bytes != null) {
+      final name =
+          "${Constants.appName}_loginQRCode_${authCode.hashCode.toUnsigned(32).toRadixString(16)}";
+      await ImageUtils.saveByteImg(bytes: bytes, fileName: name);
+    }
+  }
+
   Widget loginByQRCode(ThemeData theme) {
     return Column(
       children: [
@@ -57,43 +85,35 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
         const SizedBox(height: 5),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TextButton.icon(
-              onPressed: _loginPageCtr.refreshQRCode,
-              icon: const Icon(Icons.refresh),
-              label: const Text('刷新二维码'),
-            ),
-            TextButton.icon(
-              onPressed: () async {
-                SmartDialog.showLoading(msg: '正在生成截图');
-                final boundary =
-                    globalKey.currentContext!.findRenderObject()
-                        as RenderRepaintBoundary;
-                final image = await boundary.toImage(pixelRatio: 3);
-                final byteData = await image.toByteData(format: .png);
-                final pngBytes = byteData!.buffer.asUint8List();
-                image.dispose();
-                SmartDialog.dismiss();
-                final picName =
-                    "${Constants.appName}_loginQRCode_${_loginPageCtr.codeInfo.value.data.authCode.hashCode.toUnsigned(32).toRadixString(16)}";
-                ImageUtils.saveByteImg(bytes: pngBytes, fileName: picName);
-              },
-              icon: const Icon(Icons.save),
-              label: const Text('保存至相册'),
-            ),
-            if (kDebugMode || PlatformUtils.isMobile)
+        Obx(() {
+          final code = _loginPageCtr.codeInfo.value.dataOrNull;
+          return Wrap(
+            alignment: WrapAlignment.center,
+            children: [
               TextButton.icon(
-                onPressed: () => PageUtils.launchURL(
-                  'bilibili://browser?url=${Uri.encodeComponent(_loginPageCtr.codeInfo.value.data.url)}',
-                  mode: LaunchMode.externalNonBrowserApplication,
-                ),
-                icon: const Icon(Icons.open_in_browser_outlined),
-                label: const Text('其他应用打开'),
+                onPressed: _loginPageCtr.refreshQRCode,
+                icon: const Icon(Icons.refresh),
+                label: const Text('刷新二维码'),
               ),
-          ],
-        ),
+              TextButton.icon(
+                onPressed: code == null ? null : () => _saveCode(code.authCode),
+                icon: const Icon(Icons.save),
+                label: const Text('保存至相册'),
+              ),
+              if (kDebugMode || PlatformUtils.isMobile)
+                TextButton.icon(
+                  onPressed: code == null
+                      ? null
+                      : () => PageUtils.launchURL(
+                          'bilibili://browser?url=${Uri.encodeComponent(code.url)}',
+                          mode: LaunchMode.externalNonBrowserApplication,
+                        ),
+                  icon: const Icon(Icons.open_in_browser_outlined),
+                  label: const Text('其他应用打开'),
+                ),
+            ],
+          );
+        }),
         RepaintBoundary(
           key: globalKey,
           child: Obx(
@@ -135,11 +155,13 @@ class _LoginPageState extends State<LoginPage> {
         Obx(
           () {
             final url = _loginPageCtr.codeInfo.value.dataOrNull?.url ?? '';
-            return GestureDetector(
-              onTap: () => Utils.copyText(
-                url,
-                toastText: '已复制到剪贴板，可粘贴至已登录的app私信处发送，然后点击已发送的链接打开',
-              ),
+            return TvGestureDetector(
+              onTap: url.isEmpty
+                  ? null
+                  : () => Utils.copyText(
+                      url,
+                      toastText: '已复制到剪贴板，可粘贴至已登录的app私信处发送，然后点击已发送的链接打开',
+                    ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 20,
@@ -377,7 +399,7 @@ class _LoginPageState extends State<LoginPage> {
                 const SizedBox(width: 12),
                 Builder(
                   builder: (context) {
-                    return PopupMenuButton(
+                    return TvPopupMenuButton(
                       padding: EdgeInsets.zero,
                       tooltip:
                           '选择国际冠码，'

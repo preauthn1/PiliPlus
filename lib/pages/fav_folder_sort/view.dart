@@ -79,7 +79,8 @@ class _FavFolderSortPageState extends State<FavFolderSortPage>
       itemBuilder: (context, index) {
         final item = sortList[index];
         final key = item.id.toString();
-        return SizedBox(
+        return reorderRow(index: index, length: sortList.length, firstMovable: 1, move: onReorderItem,
+          child: SizedBox(
           key: Key(key),
           height: 110,
           child: FavVideoItem(
@@ -89,6 +90,7 @@ class _FavFolderSortPageState extends State<FavFolderSortPage>
                 ? () => SmartDialog.showToast('默认收藏夹不支持排序')
                 : null,
           ),
+        ),
         );
       },
     );

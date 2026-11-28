@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:math' show max;
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart'
     show tabBarScrollPhysics;
@@ -242,7 +243,7 @@ class _PayCoinsPageState extends State<PayCoinsPage>
     final index = _pageIndex.value;
     final canPay = _canPay(index);
     final payImg = _getPayImage(index, canPay);
-    return GestureDetector(
+    return TvGestureDetector(
       onTap: canPay ? _onPayCoin : null,
       onVerticalDragStart: canPay
           ? (e) {
@@ -347,7 +348,7 @@ class _PayCoinsPageState extends State<PayCoinsPage>
                           if (_isPaying) {
                             return const SizedBox.shrink();
                           }
-                          return GestureDetector(
+                          return TvGestureDetector(
                             onTap: index == 0 ? null : () => _onScroll(0),
                             behavior: HitTestBehavior.opaque,
                             child: Padding(
@@ -370,7 +371,7 @@ class _PayCoinsPageState extends State<PayCoinsPage>
                         if (_isPaying) {
                           return const SizedBox.shrink();
                         }
-                        return GestureDetector(
+                        return TvGestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: index == 1 ? null : () => _onScroll(1),
                           child: Padding(
@@ -423,7 +424,7 @@ class _PayCoinsPageState extends State<PayCoinsPage>
                 clipBehavior: Clip.none,
                 alignment: Alignment.centerLeft,
                 children: [
-                  GestureDetector(
+                  TvGestureDetector(
                     onTap: () {
                       final newVal = !_coinWithLike.value;
                       _coinWithLike.value = newVal;
@@ -451,7 +452,7 @@ class _PayCoinsPageState extends State<PayCoinsPage>
                     ),
                   ),
                   Center(
-                    child: GestureDetector(
+                    child: TvGestureDetector(
                       onTap: Get.back,
                       behavior: HitTestBehavior.opaque,
                       child: SizedBox(

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
 import 'package:PiliPlus/http/pgc.dart';
@@ -94,7 +96,7 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
                 children: List.generate(
                   5,
                   (index) {
-                    return Obx(
+                    final star = Obx(
                       () => index <= _score.value - 1
                           ? const Icon(
                               CustomIcons.star_favorite_solid,
@@ -107,6 +109,10 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
                               color: Colors.grey,
                             ),
                     );
+                    return TvNavigation.enabledOf(context)
+                        ? IconButton(tooltip: '${index + 1} 星', icon: star,
+                            onPressed: () => _onScore(index * 50))
+                        : star;
                   },
                 ),
               ),
@@ -154,7 +160,7 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
         if (!_isMod)
           Padding(
             padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12),
-            child: GestureDetector(
+            child: TvGestureDetector(
               behavior: .opaque,
               onTap: _shareFeed.toggle,
               child: Obx(

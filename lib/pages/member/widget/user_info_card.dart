@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/avatars.dart';
@@ -116,7 +117,7 @@ class UserInfoCard extends StatelessWidget {
       '${type.title}: $count',
       alignment: const Alignment(0.0, -0.8),
     );
-    return GestureDetector(
+    return TvGestureDetector(
       behavior: .opaque,
       onTap: onTap,
       onLongPress: PlatformUtils.isMobile ? onShowCount : null,
@@ -178,7 +179,7 @@ class UserInfoCard extends StatelessWidget {
         }
       }
       try {
-        liveMedal = GestureDetector(
+        liveMedal = TvGestureDetector(
           onTap: showLiveMedalWall,
           child: MedalWidget(
             medalName: detailV2.medalName!,
@@ -200,7 +201,7 @@ class UserInfoCard extends StatelessWidget {
         runSpacing: 8,
         crossAxisAlignment: .center,
         children: [
-          GestureDetector(
+          TvGestureDetector(
             onTap: () => Utils.copyText(card.name!),
             child: Text(
               card.name!,
@@ -328,7 +329,7 @@ class UserInfoCard extends StatelessWidget {
         runSpacing: 8,
         crossAxisAlignment: .center,
         children: [
-          GestureDetector(
+          TvGestureDetector(
             onTap: () => Utils.copyText(card.mid.toString()),
             child: Text(
               'UID: ${card.mid}',
@@ -346,7 +347,7 @@ class UserInfoCard extends StatelessWidget {
                 ),
               );
               if (hasUri) {
-                return GestureDetector(
+                return TvGestureDetector(
                   onTap: () => PiliScheme.routePushFromUrl(item.uri!),
                   child: child,
                 );
@@ -620,7 +621,7 @@ class UserInfoCard extends StatelessWidget {
     }
     final controller = headerControllerBuilder();
     final memCacheWidth = width.cacheSize(context);
-    return GestureDetector(
+    return TvGestureDetector(
       behavior: .opaque,
       onTap: () => PageUtils.imageView(
         initialPage: controller.page?.round() ?? 0,
@@ -691,7 +692,7 @@ class UserInfoCard extends StatelessWidget {
     Alignment alignment = .center,
   }) {
     final img = fullCover ?? imgUrl;
-    return GestureDetector(
+    return TvGestureDetector(
       behavior: .opaque,
       onTap: () => PageUtils.imageView(imgList: [SourceModel(url: img)]),
       child: fromHero(
@@ -773,7 +774,7 @@ class UserInfoCard extends StatelessWidget {
       ),
     );
     if (prInfo.url?.isNotEmpty ?? false) {
-      return GestureDetector(
+      return TvGestureDetector(
         onTap: () => PageUtils.handleWebview(prInfo.url!),
         child: child,
       );
@@ -827,7 +828,7 @@ class UserInfoCard extends StatelessWidget {
     String desc,
     VoidCallback onTap,
   ) {
-    return GestureDetector(
+    return TvGestureDetector(
       onTap: onTap,
       child: Row(
         mainAxisSize: .min,
@@ -953,7 +954,7 @@ class UserInfoCard extends StatelessWidget {
         ],
       ),
     );
-    return GestureDetector(
+    return TvGestureDetector(
       onTap: () => FollowedPage.toFollowedPage(mid: card.mid, name: card.name),
       child: child,
     );

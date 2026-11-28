@@ -22,12 +22,15 @@ import 'package:PiliPlus/common/widgets/gesture/horizontal_drag_gesture_recogniz
 import 'package:PiliPlus/common/widgets/gesture/image_horizontal_drag_gesture_recognizer.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:easy_debounce/easy_throttle.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart' show FrictionSimulation;
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
-import 'package:flutter/services.dart' show HardwareKeyboard;
+import 'package:flutter/services.dart'
+    show HardwareKeyboard, KeyUpEvent, LogicalKeyboardKey;
 
 ///
 /// created by dom on 2026/02/14
@@ -465,7 +468,7 @@ class _ViewerState extends State<Viewer> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return Listener(
+    final image = Listener(
       behavior: .opaque,
       onPointerDown: _onPointerDown,
       onPointerPanZoomStart: _onPointerPanZoomStart,
@@ -475,6 +478,37 @@ class _ViewerState extends State<Viewer> with SingleTickerProviderStateMixin {
           transform: _matrix,
           child: widget.child,
         ),
+      ),
+    );
+    if (!TvNavigation.enabledOf(context)) return image;
+    void zoom() {
+      _downPos = widget.containerSize.center(Offset.zero);
+      _onDoubleTap();
+    }
+
+    return Focus(
+      canRequestFocus: false,
+      onKeyEvent: (_, event) {
+        final viewport = widget.containerSize;
+        final step = switch (event.logicalKey) {
+          LogicalKeyboardKey.arrowUp => Offset(0, viewport.height / 3),
+          LogicalKeyboardKey.arrowDown => Offset(0, -viewport.height / 3),
+          LogicalKeyboardKey.arrowLeft => Offset(viewport.width / 3, 0),
+          LogicalKeyboardKey.arrowRight => Offset(-viewport.width / 3, 0),
+          _ => Offset.zero,
+        };
+        if (step == Offset.zero || event is KeyUpEvent) return .ignored;
+        final next = _clampPosition(_position + step, _scale);
+        if ((next - _position).distance < 1) return .ignored;
+        _stopFling();
+        setState(() => _position = next);
+        return .handled;
+      },
+      child: TvGestureDetector(
+        onTap: zoom,
+        onLongPress: zoom,
+        longPressLabel: '缩放图片',
+        child: image,
       ),
     );
   }

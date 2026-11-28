@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -100,6 +102,8 @@ class ReplyItemGrpc extends StatelessWidget {
     final colorScheme = ColorScheme.of(context);
 
     void showMore() => showModalBottomSheet(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -136,8 +140,9 @@ class ReplyItemGrpc extends StatelessWidget {
     }
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: TvInkWell(
         onTap: () => replyReply?.call(replyItem, null),
+        opensMenu: true,
         onLongPress: showMore,
         onSecondaryTap: PlatformUtils.isMobile ? null : showMore,
         child: child,
@@ -147,7 +152,7 @@ class ReplyItemGrpc extends StatelessWidget {
 
   Widget _buildHeader(BuildContext context, ColorScheme colorScheme) {
     final member = replyItem.member;
-    Widget header = GestureDetector(
+    Widget header = TvGestureDetector(
       onTap: () {
         feedBack();
         Get.toNamed('/member?mid=${replyItem.mid}');
@@ -295,7 +300,7 @@ class ReplyItemGrpc extends StatelessWidget {
     ColorScheme colorScheme,
     ReplyControl_VoteOption voteOption,
   ) {
-    return Text.rich(
+    return TvRichText(
       TextSpan(
         children: [
           switch (voteOption.labelKind) {
@@ -594,6 +599,8 @@ class ReplyItemGrpc extends StatelessWidget {
                   }
                 }
                 void showMore() => showModalBottomSheet(
+                  useRootNavigator: PlatformUtils.isTV,
+                  requestFocus: PlatformUtils.isTV ? true : null,
                   context: context,
                   useSafeArea: true,
                   isScrollControlled: true,
@@ -609,10 +616,11 @@ class ReplyItemGrpc extends StatelessWidget {
                     );
                   },
                 );
-                return InkWell(
+                return TvInkWell(
                   borderRadius: borderRadius,
                   onTap: () =>
                       replyReply?.call(replyItem, childReply.id.toInt()),
+                  opensMenu: true,
                   onLongPress: showMore,
                   onSecondaryTap: PlatformUtils.isMobile ? null : showMore,
                   child: Padding(
@@ -681,7 +689,7 @@ class ReplyItemGrpc extends StatelessWidget {
                   padding: length == 1
                       ? const .fromLTRB(8, 6, 8, 6)
                       : const .fromLTRB(8, 5, 8, 8),
-                  child: Text.rich(
+                  child: TvRichText(
                     TextSpan(
                       style: const TextStyle(fontSize: 12),
                       children: [
@@ -1080,7 +1088,7 @@ class ReplyItemGrpc extends StatelessWidget {
                     final colorScheme = ColorScheme.of(context);
                     return AlertDialog(
                       title: const Text('删除评论'),
-                      content: Text.rich(
+                      content: TvRichText(
                         TextSpan(
                           children: [
                             const TextSpan(text: '确定删除这条评论吗？\n\n'),

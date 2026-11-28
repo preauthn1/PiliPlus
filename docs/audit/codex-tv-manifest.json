@@ -1,0 +1,6775 @@
+{
+  "commit": "25ae861ae59923806291a59b1ba5dede8e06d85b",
+  "files": [
+    {
+      "path": ".fvmrc",
+      "lines": 3,
+      "read": true
+    },
+    {
+      "path": ".github/workflows/build.yml",
+      "lines": 173,
+      "read": true
+    },
+    {
+      "path": "android/app/build.gradle.kts",
+      "lines": 102,
+      "read": true
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "lines": 266,
+      "read": true
+    },
+    {
+      "path": "android/app/src/main/java/com/example/piliplus/AndroidHelper.java",
+      "lines": 272,
+      "read": true
+    },
+    {
+      "path": "android/app/src/main/kotlin/com/example/piliplus/MainActivity.kt",
+      "lines": 66,
+      "read": true
+    },
+    {
+      "path": "docs/audit/tv-usability-plan.md",
+      "lines": 177,
+      "read": true
+    },
+    {
+      "path": "lib/build_config.dart",
+      "lines": 16,
+      "read": true
+    },
+    {
+      "path": "lib/common/assets.dart",
+      "lines": 56,
+      "read": true
+    },
+    {
+      "path": "lib/common/constants.dart",
+      "lines": 44,
+      "read": true
+    },
+    {
+      "path": "lib/common/dial_prefix.dart",
+      "lines": 220,
+      "read": true
+    },
+    {
+      "path": "lib/common/skeleton/dynamic_card.dart",
+      "lines": 115,
+      "read": true
+    },
+    {
+      "path": "lib/common/skeleton/fav_pgc_item.dart",
+      "lines": 66,
+      "read": true
+    },
+    {
+      "path": "lib/common/skeleton/media_bangumi.dart",
+      "lines": 82,
+      "read": true
+    },
+    {
+      "path": "lib/common/skeleton/msg_feed_sys_msg_.dart",
+      "lines": 53,
+      "read": true
+    },
+    {
+      "path": "lib/common/skeleton/msg_feed_top.dart",
+      "lines": 36,
+      "read": true
+    },
+    {
+      "path": "lib/common/skeleton/skeleton.dart",
+      "lines": 65,
+      "read": true
+    },
+    {
+      "path": "lib/common/skeleton/space_opus.dart",
+      "lines": 45,
+      "read": true
+    },
+    {
+      "path": "lib/common/skeleton/video_card_h.dart",
+      "lines": 74,
+      "read": true
+    },
+    {
+      "path": "lib/common/skeleton/video_card_v.dart",
+      "lines": 68,
+      "read": true
+    },
+    {
+      "path": "lib/common/skeleton/video_reply.dart",
+      "lines": 87,
+      "read": true
+    },
+    {
+      "path": "lib/common/skeleton/whisper_item.dart",
+      "lines": 41,
+      "read": true
+    },
+    {
+      "path": "lib/common/style.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/animated_height.dart",
+      "lines": 331,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/animated_multi_height.dart",
+      "lines": 260,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/appbar/appbar.dart",
+      "lines": 62,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/avatars.dart",
+      "lines": 57,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/back_detector.dart",
+      "lines": 45,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/badge.dart",
+      "lines": 127,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/button/icon_button.dart",
+      "lines": 35,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/button/more_btn.dart",
+      "lines": 35,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/button/toolbar_icon_button.dart",
+      "lines": 40,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/color_palette.dart",
+      "lines": 79,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/colored_box_transition.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/context_menu/dyn_menu_helper.dart",
+      "lines": 119,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/context_menu/live_menu_helper.dart",
+      "lines": 40,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/context_menu/reply_menu_helper.dart",
+      "lines": 113,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/cropped_image.dart",
+      "lines": 152,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/custom_arc.dart",
+      "lines": 110,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/custom_height_widget.dart",
+      "lines": 95,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/custom_icon.dart",
+      "lines": 42,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/custom_toast.dart",
+      "lines": 96,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/custom_tooltip.dart",
+      "lines": 327,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/dialog/dialog.dart",
+      "lines": 102,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/dialog/export_import.dart",
+      "lines": 268,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/dialog/report.dart",
+      "lines": 267,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/dialog/report_member.dart",
+      "lines": 167,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/dialog/simple_dialog_option.dart",
+      "lines": 29,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/disabled_icon.dart",
+      "lines": 162,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/draggable_sheet/dyn.dart",
+      "lines": 81,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/dynamic_sliver_app_bar/dynamic_sliver_app_bar.dart",
+      "lines": 492,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/dynamic_sliver_app_bar/rendering/sliver_persistent_header.dart",
+      "lines": 285,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/dynamic_sliver_app_bar/sliver_persistent_header.dart",
+      "lines": 148,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/emote_span.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/expandable.dart",
+      "lines": 140,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/extra_hittest_stack.dart",
+      "lines": 94,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/floating_navigation_bar.dart",
+      "lines": 774,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/chat_list_view.dart",
+      "lines": 399,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/list_tile.dart",
+      "lines": 1953,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/pop_scope.dart",
+      "lines": 86,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/popup_menu.dart",
+      "lines": 157,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/refresh_indicator.dart",
+      "lines": 670,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/text/text.dart",
+      "lines": 461,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/text_field/controller.dart",
+      "lines": 1058,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/text_field/cupertino/spell_check_suggestions_toolbar.dart",
+      "lines": 179,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/text_field/cupertino/text_field.dart",
+      "lines": 2111,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/text_field/editable.dart",
+      "lines": 3431,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/text_field/editable_text.dart",
+      "lines": 7141,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/text_field/spell_check.dart",
+      "lines": 121,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/text_field/spell_check_suggestions_toolbar.dart",
+      "lines": 281,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/text_field/system_context_menu.dart",
+      "lines": 232,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/text_field/text_field.dart",
+      "lines": 2040,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/text_field/text_selection.dart",
+      "lines": 3684,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/vertical_slider.dart",
+      "lines": 2680,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/flutter/vertical_tabs.dart",
+      "lines": 2404,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/fractionally_sized_box.dart",
+      "lines": 115,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart",
+      "lines": 83,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/gesture/image_horizontal_drag_gesture_recognizer.dart",
+      "lines": 94,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/gesture/immediate_tap_gesture_recognizer.dart",
+      "lines": 185,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/gesture/mouse_interactive_viewer.dart",
+      "lines": 854,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/gesture/player_gesture_recognizer.dart",
+      "lines": 28,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/gesture/tap_gesture_recognizer.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/image/cached_network_svg_image.dart",
+      "lines": 177,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/image/image_save.dart",
+      "lines": 196,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/image/network_img_layer.dart",
+      "lines": 130,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/image_grid/image_grid_builder.dart",
+      "lines": 651,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/image_grid/image_grid_view.dart",
+      "lines": 287,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/image_viewer/gallery_viewer.dart",
+      "lines": 723,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/image_viewer/hero.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/image_viewer/hero_dialog_route.dart",
+      "lines": 59,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/image_viewer/image.dart",
+      "lines": 676,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/image_viewer/loading_indicator.dart",
+      "lines": 135,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/image_viewer/viewer.dart",
+      "lines": 580,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/keep_alive_wrapper.dart",
+      "lines": 35,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/loading_widget.dart",
+      "lines": 45,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/loading_widget/http_error.dart",
+      "lines": 62,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/loading_widget/loading_widget.dart",
+      "lines": 25,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/loading_widget/m3e_loading_indicator.dart",
+      "lines": 257,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/loading_widget/morphs.dart",
+      "lines": 41,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/main_layout.dart",
+      "lines": 109,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/marquee.dart",
+      "lines": 491,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/only_layout_widget.dart",
+      "lines": 45,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/pair.dart",
+      "lines": 19,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/pendant_avatar.dart",
+      "lines": 173,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/player_bar.dart",
+      "lines": 132,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/progress_bar/audio_video_progress_bar.dart",
+      "lines": 887,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/progress_bar/segment_progress_bar.dart",
+      "lines": 374,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/progress_bar/video_progress_indicator.dart",
+      "lines": 156,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/radio_widget.dart",
+      "lines": 155,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/refresh_layout.dart",
+      "lines": 178,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/reorder_mixin.dart",
+      "lines": 40,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/route_aware_mixin.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/scaffold/bottom_sheet.dart",
+      "lines": 88,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/scaffold/bottom_sheet_layout.dart",
+      "lines": 73,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/scaffold/mini_scaffold.dart",
+      "lines": 220,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/scaffold/simple_scaffold.dart",
+      "lines": 132,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/scale_app.dart",
+      "lines": 120,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/scroll_behavior.dart",
+      "lines": 54,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/scroll_physics.dart",
+      "lines": 124,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/select_mask.dart",
+      "lines": 38,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/selection_text.dart",
+      "lines": 50,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/self_sized_horizontal_list.dart",
+      "lines": 59,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/simple_app_bar.dart",
+      "lines": 38,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/simple_colored_box.dart",
+      "lines": 68,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/sliver/sliver_constrained_cross_axis.dart",
+      "lines": 77,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/sliver/sliver_floating_header.dart",
+      "lines": 229,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/sliver/sliver_pinned_dynamic_header.dart",
+      "lines": 122,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/sliver/sliver_pinned_header.dart",
+      "lines": 118,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/sliver/sliver_to_box_adapter.dart",
+      "lines": 85,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/sliver/trending_header.dart",
+      "lines": 55,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/sliver/video_header.dart",
+      "lines": 68,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/sliver_wrap.dart",
+      "lines": 341,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/slotted_layout_helper.dart",
+      "lines": 35,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/stat/stat.dart",
+      "lines": 41,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/stateful_builder.dart",
+      "lines": 36,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/svg/level_icon.dart",
+      "lines": 293,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/svg/play_icon.dart",
+      "lines": 218,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/tap_region_surface.dart",
+      "lines": 46,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/text_ellipsis/paragraph_ellipsis.dart",
+      "lines": 115,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/text_ellipsis/rich_text_ellipsis.dart",
+      "lines": 42,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/text_ellipsis/text_ellipsis.dart",
+      "lines": 76,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/text_more/paragraph_more.dart",
+      "lines": 149,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/text_more/rich_text_more.dart",
+      "lines": 72,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/text_more/text_more.dart",
+      "lines": 89,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/time_picker.dart",
+      "lines": 60,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/translucent_column.dart",
+      "lines": 115,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/translucent_row.dart",
+      "lines": 99,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/tv_actions.dart",
+      "lines": 288,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/tv_navigation.dart",
+      "lines": 404,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/tv_popup_menu.dart",
+      "lines": 73,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/tv_text_links.dart",
+      "lines": 94,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/tv_web_input.dart",
+      "lines": 218,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/video_card/video_card_h.dart",
+      "lines": 257,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/video_card/video_card_v.dart",
+      "lines": 275,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/video_popup_menu.dart",
+      "lines": 333,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/view_insets_safe_area.dart",
+      "lines": 19,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/view_safe_area.dart",
+      "lines": 29,
+      "read": true
+    },
+    {
+      "path": "lib/common/widgets/view_sliver_safe_area.dart",
+      "lines": 23,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/audio.dart",
+      "lines": 133,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/account/service/v1.pb.dart",
+      "lines": 217,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/account/service/v1.pbenum.dart",
+      "lines": 37,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/account/service/v1.pbjson.dart",
+      "lines": 94,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/archive/middleware/v1.pb.dart",
+      "lines": 142,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/archive/middleware/v1.pbenum.dart",
+      "lines": 37,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/archive/middleware/v1.pbjson.dart",
+      "lines": 57,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/archive/v1.pb.dart",
+      "lines": 1426,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/archive/v1.pbenum.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/archive/v1.pbjson.dart",
+      "lines": 274,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/card/v1.pb.dart",
+      "lines": 9211,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/card/v1.pbenum.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/card/v1.pbjson.dart",
+      "lines": 2643,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/dynamic/common.pb.dart",
+      "lines": 105,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/dynamic/common.pbenum.dart",
+      "lines": 43,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/dynamic/common.pbjson.dart",
+      "lines": 55,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/dynamic/v1.pb.dart",
+      "lines": 10765,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/dynamic/v1.pbenum.dart",
+      "lines": 328,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/dynamic/v1.pbjson.dart",
+      "lines": 2966,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/dynamic/v2.pb.dart",
+      "lines": 46105,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/dynamic/v2.pbenum.dart",
+      "lines": 2498,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/dynamic/v2.pbjson.dart",
+      "lines": 15580,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/im/v1.pb.dart",
+      "lines": 6733,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/im/v1.pbenum.dart",
+      "lines": 522,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/im/v1.pbjson.dart",
+      "lines": 2652,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/interfaces/v1.pb.dart",
+      "lines": 8558,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/interfaces/v1.pbenum.dart",
+      "lines": 264,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/interfaces/v1.pbjson.dart",
+      "lines": 2346,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/listener/v1.pb.dart",
+      "lines": 9778,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/listener/v1.pbenum.dart",
+      "lines": 397,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/listener/v1.pbjson.dart",
+      "lines": 3006,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/playurl/v1.pb.dart",
+      "lines": 6007,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/playurl/v1.pbenum.dart",
+      "lines": 341,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/playurl/v1.pbjson.dart",
+      "lines": 2297,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/viewunite/common.pb.dart",
+      "lines": 20501,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/viewunite/common.pbenum.dart",
+      "lines": 748,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/viewunite/common.pbjson.dart",
+      "lines": 6787,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/viewunite/pgcanymodel.pb.dart",
+      "lines": 2005,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/viewunite/pgcanymodel.pbenum.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/viewunite/pgcanymodel.pbjson.dart",
+      "lines": 636,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/viewunite/v1.pb.dart",
+      "lines": 7980,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/viewunite/v1.pbenum.dart",
+      "lines": 297,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/app/viewunite/v1.pbjson.dart",
+      "lines": 2759,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/community/service/dm/v1.pb.dart",
+      "lines": 8755,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/community/service/dm/v1.pbenum.dart",
+      "lines": 382,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/community/service/dm/v1.pbjson.dart",
+      "lines": 3175,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/dagw/component/avatar/common.pb.dart",
+      "lines": 819,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/dagw/component/avatar/common.pbenum.dart",
+      "lines": 164,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/dagw/component/avatar/common.pbjson.dart",
+      "lines": 365,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/dagw/component/avatar/v1.pb.dart",
+      "lines": 971,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/dagw/component/avatar/v1.pbenum.dart",
+      "lines": 97,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/dagw/component/avatar/v1.pbjson.dart",
+      "lines": 470,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/dagw/component/avatar/v1/plugin.pb.dart",
+      "lines": 1351,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/dagw/component/avatar/v1/plugin.pbenum.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/dagw/component/avatar/v1/plugin.pbjson.dart",
+      "lines": 417,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/im/interfaces/v1.pb.dart",
+      "lines": 4823,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/im/interfaces/v1.pbenum.dart",
+      "lines": 93,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/im/interfaces/v1.pbjson.dart",
+      "lines": 1366,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/im/type.pb.dart",
+      "lines": 4477,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/im/type.pbenum.dart",
+      "lines": 225,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/im/type.pbjson.dart",
+      "lines": 1245,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/main/community/reply/v1.pb.dart",
+      "lines": 14152,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/main/community/reply/v1.pbenum.dart",
+      "lines": 640,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/main/community/reply/v1.pbjson.dart",
+      "lines": 4665,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata.pb.dart",
+      "lines": 148,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata.pbenum.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata.pbjson.dart",
+      "lines": 37,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/device.pb.dart",
+      "lines": 371,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/device.pbenum.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/device.pbjson.dart",
+      "lines": 77,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/fawkes.pb.dart",
+      "lines": 179,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/fawkes.pbenum.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/fawkes.pbjson.dart",
+      "lines": 46,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/locale.pb.dart",
+      "lines": 232,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/locale.pbenum.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/locale.pbjson.dart",
+      "lines": 68,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/network.pb.dart",
+      "lines": 196,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/network.pbenum.dart",
+      "lines": 77,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/network.pbjson.dart",
+      "lines": 100,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/parabox.pb.dart",
+      "lines": 137,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/parabox.pbenum.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/parabox.pbjson.dart",
+      "lines": 49,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/restriction.pb.dart",
+      "lines": 154,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/restriction.pbenum.dart",
+      "lines": 41,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/metadata/restriction.pbjson.dart",
+      "lines": 61,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/pagination.pb.dart",
+      "lines": 313,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/pagination.pbenum.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/pagination.pbjson.dart",
+      "lines": 75,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/playershared.pb.dart",
+      "lines": 8074,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/playershared.pbenum.dart",
+      "lines": 934,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/playershared.pbjson.dart",
+      "lines": 3381,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/rpc.pb.dart",
+      "lines": 95,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/rpc.pbenum.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/rpc.pbjson.dart",
+      "lines": 38,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/vas/garb/model.pb.dart",
+      "lines": 717,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/vas/garb/model.pbenum.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/vas/garb/model.pbjson.dart",
+      "lines": 196,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/vas/garb/service.pb.dart",
+      "lines": 505,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/vas/garb/service.pbenum.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/bilibili/vas/garb/service.pbjson.dart",
+      "lines": 188,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/dm.dart",
+      "lines": 32,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/dyn.dart",
+      "lines": 49,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/grpc_req.dart",
+      "lines": 131,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/im.dart",
+      "lines": 227,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/reply.dart",
+      "lines": 167,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/space.dart",
+      "lines": 44,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/url.dart",
+      "lines": 64,
+      "read": true
+    },
+    {
+      "path": "lib/grpc/view.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/http/api.dart",
+      "lines": 1020,
+      "read": true
+    },
+    {
+      "path": "lib/http/black.dart",
+      "lines": 28,
+      "read": true
+    },
+    {
+      "path": "lib/http/browser_ua.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/http/constants.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/http/danmaku.dart",
+      "lines": 186,
+      "read": true
+    },
+    {
+      "path": "lib/http/danmaku_block.dart",
+      "lines": 53,
+      "read": true
+    },
+    {
+      "path": "lib/http/download.dart",
+      "lines": 217,
+      "read": true
+    },
+    {
+      "path": "lib/http/dynamics.dart",
+      "lines": 874,
+      "read": true
+    },
+    {
+      "path": "lib/http/error_msg.dart",
+      "lines": 3,
+      "read": true
+    },
+    {
+      "path": "lib/http/fan.dart",
+      "lines": 30,
+      "read": true
+    },
+    {
+      "path": "lib/http/fav.dart",
+      "lines": 741,
+      "read": true
+    },
+    {
+      "path": "lib/http/follow.dart",
+      "lines": 54,
+      "read": true
+    },
+    {
+      "path": "lib/http/init.dart",
+      "lines": 360,
+      "read": true
+    },
+    {
+      "path": "lib/http/live.dart",
+      "lines": 805,
+      "read": true
+    },
+    {
+      "path": "lib/http/loading_state.dart",
+      "lines": 77,
+      "read": true
+    },
+    {
+      "path": "lib/http/login.dart",
+      "lines": 532,
+      "read": true
+    },
+    {
+      "path": "lib/http/match.dart",
+      "lines": 22,
+      "read": true
+    },
+    {
+      "path": "lib/http/member.dart",
+      "lines": 853,
+      "read": true
+    },
+    {
+      "path": "lib/http/msg.dart",
+      "lines": 636,
+      "read": true
+    },
+    {
+      "path": "lib/http/music.dart",
+      "lines": 65,
+      "read": true
+    },
+    {
+      "path": "lib/http/pgc.dart",
+      "lines": 257,
+      "read": true
+    },
+    {
+      "path": "lib/http/reply.dart",
+      "lines": 260,
+      "read": true
+    },
+    {
+      "path": "lib/http/retry_interceptor.dart",
+      "lines": 82,
+      "read": true
+    },
+    {
+      "path": "lib/http/search.dart",
+      "lines": 322,
+      "read": true
+    },
+    {
+      "path": "lib/http/sponsor_block.dart",
+      "lines": 232,
+      "read": true
+    },
+    {
+      "path": "lib/http/sponsor_block_api.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/http/user.dart",
+      "lines": 593,
+      "read": true
+    },
+    {
+      "path": "lib/http/validate.dart",
+      "lines": 52,
+      "read": true
+    },
+    {
+      "path": "lib/http/video.dart",
+      "lines": 1085,
+      "read": true
+    },
+    {
+      "path": "lib/main.dart",
+      "lines": 388,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/account_type.dart",
+      "lines": 10,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/audio_normalization.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/avatar_badge_type.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/badge_type.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/bar_hide_type.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/dm_block_type.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/dynamic/dynamic_badge_mode.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/dynamic/dynamics_type.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/dynamic/up_panel_position.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/enum_with_label.dart",
+      "lines": 3,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/episode_panel_type.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/fav_order_type.dart",
+      "lines": 10,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/fav_type.dart",
+      "lines": 22,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/follow_order_type.dart",
+      "lines": 10,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/home_tab_type.dart",
+      "lines": 46,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/image_preview_type.dart",
+      "lines": 19,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/image_type.dart",
+      "lines": 1,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/later_view_type.dart",
+      "lines": 16,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/live/live_contribution_rank_type.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/live/live_dm_silent_type.dart",
+      "lines": 1,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/live/live_search_type.dart",
+      "lines": 1,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/member/archive_order_type_app.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/member/archive_order_type_web.dart",
+      "lines": 12,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/member/archive_sort_type_app.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/member/contribute_type.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/member/profile_type.dart",
+      "lines": 1,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/member/search_type.dart",
+      "lines": 1,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/member/tab_type.dart",
+      "lines": 30,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/member/user_info_type.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/member/web_ss_type.dart",
+      "lines": 10,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/msg/msg_type.dart",
+      "lines": 27,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/msg/msg_unread_type.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/nav_bar_config.dart",
+      "lines": 36,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/pgc_review_type.dart",
+      "lines": 24,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/publish_panel_type.dart",
+      "lines": 1,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/rank_type.dart",
+      "lines": 29,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/reply/reply_option_type.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/reply/reply_search_type.dart",
+      "lines": 1,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/reply/reply_sort_type.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/reply/reply_type.dart",
+      "lines": 49,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/search/article_search_type.dart",
+      "lines": 29,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/search/search_type.dart",
+      "lines": 28,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/search/user_search_type.dart",
+      "lines": 24,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/search/video_search_type.dart",
+      "lines": 68,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/setting_type.dart",
+      "lines": 32,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/sponsor_block/action_type.dart",
+      "lines": 10,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/sponsor_block/post_segment_model.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/sponsor_block/segment_model.dart",
+      "lines": 54,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/sponsor_block/segment_type.dart",
+      "lines": 156,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/sponsor_block/skip_type.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/stat_type.dart",
+      "lines": 16,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/super_chat_type.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/super_resolution_type.dart",
+      "lines": 12,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/theme/theme_color_type.dart",
+      "lines": 23,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/theme/theme_type.dart",
+      "lines": 24,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/video/audio_quality.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/video/cdn_type.dart",
+      "lines": 111,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/video/live_quality.dart",
+      "lines": 25,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/video/source_type.dart",
+      "lines": 40,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/video/subtitle_pref_type.dart",
+      "lines": 10,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/video/video_decode_type.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/video/video_quality.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/video/video_type.dart",
+      "lines": 27,
+      "read": true
+    },
+    {
+      "path": "lib/models/common/webview_menu_type.dart",
+      "lines": 12,
+      "read": true
+    },
+    {
+      "path": "lib/models/dynamics/article_content_model.dart",
+      "lines": 424,
+      "read": true
+    },
+    {
+      "path": "lib/models/dynamics/result.dart",
+      "lines": 1367,
+      "read": true
+    },
+    {
+      "path": "lib/models/dynamics/up.dart",
+      "lines": 104,
+      "read": true
+    },
+    {
+      "path": "lib/models/dynamics/vote_model.dart",
+      "lines": 131,
+      "read": true
+    },
+    {
+      "path": "lib/models/home/rcmd/result.dart",
+      "lines": 106,
+      "read": true
+    },
+    {
+      "path": "lib/models/horizontal_video_model.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/models/login/model.dart",
+      "lines": 49,
+      "read": true
+    },
+    {
+      "path": "lib/models/member/info.dart",
+      "lines": 86,
+      "read": true
+    },
+    {
+      "path": "lib/models/member/tags.dart",
+      "lines": 28,
+      "read": true
+    },
+    {
+      "path": "lib/models/model_avatar.dart",
+      "lines": 53,
+      "read": true
+    },
+    {
+      "path": "lib/models/model_hot_video_item.dart",
+      "lines": 89,
+      "read": true
+    },
+    {
+      "path": "lib/models/model_owner.dart",
+      "lines": 34,
+      "read": true
+    },
+    {
+      "path": "lib/models/model_owner.g.dart",
+      "lines": 47,
+      "read": true
+    },
+    {
+      "path": "lib/models/model_rec_video_item.dart",
+      "lines": 51,
+      "read": true
+    },
+    {
+      "path": "lib/models/model_video.dart",
+      "lines": 42,
+      "read": true
+    },
+    {
+      "path": "lib/models/pgc_lcf.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models/search/result.dart",
+      "lines": 451,
+      "read": true
+    },
+    {
+      "path": "lib/models/search/suggest.dart",
+      "lines": 23,
+      "read": true
+    },
+    {
+      "path": "lib/models/user/danmaku_block.dart",
+      "lines": 42,
+      "read": true
+    },
+    {
+      "path": "lib/models/user/danmaku_rule.dart",
+      "lines": 42,
+      "read": true
+    },
+    {
+      "path": "lib/models/user/danmaku_rule_adapter.dart",
+      "lines": 37,
+      "read": true
+    },
+    {
+      "path": "lib/models/user/info.dart",
+      "lines": 169,
+      "read": true
+    },
+    {
+      "path": "lib/models/user/info.g.dart",
+      "lines": 156,
+      "read": true
+    },
+    {
+      "path": "lib/models/user/stat.dart",
+      "lines": 25,
+      "read": true
+    },
+    {
+      "path": "lib/models/user/stat.g.dart",
+      "lines": 47,
+      "read": true
+    },
+    {
+      "path": "lib/models/video/play/url.dart",
+      "lines": 403,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/account_myinfo/data.dart",
+      "lines": 30,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/article/article_info/data.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/article/article_info/stats.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/article/article_list/article.dart",
+      "lines": 32,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/article/article_list/data.dart",
+      "lines": 30,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/article/article_list/list.dart",
+      "lines": 30,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/article/article_list/stats.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/article/article_view/data.dart",
+      "lines": 48,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/article/article_view/ops.dart",
+      "lines": 100,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/article/article_view/opus.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/blacklist/data.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/blacklist/list.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/bubble/base_info.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/bubble/basic_info.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/bubble/category.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/bubble/category_list.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/bubble/content.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/bubble/data.dart",
+      "lines": 33,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/bubble/dyn_list.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/bubble/meta.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/bubble/sort_info.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/bubble/sort_item.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/bubble/tribee_info.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/coin_log/data.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/coin_log/list.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/danmaku/post.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/download/bili_download_entry_info.dart",
+      "lines": 430,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/download/bili_download_media_file_info.dart",
+      "lines": 295,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/download/download_info.dart",
+      "lines": 23,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_mention/data.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_mention/group.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_mention/item.dart",
+      "lines": 36,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_reaction/data.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_reaction/item.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_reserve/data.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_reserve_info/data.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_topic_feed/all_sort_by.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_topic_feed/fold_card_item.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_topic_feed/item.dart",
+      "lines": 24,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_topic_feed/topic_card_list.dart",
+      "lines": 29,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_topic_feed/topic_sort_by_conf.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_topic_pub_search/data.dart",
+      "lines": 22,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_topic_pub_search/page_info.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_topic_top/top_details.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_topic_top/topic_creator.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/dynamic/dyn_topic_top/topic_item.dart",
+      "lines": 35,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/emote/data.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/emote/emote.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/emote/meta.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/emote/package.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_article/author.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_article/cover.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_article/data.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_article/item.dart",
+      "lines": 37,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_article/stat.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_detail/cnt_info.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_detail/data.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_detail/media.dart",
+      "lines": 60,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_detail/ogv.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_detail/ugc.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_folder/data.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_folder/list.dart",
+      "lines": 42,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_note/data.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_note/list.dart",
+      "lines": 31,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_pgc/data.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_pgc/list.dart",
+      "lines": 39,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_pgc/new_ep.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_topic/data.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_topic/page_info.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_topic/topic_item.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/fav/fav_topic/topic_list.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/follow/data.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/follow/list.dart",
+      "lines": 31,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/followee_votes/vote.dart",
+      "lines": 28,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/history/data.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/history/history.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/history/list.dart",
+      "lines": 78,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/history/tab.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/later/bangumi.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/later/data.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/later/list.dart",
+      "lines": 87,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/later/rights.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/later/season.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/later/stat.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_area_list/area_item.dart",
+      "lines": 40,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_area_list/area_list.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_contribution_rank/data.dart",
+      "lines": 19,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_contribution_rank/item.dart",
+      "lines": 28,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_danmaku/danmaku_msg.dart",
+      "lines": 74,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_danmaku/live_emote.dart",
+      "lines": 56,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_dm_block/data.dart",
+      "lines": 16,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_dm_block/shield_info.dart",
+      "lines": 25,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_dm_block/shield_rules.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_dm_block/shield_user_list.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_dm_info/data.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_dm_info/host_list.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_emote/data.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_emote/datum.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_emote/emoticon.dart",
+      "lines": 23,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_feed_index/card_data.dart",
+      "lines": 33,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_feed_index/card_data_item.dart",
+      "lines": 28,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_feed_index/card_data_list_item.dart",
+      "lines": 53,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_feed_index/card_list.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_feed_index/data.dart",
+      "lines": 36,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_feed_index/feedback.dart",
+      "lines": 47,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_feed_index/watched_show.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_follow/data.dart",
+      "lines": 32,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_follow/item.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_medal_wall/data.dart",
+      "lines": 24,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_medal_wall/item.dart",
+      "lines": 36,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_medal_wall/medal_info.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_medal_wall/uinfo_medal.dart",
+      "lines": 35,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_room_info_h5/anchor_info.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_room_info_h5/base_info.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_room_info_h5/data.dart",
+      "lines": 27,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_room_info_h5/room_info.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_room_play_info/codec.dart",
+      "lines": 28,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_room_play_info/data.dart",
+      "lines": 36,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_room_play_info/format.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_room_play_info/playurl.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_room_play_info/playurl_info.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_room_play_info/stream.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_room_play_info/url_info.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_search/data.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_search/room.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_search/room_item.dart",
+      "lines": 33,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_search/user.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_search/user_item.dart",
+      "lines": 27,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_second_list/data.dart",
+      "lines": 24,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_second_list/tag.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_superchat/data.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_superchat/item.dart",
+      "lines": 146,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/live/live_superchat/user_info.dart",
+      "lines": 23,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/login_devices/data.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/login_devices/device.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/login_log/data.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/login_log/list.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/match/match_info/contest.dart",
+      "lines": 50,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/match/match_info/data.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/match/match_info/season.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/match/match_info/team.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/media_list/data.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/media_list/media_list.dart",
+      "lines": 48,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/media_list/page.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/member/coin_like_arc/data.dart",
+      "lines": 16,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/member/coin_like_arc/item.dart",
+      "lines": 42,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/member/search_archive/data.dart",
+      "lines": 22,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/member/search_archive/list.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/member/search_archive/page.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/member/search_archive/slist.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/member/search_archive/vlist.dart",
+      "lines": 51,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/member/season_web/archive.dart",
+      "lines": 29,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/member/season_web/data.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/member/season_web/page.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/member_card_info/card.dart",
+      "lines": 31,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/member_card_info/data.dart",
+      "lines": 22,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/member_guard/data.dart",
+      "lines": 19,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/member_guard/guard_top_list.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/im_user_infos/datum.dart",
+      "lines": 40,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_at/content.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_at/cursor.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_at/data.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_at/item.dart",
+      "lines": 22,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_at/user.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_dnd/uid_setting.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_like/content.dart",
+      "lines": 22,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_like/cursor.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_like/data.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_like/item.dart",
+      "lines": 33,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_like/latest.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_like/total.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_like/user.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_like_detail/card.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_like_detail/data.dart",
+      "lines": 24,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_like_detail/item.dart",
+      "lines": 16,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_like_detail/page.dart",
+      "lines": 10,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_like_detail/user.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_reply/content.dart",
+      "lines": 31,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_reply/cursor.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_reply/data.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_reply/item.dart",
+      "lines": 33,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_reply/user.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msg_sys/data.dart",
+      "lines": 33,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/msgfeed_unread.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msg/session_ss/data.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/msgfeed_unread/data.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/music/bgm_detail.dart",
+      "lines": 140,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/music/bgm_recommend_list.dart",
+      "lines": 53,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pagelist/page_item.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_index_condition/data.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_index_condition/sort.dart",
+      "lines": 39,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_index_condition/value.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_index_result/data.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_index_result/list.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_info_model/area.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_info_model/brief.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_info_model/cooperator.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_info_model/episode.dart",
+      "lines": 60,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_info_model/new_ep.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_info_model/publish.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_info_model/rating.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_info_model/result.dart",
+      "lines": 102,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_info_model/section.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_info_model/stat.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_info_model/up_info.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_info_model/user_progress.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_info_model/user_status.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_rank/data.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_rank/new_ep.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_rank/pgc_rank_item_model.dart",
+      "lines": 31,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_rank/stat.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_review/author.dart",
+      "lines": 27,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_review/data.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_review/list.dart",
+      "lines": 40,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_review/stat.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_timeline/episode.dart",
+      "lines": 29,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_timeline/pgc_timeline.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/pgc/pgc_timeline/result.dart",
+      "lines": 35,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/popular/popular_precious/data.dart",
+      "lines": 16,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/popular/popular_series_list/list.dart",
+      "lines": 12,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/popular/popular_series_one/config.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/popular/popular_series_one/data.dart",
+      "lines": 23,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/relation/data.dart",
+      "lines": 22,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/content.dart",
+      "lines": 30,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/control.dart",
+      "lines": 65,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/cursor.dart",
+      "lines": 48,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/data.dart",
+      "lines": 71,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/folder.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/level_info.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/member.dart",
+      "lines": 81,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/nameplate.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/pagination_reply.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/picture.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/reply.dart",
+      "lines": 125,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/reply_control.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/senior.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/top.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/top_reply.dart",
+      "lines": 123,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/up_action.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/up_selection.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply/upper.dart",
+      "lines": 123,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply2reply/data.dart",
+      "lines": 39,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply2reply/page.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply2reply/root.dart",
+      "lines": 120,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply_interaction/data.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/reply_interaction/interact_status.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/search/search_rcmd/data.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/search/search_trending/data.dart",
+      "lines": 28,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/search/search_trending/list.dart",
+      "lines": 24,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/single_unread/data.dart",
+      "lines": 33,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/achieve.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/archive.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/article.dart",
+      "lines": 22,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/audios.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/card.dart",
+      "lines": 120,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/cheese.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/coin_archive.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/collection_top_simple.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/comic.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/data.dart",
+      "lines": 154,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/elec.dart",
+      "lines": 35,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/favourite2.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/followings_followed_upper.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/guard.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/images.dart",
+      "lines": 23,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/item.dart",
+      "lines": 101,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/level_info.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/like_archive.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/likes.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/list.dart",
+      "lines": 29,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/live.dart",
+      "lines": 41,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/live_fans_wearing.dart",
+      "lines": 44,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/official_verify.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/order.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/pr_info.dart",
+      "lines": 34,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/relation.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/reservation_card_list.dart",
+      "lines": 53,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/season.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/series.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/setting.dart",
+      "lines": 65,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/space_tag.dart",
+      "lines": 32,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/tab.dart",
+      "lines": 79,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/tab2.dart",
+      "lines": 108,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/top.dart",
+      "lines": 86,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space/ugc_season.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_archive/badge.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_archive/data.dart",
+      "lines": 36,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_archive/episodic_button.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_archive/history.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_archive/item.dart",
+      "lines": 52,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_archive/season.dart",
+      "lines": 12,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_article/data.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_article/item.dart",
+      "lines": 29,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_article/stats.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_audio/data.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_audio/item.dart",
+      "lines": 39,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_audio/statistic.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_cheese/data.dart",
+      "lines": 19,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_cheese/item.dart",
+      "lines": 29,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_cheese/page.dart",
+      "lines": 10,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_fav/data.dart",
+      "lines": 19,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_fav/list.dart",
+      "lines": 55,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_fav/media_list_response.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_opus/cover.dart",
+      "lines": 19,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_opus/data.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_opus/item.dart",
+      "lines": 28,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_opus/stat.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_season_series/item.dart",
+      "lines": 24,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_season_series/meta.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_season_series/page.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_season_series/season.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_shop/below_label.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_shop/benefit_info.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_shop/cover.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_shop/data.dart",
+      "lines": 27,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_shop/item.dart",
+      "lines": 42,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space/space_shop/net_price.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space_setting/data.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/space_setting/privacy.dart",
+      "lines": 116,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/sponsor_block/segment_item.dart",
+      "lines": 53,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/sponsor_block/user_info.dart",
+      "lines": 33,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/sub/sub/data.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/sub/sub/list.dart",
+      "lines": 66,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/sub/sub_detail/data.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/sub/sub_detail/media.dart",
+      "lines": 34,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/triple/pgc_triple.dart",
+      "lines": 29,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/triple/ugc_triple.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/upload_bfs/data.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/upower_rank/data.dart",
+      "lines": 28,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/upower_rank/level_info.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/upower_rank/rank_info.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/user_real_name/data.dart",
+      "lines": 16,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/user_real_name/reject_page.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_ai_conclusion/data.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_ai_conclusion/model_result.dart",
+      "lines": 19,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_ai_conclusion/outline.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_ai_conclusion/part_outline.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_detail/arc.dart",
+      "lines": 42,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_detail/argue_info.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_detail/data.dart",
+      "lines": 108,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_detail/desc_v2.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_detail/dimension.dart",
+      "lines": 29,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_detail/episode.dart",
+      "lines": 71,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_detail/page.dart",
+      "lines": 41,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_detail/rights.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_detail/section.dart",
+      "lines": 22,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_detail/staff.dart",
+      "lines": 29,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_detail/stat.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_detail/stat_detail.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_detail/ugc_season.dart",
+      "lines": 27,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_detail/video_detail_response.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_note_list/author.dart",
+      "lines": 40,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_note_list/data.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_note_list/list.dart",
+      "lines": 25,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_note_list/page.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_pbp/data.dart",
+      "lines": 28,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_play_info/data.dart",
+      "lines": 30,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_play_info/interaction.dart",
+      "lines": 34,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_play_info/subtitle.dart",
+      "lines": 31,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_play_info/subtitle_info.dart",
+      "lines": 19,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_play_info/view_point.dart",
+      "lines": 23,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_relation/data.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_shot/data.dart",
+      "lines": 35,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_stein_edgeinfo/choice.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_stein_edgeinfo/data.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_stein_edgeinfo/edges.dart",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_stein_edgeinfo/question.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/models_new/video/video_tag/data.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/pages/about/view.dart",
+      "lines": 309,
+      "read": true
+    },
+    {
+      "path": "lib/pages/article/controller.dart",
+      "lines": 241,
+      "read": true
+    },
+    {
+      "path": "lib/pages/article/view.dart",
+      "lines": 627,
+      "read": true
+    },
+    {
+      "path": "lib/pages/article/widgets/article_ops.dart",
+      "lines": 93,
+      "read": true
+    },
+    {
+      "path": "lib/pages/article/widgets/html_render.dart",
+      "lines": 140,
+      "read": true
+    },
+    {
+      "path": "lib/pages/article/widgets/opus_content.dart",
+      "lines": 986,
+      "read": true
+    },
+    {
+      "path": "lib/pages/article_list/controller.dart",
+      "lines": 33,
+      "read": true
+    },
+    {
+      "path": "lib/pages/article_list/view.dart",
+      "lines": 206,
+      "read": true
+    },
+    {
+      "path": "lib/pages/article_list/widgets/item.dart",
+      "lines": 111,
+      "read": true
+    },
+    {
+      "path": "lib/pages/audio/controller.dart",
+      "lines": 797,
+      "read": true
+    },
+    {
+      "path": "lib/pages/audio/view.dart",
+      "lines": 1038,
+      "read": true
+    },
+    {
+      "path": "lib/pages/audio/volume_button.dart",
+      "lines": 245,
+      "read": true
+    },
+    {
+      "path": "lib/pages/blacklist/controller.dart",
+      "lines": 55,
+      "read": true
+    },
+    {
+      "path": "lib/pages/blacklist/view.dart",
+      "lines": 123,
+      "read": true
+    },
+    {
+      "path": "lib/pages/bubble/controller.dart",
+      "lines": 77,
+      "read": true
+    },
+    {
+      "path": "lib/pages/bubble/view.dart",
+      "lines": 240,
+      "read": true
+    },
+    {
+      "path": "lib/pages/coin_log/controller.dart",
+      "lines": 30,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/common_controller.dart",
+      "lines": 69,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/common_data_controller.dart",
+      "lines": 31,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/common_intro_controller.dart",
+      "lines": 292,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/common_list_controller.dart",
+      "lines": 71,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/common_page.dart",
+      "lines": 112,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/common_whisper_controller.dart",
+      "lines": 92,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/dyn/common_dyn_controller.dart",
+      "lines": 34,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/dyn/common_dyn_page.dart",
+      "lines": 346,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/dyn/reaction/controller.dart",
+      "lines": 46,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/dyn/reaction/view.dart",
+      "lines": 93,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/fab_mixin.dart",
+      "lines": 128,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/multi_select/base.dart",
+      "lines": 180,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/multi_select/multi_select_controller.dart",
+      "lines": 8,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/publish/common_publish_page.dart",
+      "lines": 237,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/publish/common_rich_text_pub_page.dart",
+      "lines": 552,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/publish/common_text_pub_page.dart",
+      "lines": 36,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/publish/publish_route.dart",
+      "lines": 67,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/reply_controller.dart",
+      "lines": 258,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/search/common_search_controller.dart",
+      "lines": 31,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/search/common_search_page.dart",
+      "lines": 115,
+      "read": true
+    },
+    {
+      "path": "lib/pages/common/slide/common_slide_page.dart",
+      "lines": 161,
+      "read": true
+    },
+    {
+      "path": "lib/pages/contact/view.dart",
+      "lines": 94,
+      "read": true
+    },
+    {
+      "path": "lib/pages/danmaku/controller.dart",
+      "lines": 137,
+      "read": true
+    },
+    {
+      "path": "lib/pages/danmaku/danmaku_model.dart",
+      "lines": 52,
+      "read": true
+    },
+    {
+      "path": "lib/pages/danmaku/view.dart",
+      "lines": 192,
+      "read": true
+    },
+    {
+      "path": "lib/pages/danmaku_block/controller.dart",
+      "lines": 82,
+      "read": true
+    },
+    {
+      "path": "lib/pages/danmaku_block/view.dart",
+      "lines": 223,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dlna/view.dart",
+      "lines": 131,
+      "read": true
+    },
+    {
+      "path": "lib/pages/download/controller.dart",
+      "lines": 102,
+      "read": true
+    },
+    {
+      "path": "lib/pages/download/detail/view.dart",
+      "lines": 230,
+      "read": true
+    },
+    {
+      "path": "lib/pages/download/detail/widgets/item.dart",
+      "lines": 450,
+      "read": true
+    },
+    {
+      "path": "lib/pages/download/downloading/view.dart",
+      "lines": 134,
+      "read": true
+    },
+    {
+      "path": "lib/pages/download/search/controller.dart",
+      "lines": 81,
+      "read": true
+    },
+    {
+      "path": "lib/pages/download/search/view.dart",
+      "lines": 105,
+      "read": true
+    },
+    {
+      "path": "lib/pages/download/view.dart",
+      "lines": 385,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/controller.dart",
+      "lines": 200,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/view.dart",
+      "lines": 210,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/action_panel.dart",
+      "lines": 140,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/additional_panel.dart",
+      "lines": 706,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/author_panel.dart",
+      "lines": 646,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/blocked_item.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/content_panel.dart",
+      "lines": 121,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/dyn_content.dart",
+      "lines": 46,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/dynamic_panel.dart",
+      "lines": 306,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/forward_panel.dart",
+      "lines": 139,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/interaction.dart",
+      "lines": 91,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/live_panel.dart",
+      "lines": 64,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/live_panel_sub.dart",
+      "lines": 119,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/live_rcmd_panel.dart",
+      "lines": 114,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/module_panel.dart",
+      "lines": 321,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/rich_node_panel.dart",
+      "lines": 373,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/up_panel.dart",
+      "lines": 250,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/video_panel.dart",
+      "lines": 133,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/vote.dart",
+      "lines": 563,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics/widgets/vote_decoration.dart",
+      "lines": 172,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_create/view.dart",
+      "lines": 890,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_create_reserve/controller.dart",
+      "lines": 71,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_create_reserve/view.dart",
+      "lines": 219,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_create_vote/controller.dart",
+      "lines": 127,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_create_vote/view.dart",
+      "lines": 453,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_detail/controller.dart",
+      "lines": 83,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_detail/view.dart",
+      "lines": 748,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_mention/controller.dart",
+      "lines": 57,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_mention/view.dart",
+      "lines": 279,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_mention/widgets/item.dart",
+      "lines": 53,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_repost/view.dart",
+      "lines": 450,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_select_topic/controller.dart",
+      "lines": 43,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_select_topic/view.dart",
+      "lines": 222,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_select_topic/widgets/item.dart",
+      "lines": 53,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_tab/controller.dart",
+      "lines": 96,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_tab/view.dart",
+      "lines": 108,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_topic/controller.dart",
+      "lines": 148,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_topic/view.dart",
+      "lines": 426,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_topic_rcmd/controller.dart",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/pages/dynamics_topic_rcmd/view.dart",
+      "lines": 68,
+      "read": true
+    },
+    {
+      "path": "lib/pages/emote/controller.dart",
+      "lines": 39,
+      "read": true
+    },
+    {
+      "path": "lib/pages/emote/view.dart",
+      "lines": 231,
+      "read": true
+    },
+    {
+      "path": "lib/pages/episode_panel/view.dart",
+      "lines": 707,
+      "read": true
+    },
+    {
+      "path": "lib/pages/exp_log/controller.dart",
+      "lines": 30,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fan/controller.dart",
+      "lines": 54,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fan/view.dart",
+      "lines": 95,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/article/controller.dart",
+      "lines": 39,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/article/view.dart",
+      "lines": 82,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/article/widget/item.dart",
+      "lines": 125,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/cheese/controller.dart",
+      "lines": 40,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/cheese/view.dart",
+      "lines": 84,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/note/child_view.dart",
+      "lines": 168,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/note/controller.dart",
+      "lines": 59,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/note/view.dart",
+      "lines": 123,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/note/widget/item.dart",
+      "lines": 125,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/pgc/child_view.dart",
+      "lines": 216,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/pgc/controller.dart",
+      "lines": 124,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/pgc/pgc_layout.dart",
+      "lines": 66,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/pgc/view.dart",
+      "lines": 119,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/pgc/widget/item.dart",
+      "lines": 151,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/topic/controller.dart",
+      "lines": 52,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/topic/view.dart",
+      "lines": 138,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/video/controller.dart",
+      "lines": 40,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/video/view.dart",
+      "lines": 91,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/video/widgets/item.dart",
+      "lines": 110,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav/view.dart",
+      "lines": 172,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav_create/view.dart",
+      "lines": 393,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav_detail/controller.dart",
+      "lines": 238,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav_detail/view.dart",
+      "lines": 517,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav_detail/widget/fav_video_card.dart",
+      "lines": 248,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav_folder_sort/view.dart",
+      "lines": 98,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav_panel/view.dart",
+      "lines": 175,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav_search/controller.dart",
+      "lines": 76,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav_search/view.dart",
+      "lines": 107,
+      "read": true
+    },
+    {
+      "path": "lib/pages/fav_sort/view.dart",
+      "lines": 132,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow/child/child_controller.dart",
+      "lines": 92,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow/child/child_view.dart",
+      "lines": 242,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow/controller.dart",
+      "lines": 109,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow/view.dart",
+      "lines": 245,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow/widgets/follow_item.dart",
+      "lines": 109,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow_search/controller.dart",
+      "lines": 25,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow_search/view.dart",
+      "lines": 56,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow_tag_sort/view.dart",
+      "lines": 117,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow_type/controller.dart",
+      "lines": 50,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow_type/follow_same/controller.dart",
+      "lines": 10,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow_type/follow_same/view.dart",
+      "lines": 43,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow_type/followed/controller.dart",
+      "lines": 10,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow_type/followed/view.dart",
+      "lines": 42,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow_type/view.dart",
+      "lines": 78,
+      "read": true
+    },
+    {
+      "path": "lib/pages/follow_type/widgets/item.dart",
+      "lines": 72,
+      "read": true
+    },
+    {
+      "path": "lib/pages/group_panel/view.dart",
+      "lines": 187,
+      "read": true
+    },
+    {
+      "path": "lib/pages/history/base_controller.dart",
+      "lines": 94,
+      "read": true
+    },
+    {
+      "path": "lib/pages/history/controller.dart",
+      "lines": 154,
+      "read": true
+    },
+    {
+      "path": "lib/pages/history/view.dart",
+      "lines": 297,
+      "read": true
+    },
+    {
+      "path": "lib/pages/history/widgets/item.dart",
+      "lines": 321,
+      "read": true
+    },
+    {
+      "path": "lib/pages/history_search/controller.dart",
+      "lines": 70,
+      "read": true
+    },
+    {
+      "path": "lib/pages/history_search/view.dart",
+      "lines": 47,
+      "read": true
+    },
+    {
+      "path": "lib/pages/home/controller.dart",
+      "lines": 100,
+      "read": true
+    },
+    {
+      "path": "lib/pages/home/view.dart",
+      "lines": 300,
+      "read": true
+    },
+    {
+      "path": "lib/pages/hot/controller.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/pages/hot/view.dart",
+      "lines": 153,
+      "read": true
+    },
+    {
+      "path": "lib/pages/later/base_controller.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/pages/later/child_view.dart",
+      "lines": 117,
+      "read": true
+    },
+    {
+      "path": "lib/pages/later/controller.dart",
+      "lines": 197,
+      "read": true
+    },
+    {
+      "path": "lib/pages/later/view.dart",
+      "lines": 312,
+      "read": true
+    },
+    {
+      "path": "lib/pages/later/widgets/video_card_h_later.dart",
+      "lines": 267,
+      "read": true
+    },
+    {
+      "path": "lib/pages/later_search/controller.dart",
+      "lines": 37,
+      "read": true
+    },
+    {
+      "path": "lib/pages/later_search/view.dart",
+      "lines": 98,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live/controller.dart",
+      "lines": 159,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live/view.dart",
+      "lines": 400,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live/widgets/live_item_app.dart",
+      "lines": 218,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_area/controller.dart",
+      "lines": 88,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_area/view.dart",
+      "lines": 368,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_area_detail/child/controller.dart",
+      "lines": 67,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_area_detail/child/view.dart",
+      "lines": 144,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_area_detail/controller.dart",
+      "lines": 51,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_area_detail/view.dart",
+      "lines": 257,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_dm_block/controller.dart",
+      "lines": 152,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_dm_block/view.dart",
+      "lines": 370,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_emote/controller.dart",
+      "lines": 45,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_emote/view.dart",
+      "lines": 213,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_follow/controller.dart",
+      "lines": 35,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_follow/view.dart",
+      "lines": 91,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_follow/widgets/live_item_follow.dart",
+      "lines": 133,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_room/contribution_rank/controller.dart",
+      "lines": 45,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_room/contribution_rank/view.dart",
+      "lines": 256,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_room/controller.dart",
+      "lines": 732,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_room/send_danmaku/view.dart",
+      "lines": 195,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_room/superchat/superchat_card.dart",
+      "lines": 277,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_room/superchat/superchat_panel.dart",
+      "lines": 66,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_room/view.dart",
+      "lines": 1131,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_room/widgets/bottom_control.dart",
+      "lines": 223,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_room/widgets/chat_panel.dart",
+      "lines": 408,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_room/widgets/header_control.dart",
+      "lines": 472,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_search/child/controller.dart",
+      "lines": 52,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_search/child/view.dart",
+      "lines": 131,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_search/controller.dart",
+      "lines": 71,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_search/view.dart",
+      "lines": 113,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_search/widgets/live_search_room.dart",
+      "lines": 110,
+      "read": true
+    },
+    {
+      "path": "lib/pages/live_search/widgets/live_search_user.dart",
+      "lines": 74,
+      "read": true
+    },
+    {
+      "path": "lib/pages/log_table/controller.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/pages/log_table/view.dart",
+      "lines": 128,
+      "read": true
+    },
+    {
+      "path": "lib/pages/login/controller.dart",
+      "lines": 796,
+      "read": true
+    },
+    {
+      "path": "lib/pages/login/geetest/geetest_webview_dialog.dart",
+      "lines": 296,
+      "read": true
+    },
+    {
+      "path": "lib/pages/login/view.dart",
+      "lines": 639,
+      "read": true
+    },
+    {
+      "path": "lib/pages/login_devices/controller.dart",
+      "lines": 23,
+      "read": true
+    },
+    {
+      "path": "lib/pages/login_devices/view.dart",
+      "lines": 91,
+      "read": true
+    },
+    {
+      "path": "lib/pages/login_log/controller.dart",
+      "lines": 30,
+      "read": true
+    },
+    {
+      "path": "lib/pages/main/controller.dart",
+      "lines": 353,
+      "read": true
+    },
+    {
+      "path": "lib/pages/main/tv_destination.dart",
+      "lines": 80,
+      "read": true
+    },
+    {
+      "path": "lib/pages/main/view.dart",
+      "lines": 602,
+      "read": true
+    },
+    {
+      "path": "lib/pages/main_reply/controller.dart",
+      "lines": 36,
+      "read": true
+    },
+    {
+      "path": "lib/pages/main_reply/view.dart",
+      "lines": 242,
+      "read": true
+    },
+    {
+      "path": "lib/pages/match_info/controller.dart",
+      "lines": 32,
+      "read": true
+    },
+    {
+      "path": "lib/pages/match_info/view.dart",
+      "lines": 217,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member/controller.dart",
+      "lines": 280,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member/view.dart",
+      "lines": 729,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member/widget/header_layout_widget.dart",
+      "lines": 126,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member/widget/medal_wall.dart",
+      "lines": 151,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member/widget/medal_widget.dart",
+      "lines": 77,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member/widget/reserve_button.dart",
+      "lines": 125,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member/widget/user_info_card.dart",
+      "lines": 1120,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_article/controller.dart",
+      "lines": 39,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_article/view.dart",
+      "lines": 85,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_article/widget/item.dart",
+      "lines": 112,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_audio/controller.dart",
+      "lines": 51,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_audio/view.dart",
+      "lines": 130,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_audio/widgets/item.dart",
+      "lines": 105,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_cheese/controller.dart",
+      "lines": 31,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_cheese/view.dart",
+      "lines": 83,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_cheese/widgets/item.dart",
+      "lines": 128,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_coin_arc/controller.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_coin_arc/view.dart",
+      "lines": 106,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_coin_arc/widgets/item.dart",
+      "lines": 149,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_comic/controller.dart",
+      "lines": 41,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_comic/view.dart",
+      "lines": 82,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_comic/widgets/item.dart",
+      "lines": 90,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_contribute/controller.dart",
+      "lines": 56,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_contribute/view.dart",
+      "lines": 153,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_dynamics/controller.dart",
+      "lines": 90,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_dynamics/view.dart",
+      "lines": 115,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_favorite/controller.dart",
+      "lines": 158,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_favorite/view.dart",
+      "lines": 254,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_favorite/widget/item.dart",
+      "lines": 125,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_guard/controller.dart",
+      "lines": 46,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_guard/view.dart",
+      "lines": 208,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_home/view.dart",
+      "lines": 364,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_home/widgets/fav_item.dart",
+      "lines": 78,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_home/widgets/video_card_v_member_home.dart",
+      "lines": 168,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_like_arc/controller.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_like_arc/view.dart",
+      "lines": 106,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_opus/controller.dart",
+      "lines": 62,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_opus/view.dart",
+      "lines": 172,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_opus/widgets/space_opus_item.dart",
+      "lines": 89,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_pgc/controller.dart",
+      "lines": 57,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_pgc/view.dart",
+      "lines": 101,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_pgc/widgets/pgc_card_v_member_pgc.dart",
+      "lines": 65,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_profile/view.dart",
+      "lines": 561,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_search/child/controller.dart",
+      "lines": 74,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_search/child/view.dart",
+      "lines": 117,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_search/child/widgets/search_archive_grpc.dart",
+      "lines": 225,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_search/controller.dart",
+      "lines": 69,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_search/view.dart",
+      "lines": 129,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_season_series/controller.dart",
+      "lines": 39,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_season_series/view.dart",
+      "lines": 110,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_season_series/widget/season_series_card.dart",
+      "lines": 108,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_shop/controller.dart",
+      "lines": 35,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_shop/view.dart",
+      "lines": 138,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_shop/widgets/item.dart",
+      "lines": 120,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_upower_rank/controller.dart",
+      "lines": 44,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_upower_rank/view.dart",
+      "lines": 262,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_video/controller.dart",
+      "lines": 234,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_video/view.dart",
+      "lines": 279,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_video/widgets/video_card_h_member_video.dart",
+      "lines": 266,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_video_web/archive/controller.dart",
+      "lines": 63,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_video_web/archive/view.dart",
+      "lines": 85,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_video_web/base/controller.dart",
+      "lines": 50,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_video_web/base/view.dart",
+      "lines": 224,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_video_web/season_series/controller.dart",
+      "lines": 55,
+      "read": true
+    },
+    {
+      "path": "lib/pages/member_video_web/season_series/view.dart",
+      "lines": 53,
+      "read": true
+    },
+    {
+      "path": "lib/pages/mine/controller.dart",
+      "lines": 330,
+      "read": true
+    },
+    {
+      "path": "lib/pages/mine/view.dart",
+      "lines": 570,
+      "read": true
+    },
+    {
+      "path": "lib/pages/mine/widgets/item.dart",
+      "lines": 77,
+      "read": true
+    },
+    {
+      "path": "lib/pages/msg_feed_top/at_me/controller.dart",
+      "lines": 53,
+      "read": true
+    },
+    {
+      "path": "lib/pages/msg_feed_top/at_me/view.dart",
+      "lines": 190,
+      "read": true
+    },
+    {
+      "path": "lib/pages/msg_feed_top/like_detail/controller.dart",
+      "lines": 55,
+      "read": true
+    },
+    {
+      "path": "lib/pages/msg_feed_top/like_detail/view.dart",
+      "lines": 155,
+      "read": true
+    },
+    {
+      "path": "lib/pages/msg_feed_top/like_me/controller.dart",
+      "lines": 100,
+      "read": true
+    },
+    {
+      "path": "lib/pages/msg_feed_top/like_me/view.dart",
+      "lines": 341,
+      "read": true
+    },
+    {
+      "path": "lib/pages/msg_feed_top/reply_me/controller.dart",
+      "lines": 53,
+      "read": true
+    },
+    {
+      "path": "lib/pages/msg_feed_top/reply_me/view.dart",
+      "lines": 210,
+      "read": true
+    },
+    {
+      "path": "lib/pages/msg_feed_top/sys_msg/controller.dart",
+      "lines": 54,
+      "read": true
+    },
+    {
+      "path": "lib/pages/msg_feed_top/sys_msg/view.dart",
+      "lines": 240,
+      "read": true
+    },
+    {
+      "path": "lib/pages/music/controller.dart",
+      "lines": 41,
+      "read": true
+    },
+    {
+      "path": "lib/pages/music/video/controller.dart",
+      "lines": 32,
+      "read": true
+    },
+    {
+      "path": "lib/pages/music/video/view.dart",
+      "lines": 114,
+      "read": true
+    },
+    {
+      "path": "lib/pages/music/view.dart",
+      "lines": 694,
+      "read": true
+    },
+    {
+      "path": "lib/pages/music/widget/music_video_card_h.dart",
+      "lines": 163,
+      "read": true
+    },
+    {
+      "path": "lib/pages/my_reply/view.dart",
+      "lines": 228,
+      "read": true
+    },
+    {
+      "path": "lib/pages/pgc/controller.dart",
+      "lines": 155,
+      "read": true
+    },
+    {
+      "path": "lib/pages/pgc/view.dart",
+      "lines": 438,
+      "read": true
+    },
+    {
+      "path": "lib/pages/pgc/widgets/pgc_card_v.dart",
+      "lines": 118,
+      "read": true
+    },
+    {
+      "path": "lib/pages/pgc/widgets/pgc_card_v_timeline.dart",
+      "lines": 107,
+      "read": true
+    },
+    {
+      "path": "lib/pages/pgc_index/controller.dart",
+      "lines": 64,
+      "read": true
+    },
+    {
+      "path": "lib/pages/pgc_index/view.dart",
+      "lines": 255,
+      "read": true
+    },
+    {
+      "path": "lib/pages/pgc_index/widgets/pgc_card_v_pgc_index.dart",
+      "lines": 111,
+      "read": true
+    },
+    {
+      "path": "lib/pages/pgc_review/child/controller.dart",
+      "lines": 126,
+      "read": true
+    },
+    {
+      "path": "lib/pages/pgc_review/child/view.dart",
+      "lines": 426,
+      "read": true
+    },
+    {
+      "path": "lib/pages/pgc_review/post/view.dart",
+      "lines": 259,
+      "read": true
+    },
+    {
+      "path": "lib/pages/pgc_review/view.dart",
+      "lines": 165,
+      "read": true
+    },
+    {
+      "path": "lib/pages/popular_precious/controller.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/pages/popular_precious/view.dart",
+      "lines": 81,
+      "read": true
+    },
+    {
+      "path": "lib/pages/popular_series/controller.dart",
+      "lines": 61,
+      "read": true
+    },
+    {
+      "path": "lib/pages/popular_series/view.dart",
+      "lines": 215,
+      "read": true
+    },
+    {
+      "path": "lib/pages/rank/controller.dart",
+      "lines": 36,
+      "read": true
+    },
+    {
+      "path": "lib/pages/rank/view.dart",
+      "lines": 67,
+      "read": true
+    },
+    {
+      "path": "lib/pages/rank/zone/controller.dart",
+      "lines": 27,
+      "read": true
+    },
+    {
+      "path": "lib/pages/rank/zone/view.dart",
+      "lines": 84,
+      "read": true
+    },
+    {
+      "path": "lib/pages/rank/zone/widget/pgc_rank_item.dart",
+      "lines": 100,
+      "read": true
+    },
+    {
+      "path": "lib/pages/rcmd/controller.dart",
+      "lines": 59,
+      "read": true
+    },
+    {
+      "path": "lib/pages/rcmd/view.dart",
+      "lines": 139,
+      "read": true
+    },
+    {
+      "path": "lib/pages/save_panel/view.dart",
+      "lines": 597,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search/controller.dart",
+      "lines": 240,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search/view.dart",
+      "lines": 452,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search/widgets/hot_keyword.dart",
+      "lines": 214,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search/widgets/search_text.dart",
+      "lines": 60,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/all/controller.dart",
+      "lines": 77,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/all/view.dart",
+      "lines": 111,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/all/widgets/pgc_card_v_search.dart",
+      "lines": 78,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/article/controller.dart",
+      "lines": 127,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/article/view.dart",
+      "lines": 108,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/article/widgets/item.dart",
+      "lines": 107,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/controller.dart",
+      "lines": 120,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/live/view.dart",
+      "lines": 81,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/live/widgets/item.dart",
+      "lines": 135,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/pgc/view.dart",
+      "lines": 77,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/pgc/widgets/item.dart",
+      "lines": 117,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/user/controller.dart",
+      "lines": 107,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/user/view.dart",
+      "lines": 120,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/user/widgets/item.dart",
+      "lines": 77,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/video/controller.dart",
+      "lines": 292,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/video/view.dart",
+      "lines": 125,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_panel/view.dart",
+      "lines": 82,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_result/controller.dart",
+      "lines": 16,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_result/view.dart",
+      "lines": 200,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_trending/controller.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/pages/search_trending/view.dart",
+      "lines": 215,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/common_setting.dart",
+      "lines": 65,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/models/extra_settings.dart",
+      "lines": 1221,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/models/model.dart",
+      "lines": 349,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/models/play_settings.dart",
+      "lines": 457,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/models/privacy_settings.dart",
+      "lines": 65,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/models/recommend_settings.dart",
+      "lines": 103,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/models/style_settings.dart",
+      "lines": 962,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/models/video_settings.dart",
+      "lines": 545,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/pages/bar_set.dart",
+      "lines": 118,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/pages/color_select.dart",
+      "lines": 230,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/pages/display_mode.dart",
+      "lines": 111,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/pages/font_size_select.dart",
+      "lines": 96,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/pages/fullscreen_sc_size.dart",
+      "lines": 148,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/pages/logs.dart",
+      "lines": 439,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/pages/play_speed_set.dart",
+      "lines": 284,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/slide_color_picker.dart",
+      "lines": 188,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/view.dart",
+      "lines": 320,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/widgets/checkbox_num.dart",
+      "lines": 58,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/widgets/checkbox_num_list_tile.dart",
+      "lines": 213,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/widgets/dual_slider_dialog.dart",
+      "lines": 109,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/widgets/multi_select_dialog.dart",
+      "lines": 89,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/widgets/normal_item.dart",
+      "lines": 65,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/widgets/ordered_multi_select_dialog.dart",
+      "lines": 105,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/widgets/popup_item.dart",
+      "lines": 137,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/widgets/select_dialog.dart",
+      "lines": 270,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/widgets/slider_dialog.dart",
+      "lines": 73,
+      "read": true
+    },
+    {
+      "path": "lib/pages/setting/widgets/switch_item.dart",
+      "lines": 151,
+      "read": true
+    },
+    {
+      "path": "lib/pages/settings_search/view.dart",
+      "lines": 117,
+      "read": true
+    },
+    {
+      "path": "lib/pages/share/view.dart",
+      "lines": 297,
+      "read": true
+    },
+    {
+      "path": "lib/pages/space_setting/controller.dart",
+      "lines": 46,
+      "read": true
+    },
+    {
+      "path": "lib/pages/space_setting/view.dart",
+      "lines": 134,
+      "read": true
+    },
+    {
+      "path": "lib/pages/sponsor_block/block_mixin.dart",
+      "lines": 513,
+      "read": true
+    },
+    {
+      "path": "lib/pages/sponsor_block/view.dart",
+      "lines": 645,
+      "read": true
+    },
+    {
+      "path": "lib/pages/subscription/controller.dart",
+      "lines": 82,
+      "read": true
+    },
+    {
+      "path": "lib/pages/subscription/view.dart",
+      "lines": 69,
+      "read": true
+    },
+    {
+      "path": "lib/pages/subscription/widgets/item.dart",
+      "lines": 160,
+      "read": true
+    },
+    {
+      "path": "lib/pages/subscription_detail/controller.dart",
+      "lines": 46,
+      "read": true
+    },
+    {
+      "path": "lib/pages/subscription_detail/view.dart",
+      "lines": 214,
+      "read": true
+    },
+    {
+      "path": "lib/pages/subscription_detail/widget/sub_video_card.dart",
+      "lines": 139,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/ai_conclusion/view.dart",
+      "lines": 187,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/controller.dart",
+      "lines": 1593,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/download_panel/view.dart",
+      "lines": 601,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/introduction/local/controller.dart",
+      "lines": 152,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/introduction/local/view.dart",
+      "lines": 201,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/introduction/pgc/controller.dart",
+      "lines": 483,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/introduction/pgc/view.dart",
+      "lines": 454,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/introduction/pgc/widgets/intro_detail.dart",
+      "lines": 214,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/introduction/pgc/widgets/pgc_panel.dart",
+      "lines": 254,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/introduction/ugc/controller.dart",
+      "lines": 782,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/introduction/ugc/view.dart",
+      "lines": 1045,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/introduction/ugc/widgets/action_item.dart",
+      "lines": 113,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/introduction/ugc/widgets/menu_row.dart",
+      "lines": 76,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/introduction/ugc/widgets/page.dart",
+      "lines": 251,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/introduction/ugc/widgets/season.dart",
+      "lines": 174,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/introduction/ugc/widgets/triple_mixin.dart",
+      "lines": 125,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/medialist/view.dart",
+      "lines": 319,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/member/controller.dart",
+      "lines": 137,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/member/view.dart",
+      "lines": 415,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/note/controller.dart",
+      "lines": 41,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/note/view.dart",
+      "lines": 310,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/pay_coins/view.dart",
+      "lines": 540,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/post_panel/popup_menu_text.dart",
+      "lines": 69,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/post_panel/view.dart",
+      "lines": 502,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/related/controller.dart",
+      "lines": 24,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/related/view.dart",
+      "lines": 62,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/reply/controller.dart",
+      "lines": 42,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/reply/view.dart",
+      "lines": 252,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/reply/vote/reply_vote_item.dart",
+      "lines": 49,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/reply/vote/reply_vote_mixin.dart",
+      "lines": 19,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/reply/widgets/reply_item_grpc.dart",
+      "lines": 1227,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/reply/widgets/zan_grpc.dart",
+      "lines": 181,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/reply_new/view.dart",
+      "lines": 415,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/reply_reply/controller.dart",
+      "lines": 208,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/reply_reply/view.dart",
+      "lines": 361,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/reply_search_item/child/controller.dart",
+      "lines": 36,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/reply_search_item/child/view.dart",
+      "lines": 80,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/reply_search_item/child/widgets/item.dart",
+      "lines": 130,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/reply_search_item/controller.dart",
+      "lines": 61,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/reply_search_item/view.dart",
+      "lines": 107,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/send_danmaku/view.dart",
+      "lines": 493,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/view.dart",
+      "lines": 2026,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/view_point/view.dart",
+      "lines": 171,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/widgets/header_control.dart",
+      "lines": 2075,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/widgets/header_mixin.dart",
+      "lines": 484,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/widgets/intro_layout.dart",
+      "lines": 80,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/widgets/player_focus.dart",
+      "lines": 305,
+      "read": true
+    },
+    {
+      "path": "lib/pages/video/widgets/tv_player_surface.dart",
+      "lines": 101,
+      "read": true
+    },
+    {
+      "path": "lib/pages/webdav/view.dart",
+      "lines": 159,
+      "read": true
+    },
+    {
+      "path": "lib/pages/webdav/webdav.dart",
+      "lines": 97,
+      "read": true
+    },
+    {
+      "path": "lib/pages/webview/view.dart",
+      "lines": 360,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper/controller.dart",
+      "lines": 102,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper/view.dart",
+      "lines": 218,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper/widgets/item.dart",
+      "lines": 370,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper_block/controller.dart",
+      "lines": 59,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper_block/view.dart",
+      "lines": 235,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper_detail/controller.dart",
+      "lines": 175,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper_detail/view.dart",
+      "lines": 427,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper_detail/widget/chat_item.dart",
+      "lines": 836,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper_link_setting/controller.dart",
+      "lines": 161,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper_link_setting/view.dart",
+      "lines": 275,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper_secondary/controller.dart",
+      "lines": 59,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper_secondary/view.dart",
+      "lines": 134,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper_settings/controller.dart",
+      "lines": 47,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper_settings/view.dart",
+      "lines": 192,
+      "read": true
+    },
+    {
+      "path": "lib/pages/whisper_settings/widgets/item.dart",
+      "lines": 169,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/controller.dart",
+      "lines": 1760,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/audio_output_type.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/bottom_control_type.dart",
+      "lines": 16,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/bottom_progress_behavior.dart",
+      "lines": 10,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/data_source.dart",
+      "lines": 40,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/data_status.dart",
+      "lines": 10,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/double_tap_type.dart",
+      "lines": 1,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/duration.dart",
+      "lines": 29,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/fullscreen_mode.dart",
+      "lines": 21,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/gesture_type.dart",
+      "lines": 10,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/heart_beat_type.dart",
+      "lines": 5,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/hwdec_type.dart",
+      "lines": 45,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/play_repeat.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/play_speed.dart",
+      "lines": 16,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/play_status.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/models/video_fit_type.dart",
+      "lines": 24,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/utils/danmaku_options.dart",
+      "lines": 67,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/utils/fullscreen.dart",
+      "lines": 87,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/view/view.dart",
+      "lines": 2438,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/view/widgets.dart",
+      "lines": 432,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/widgets/app_bar_ani.dart",
+      "lines": 80,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/widgets/backward_seek.dart",
+      "lines": 92,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/widgets/bottom_control.dart",
+      "lines": 126,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/widgets/common_btn.dart",
+      "lines": 42,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/widgets/forward_seek.dart",
+      "lines": 91,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/widgets/mpv_convert_webp.dart",
+      "lines": 161,
+      "read": true
+    },
+    {
+      "path": "lib/plugin/pl_player/widgets/play_pause_btn.dart",
+      "lines": 71,
+      "read": true
+    },
+    {
+      "path": "lib/router/app_pages.dart",
+      "lines": 181,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/bottom_sheet_android.patch",
+      "lines": 12,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/bottom_sheet_ios_flutter.patch",
+      "lines": 172,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/bottom_sheet_ios_piliplus.patch",
+      "lines": 25,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/build.ps1",
+      "lines": 47,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/draggable_scrollable_sheet.patch",
+      "lines": 94,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/editable_text.patch",
+      "lines": 78,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/fab.patch",
+      "lines": 17,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/geetest_ios.patch",
+      "lines": 146,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/image_anim.patch",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/layout_builder.patch",
+      "lines": 79,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/modal_barrier.patch",
+      "lines": 192,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/mouse_cursor.patch",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/navigation_drawer.patch",
+      "lines": 33,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/navigator.patch",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/null_safety_for_selectable_region.patch",
+      "lines": 249,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/patch.ps1",
+      "lines": 176,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/popup_menu.patch",
+      "lines": 16,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/scaffold.patch",
+      "lines": 145,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/scroll_position.patch",
+      "lines": 19,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/scroll_view.patch",
+      "lines": 73,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/scrollable.patch",
+      "lines": 12,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/scrollable_gesture.patch",
+      "lines": 318,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/selectable_region.patch",
+      "lines": 773,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/sliver.patch",
+      "lines": 22,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/text.patch",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/text_field.patch",
+      "lines": 13,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/text_painter.patch",
+      "lines": 12,
+      "read": true
+    },
+    {
+      "path": "lib/scripts/text_selection.patch",
+      "lines": 111,
+      "read": true
+    },
+    {
+      "path": "lib/services/account_service.dart",
+      "lines": 44,
+      "read": true
+    },
+    {
+      "path": "lib/services/audio_handler.dart",
+      "lines": 311,
+      "read": true
+    },
+    {
+      "path": "lib/services/audio_session.dart",
+      "lines": 75,
+      "read": true
+    },
+    {
+      "path": "lib/services/download/download_manager.dart",
+      "lines": 112,
+      "read": true
+    },
+    {
+      "path": "lib/services/download/download_service.dart",
+      "lines": 603,
+      "read": true
+    },
+    {
+      "path": "lib/services/logger.dart",
+      "lines": 50,
+      "read": true
+    },
+    {
+      "path": "lib/services/service_locator.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/services/shutdown_timer_service.dart",
+      "lines": 275,
+      "read": true
+    },
+    {
+      "path": "lib/tcp/live.dart",
+      "lines": 313,
+      "read": true
+    },
+    {
+      "path": "lib/utils/accounts.dart",
+      "lines": 94,
+      "read": true
+    },
+    {
+      "path": "lib/utils/accounts/account.dart",
+      "lines": 231,
+      "read": true
+    },
+    {
+      "path": "lib/utils/accounts/account_adapter.dart",
+      "lines": 47,
+      "read": true
+    },
+    {
+      "path": "lib/utils/accounts/account_manager/account_mgr.dart",
+      "lines": 273,
+      "read": true
+    },
+    {
+      "path": "lib/utils/accounts/account_type_adapter.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/utils/accounts/api_type.dart",
+      "lines": 117,
+      "read": true
+    },
+    {
+      "path": "lib/utils/accounts/cookie_jar_adapter.dart",
+      "lines": 27,
+      "read": true
+    },
+    {
+      "path": "lib/utils/accounts/grpc_headers.dart",
+      "lines": 86,
+      "read": true
+    },
+    {
+      "path": "lib/utils/android/android_helper.dart",
+      "lines": 121,
+      "read": true
+    },
+    {
+      "path": "lib/utils/android/bindings.g.dart",
+      "lines": 730,
+      "read": true
+    },
+    {
+      "path": "lib/utils/app_scheme.dart",
+      "lines": 920,
+      "read": true
+    },
+    {
+      "path": "lib/utils/app_sign.dart",
+      "lines": 57,
+      "read": true
+    },
+    {
+      "path": "lib/utils/asset_utils.dart",
+      "lines": 70,
+      "read": true
+    },
+    {
+      "path": "lib/utils/bili_colors.dart",
+      "lines": 11,
+      "read": true
+    },
+    {
+      "path": "lib/utils/bili_utils.dart",
+      "lines": 35,
+      "read": true
+    },
+    {
+      "path": "lib/utils/cache_manager.dart",
+      "lines": 84,
+      "read": true
+    },
+    {
+      "path": "lib/utils/calc_window_position.dart",
+      "lines": 55,
+      "read": true
+    },
+    {
+      "path": "lib/utils/color_utils.dart",
+      "lines": 20,
+      "read": true
+    },
+    {
+      "path": "lib/utils/connectivity_utils.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/utils/danmaku_utils.dart",
+      "lines": 16,
+      "read": true
+    },
+    {
+      "path": "lib/utils/date_utils.dart",
+      "lines": 80,
+      "read": true
+    },
+    {
+      "path": "lib/utils/device_utils.dart",
+      "lines": 22,
+      "read": true
+    },
+    {
+      "path": "lib/utils/duration_utils.dart",
+      "lines": 55,
+      "read": true
+    },
+    {
+      "path": "lib/utils/em.dart",
+      "lines": 47,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/box_ext.dart",
+      "lines": 28,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/context_ext.dart",
+      "lines": 74,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/core_palettes_ext.dart",
+      "lines": 119,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/dimension_ext.dart",
+      "lines": 18,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/file_ext.dart",
+      "lines": 16,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/get_ext.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/iterable_ext.dart",
+      "lines": 79,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/map_ext.dart",
+      "lines": 5,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/nested_scroll_ext.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/num_ext.dart",
+      "lines": 43,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/scroll_controller_ext.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/selectable_region_ext.dart",
+      "lines": 57,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/size_ext.dart",
+      "lines": 5,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/string_ext.dart",
+      "lines": 14,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/theme_ext.dart",
+      "lines": 53,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/three_dot_ext.dart",
+      "lines": 92,
+      "read": true
+    },
+    {
+      "path": "lib/utils/extension/widget_ext.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/utils/feed_back.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/utils/filtering_text.dart",
+      "lines": 7,
+      "read": true
+    },
+    {
+      "path": "lib/utils/global_data.dart",
+      "lines": 28,
+      "read": true
+    },
+    {
+      "path": "lib/utils/grid.dart",
+      "lines": 233,
+      "read": true
+    },
+    {
+      "path": "lib/utils/id_utils.dart",
+      "lines": 111,
+      "read": true
+    },
+    {
+      "path": "lib/utils/image_utils.dart",
+      "lines": 339,
+      "read": true
+    },
+    {
+      "path": "lib/utils/json_file_handler.dart",
+      "lines": 88,
+      "read": true
+    },
+    {
+      "path": "lib/utils/login_utils.dart",
+      "lines": 139,
+      "read": true
+    },
+    {
+      "path": "lib/utils/max_screen_size.dart",
+      "lines": 36,
+      "read": true
+    },
+    {
+      "path": "lib/utils/mobile_observer.dart",
+      "lines": 15,
+      "read": true
+    },
+    {
+      "path": "lib/utils/num_utils.dart",
+      "lines": 82,
+      "read": true
+    },
+    {
+      "path": "lib/utils/page_utils.dart",
+      "lines": 808,
+      "read": true
+    },
+    {
+      "path": "lib/utils/parse_bool.dart",
+      "lines": 9,
+      "read": true
+    },
+    {
+      "path": "lib/utils/parse_int.dart",
+      "lines": 6,
+      "read": true
+    },
+    {
+      "path": "lib/utils/parse_string.dart",
+      "lines": 4,
+      "read": true
+    },
+    {
+      "path": "lib/utils/path_utils.dart",
+      "lines": 31,
+      "read": true
+    },
+    {
+      "path": "lib/utils/permission_handler.dart",
+      "lines": 191,
+      "read": true
+    },
+    {
+      "path": "lib/utils/platform_utils.dart",
+      "lines": 33,
+      "read": true
+    },
+    {
+      "path": "lib/utils/recommend_filter.dart",
+      "lines": 44,
+      "read": true
+    },
+    {
+      "path": "lib/utils/reply_utils.dart",
+      "lines": 307,
+      "read": true
+    },
+    {
+      "path": "lib/utils/request_utils.dart",
+      "lines": 623,
+      "read": true
+    },
+    {
+      "path": "lib/utils/set_int_adapter.dart",
+      "lines": 26,
+      "read": true
+    },
+    {
+      "path": "lib/utils/share_utils.dart",
+      "lines": 41,
+      "read": true
+    },
+    {
+      "path": "lib/utils/storage.dart",
+      "lines": 168,
+      "read": true
+    },
+    {
+      "path": "lib/utils/storage_key.dart",
+      "lines": 255,
+      "read": true
+    },
+    {
+      "path": "lib/utils/storage_pref.dart",
+      "lines": 1032,
+      "read": true
+    },
+    {
+      "path": "lib/utils/storage_utils.dart",
+      "lines": 34,
+      "read": true
+    },
+    {
+      "path": "lib/utils/subtitle_utils.dart",
+      "lines": 57,
+      "read": true
+    },
+    {
+      "path": "lib/utils/theme_utils.dart",
+      "lines": 215,
+      "read": true
+    },
+    {
+      "path": "lib/utils/update.dart",
+      "lines": 169,
+      "read": true
+    },
+    {
+      "path": "lib/utils/url_utils.dart",
+      "lines": 70,
+      "read": true
+    },
+    {
+      "path": "lib/utils/utils.dart",
+      "lines": 92,
+      "read": true
+    },
+    {
+      "path": "lib/utils/video_utils.dart",
+      "lines": 121,
+      "read": true
+    },
+    {
+      "path": "lib/utils/waterfall.dart",
+      "lines": 109,
+      "read": true
+    },
+    {
+      "path": "lib/utils/wbi_sign.dart",
+      "lines": 120,
+      "read": true
+    },
+    {
+      "path": "test/tv/actions_test.dart",
+      "lines": 89,
+      "read": true
+    },
+    {
+      "path": "test/tv/back_test.dart",
+      "lines": 68,
+      "read": true
+    },
+    {
+      "path": "test/tv/details_test.dart",
+      "lines": 321,
+      "read": true
+    },
+    {
+      "path": "test/tv/main_rail_test.dart",
+      "lines": 131,
+      "read": true
+    },
+    {
+      "path": "test/tv/navigation_test.dart",
+      "lines": 247,
+      "read": true
+    },
+    {
+      "path": "test/tv/player_test.dart",
+      "lines": 65,
+      "read": true
+    },
+    {
+      "path": "test/tv/progress_test.dart",
+      "lines": 50,
+      "read": true
+    },
+    {
+      "path": "test/tv/time_picker_test.dart",
+      "lines": 46,
+      "read": true
+    },
+    {
+      "path": "test/tv/web_input_test.dart",
+      "lines": 50,
+      "read": true
+    }
+  ],
+  "findings_count": 32,
+  "tests_added": [
+    "test/tv/actions_test.dart — player button activates and exposes its long press on Menu",
+    "test/tv/actions_test.dart — key-down opens root picker on current value and key-up leaves it open",
+    "test/tv/back_test.dart — remote Back closes dialog then details before invoking home",
+    "test/tv/details_test.dart — safe viewport preserves small body text and caps decoded thumbnails",
+    "test/tv/details_test.dart — idle refresh indicator is laid out and excluded from semantics",
+    "test/tv/details_test.dart — remote opens the named link in a selectable paragraph",
+    "test/tv/details_test.dart — remote activates tap-up-only chat spans with a laid-out anchor",
+    "test/tv/details_test.dart — activating a nested button leaves its enclosing item alone",
+    "test/tv/details_test.dart — holding the actual like control preserves down and release timing",
+    "test/tv/details_test.dart — loaded recommendation card keeps long metadata inside the TV grid",
+    "test/tv/details_test.dart — settings reorders navigation bars without touch instructions",
+    "test/tv/details_test.dart — TV login opens QR tab with unavailable code actions disabled",
+    "test/tv/main_rail_test.dart — each production Rail destination receives focus at all three TV sizes",
+    "test/tv/navigation_test.dart — cold start retries until the first control is laid out",
+    "test/tv/navigation_test.dart — right moves between controls and the next row scrolls into view",
+    "test/tv/navigation_test.dart — Select activates once per press including repeat",
+    "test/tv/navigation_test.dart — Enter activates once per press including repeat",
+    "test/tv/navigation_test.dart — Numpad Enter activates once per press including repeat",
+    "test/tv/navigation_test.dart — Game Button A activates once per press including repeat",
+    "test/tv/navigation_test.dart — push pop and unfocus restore a current-route control",
+    "test/tv/navigation_test.dart — skips unlaid and removed nodes before traversal",
+    "test/tv/navigation_test.dart — negative native detection switches on a real D-pad event",
+    "test/tv/player_test.dart — player hold, release and direction in fullscreen=false",
+    "test/tv/player_test.dart — player hold, release and direction in fullscreen=true",
+    "test/tv/progress_test.dart — seek bar accepts remote adjustment and commits milliseconds",
+    "test/tv/time_picker_test.dart — a remote can choose a time across midnight without a dial or IME",
+    "test/tv/web_input_test.dart — remote pointer clicks, drags and exits just the web control layer"
+  ]
+}

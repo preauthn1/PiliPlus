@@ -1,5 +1,6 @@
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/models/common/image_type.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/image_utils.dart';
@@ -69,6 +70,13 @@ class NetworkImgLayer extends StatelessWidget {
       memCacheWidth = width.cacheSize(context);
     } else {
       memCacheHeight = height.cacheSize(context);
+    }
+    if (memCacheWidth == null && memCacheHeight == null && TvNavigation.enabledOf(context)) {
+      memCacheWidth = width.cacheSize(context);
+      memCacheHeight = memCacheWidth == null ? height.cacheSize(context) : null;
+      if (memCacheWidth == null && memCacheHeight == null) {
+        memCacheWidth = MediaQuery.sizeOf(context).width.cacheSize(context) ?? 1280;
+      }
     }
     return CachedNetworkImage(
       imageUrl: ImageUtils.thumbnailUrl(src, quality),

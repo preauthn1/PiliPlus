@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -34,7 +35,7 @@ class SearchText extends StatelessWidget {
     return Material(
       color: bgColor ?? colorScheme.onInverseSurface,
       borderRadius: borderRadius,
-      child: InkWell(
+      child: TvInkWell(
         onTap: () => onTap?.call(text),
         onLongPress: hasLongPress ? () => onLongPress!(text) : null,
         onSecondaryTap: hasLongPress && !PlatformUtils.isMobile

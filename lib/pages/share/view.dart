@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/self_sized_horizontal_list.dart';
@@ -111,7 +112,7 @@ class _SharePanelState extends State<SharePanel> {
                       final item = _userList[index];
                       return Builder(
                         builder: (context) {
-                          return GestureDetector(
+                          return TvGestureDetector(
                             onTap: () {
                               item.selected = !item.selected;
                               (context as Element).markNeedsBuild();
@@ -173,7 +174,7 @@ class _SharePanelState extends State<SharePanel> {
                     },
                   ),
                 ),
-                GestureDetector(
+                TvGestureDetector(
                   onTap: () async {
                     _focusNode.unfocus();
                     final UserModel? userModel = await Navigator.of(context)

@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/widgets/pair.dart';
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/common/widgets/reorder_mixin.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/models/common/enum_with_label.dart';
@@ -68,6 +69,7 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
 
   @override
   Widget build(BuildContext context) {
+    final tv = TvNavigation.enabledOf(context);
     return SimpleScaffold(
       appBar: AppBar(
         title: Text('$title编辑'),
@@ -80,16 +82,24 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
       body: ReorderableListView(
         onReorderItem: onReorderItem,
         proxyDecorator: proxyDecorator,
-        footer: Padding(
-          padding: padding,
-          child: const Align(
-            alignment: Alignment.centerRight,
-            child: Text('*长按拖动排序'),
-          ),
-        ),
-        children: list
-            .map(
-              (e) => CheckboxListTile(
+        buildDefaultDragHandles: !tv,
+        footer: tv
+            ? null
+            : Padding(
+                padding: padding,
+                child: const Align(
+                  alignment: Alignment.centerRight,
+                  child: Text('*长按拖动排序'),
+                ),
+              ),
+        children: list.indexed.map(
+          (entry) {
+            final (index, e) = entry;
+            return reorderRow(
+              index: index,
+              length: list.length,
+              move: onReorderItem,
+              child: CheckboxListTile(
                 key: ValueKey(e.hashCode),
                 value: e.second,
                 onChanged: (bool? value) {
@@ -97,10 +107,11 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
                   setState(() {});
                 },
                 title: Text(e.first.label),
-                secondary: const Icon(Icons.drag_indicator_rounded),
+                secondary: tv ? null : const Icon(Icons.drag_indicator_rounded),
               ),
-            )
-            .toList(),
+            );
+          },
+        ).toList(),
       ),
     );
   }

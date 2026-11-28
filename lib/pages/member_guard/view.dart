@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -112,7 +113,7 @@ class _MemberGuardState extends State<MemberGuard> {
   }
 
   Widget _buildTopItem(GuardItem item, double size) {
-    final child = GestureDetector(
+    final child = TvGestureDetector(
       behavior: .opaque,
       onTap: () => Get.toNamed('/member?mid=${item.uid}'),
       child: Padding(

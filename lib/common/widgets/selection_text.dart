@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
 import 'package:flutter/material.dart';
 
 class SelectionText extends StatelessWidget {
@@ -36,7 +37,7 @@ class SelectionText extends StatelessWidget {
   Widget build(BuildContext context) {
     return SelectionArea(
       contextMenuBuilder: contextMenuBuilder,
-      child: Text.rich(
+      child: TvRichText(
         style: style,
         textAlign: textAlign,
         TextSpan(

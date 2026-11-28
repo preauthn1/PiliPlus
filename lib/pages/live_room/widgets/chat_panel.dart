@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
+import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/flutter/popup_menu.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -88,7 +91,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                           color: bg,
                           borderRadius: const .all(.circular(14)),
                         ),
-                        child: Text.rich(
+                        child: TvRichText(
                           TextSpan(
                             children: [
                               ?medal,
@@ -175,7 +178,7 @@ class LiveRoomChatPanel extends StatelessWidget {
               return AnimatedOpacity(
                 opacity: isEmpty ? 0 : 1,
                 duration: const Duration(milliseconds: 120),
-                child: GestureDetector(
+                child: TvGestureDetector(
                   onTap: isEmpty
                       ? null
                       : () => liveRoomController.pageController?.animateToPage(
@@ -190,7 +193,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                       border: Border.all(color: Colors.white24, width: 0.7),
                     ),
                     padding: const EdgeInsets.fromLTRB(10, 4, 4, 4),
-                    child: Text.rich(
+                    child: TvRichText(
                       style: const TextStyle(color: Colors.white, height: 1),
                       strutStyle: const StrutStyle(height: 1, leading: 0),
                       TextSpan(
@@ -306,7 +309,11 @@ class LiveRoomChatPanel extends StatelessWidget {
     DanmakuMsg item,
   ) {
     final dx = details.globalPosition.dx;
-    final renderBox = itemContext.findRenderObject() as RenderBox;
+    if (!context.mounted || !itemContext.mounted) return;
+    final renderBox = itemContext.findRenderObject();
+    if (renderBox is! RenderBox || !renderBox.attached || !renderBox.hasSize) {
+      return;
+    }
     final dy =
         details.globalPosition.dy -
         details.localPosition.dy +
@@ -319,6 +326,8 @@ class LiveRoomChatPanel extends StatelessWidget {
       liveRoomController.autoScroll = false;
     }
     showMenu(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       position: RelativeRect.fromLTRB(dx, dy, dx, 0),
       items: <PopupMenuEntry<Never>>[

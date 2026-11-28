@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/models_new/article/article_view/ops.dart';
 import 'package:PiliPlus/pages/dynamics/widgets/vote.dart';
@@ -44,7 +45,7 @@ class ArticleOpus extends StatelessWidget {
                       ? null
                       : width * card.height! / card.width!;
                   width ??= maxWidth;
-                  return GestureDetector(
+                  return TvGestureDetector(
                     onTap: () {
                       switch (item.attributes?.clazz) {
                         case 'article-card card':
