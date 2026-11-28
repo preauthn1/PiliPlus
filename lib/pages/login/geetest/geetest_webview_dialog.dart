@@ -1,6 +1,7 @@
 import 'dart:convert' show base64, jsonDecode, jsonEncode, utf8;
 import 'dart:io' show Platform;
 
+import 'package:PiliPlus/common/widgets/tv_web_input.dart';
 import 'package:PiliPlus/http/browser_ua.dart';
 import 'package:PiliPlus/http/init.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -204,7 +205,7 @@ class _GeetestWebviewDialogState extends State<GeetestWebviewDialog> {
 
     return Stack(
       children: [
-        InAppWebView(
+        TvWebInput(child: InAppWebView(
           webViewEnvironment: webViewEnvironment,
           initialSettings: InAppWebViewSettings(
             clearCache: true,
@@ -277,7 +278,7 @@ class _GeetestWebviewDialogState extends State<GeetestWebviewDialog> {
               Get.back();
             }
           },
-        ),
+        )),
         Positioned(
           left: 8,
           top: 8,

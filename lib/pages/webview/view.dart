@@ -1,5 +1,6 @@
 import 'dart:io' show Platform;
 
+import 'package:PiliPlus/common/widgets/tv_web_input.dart';
 import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
@@ -171,7 +172,7 @@ class _WebviewPageState extends State<WebviewPage> {
               ],
             ),
       body: SafeArea(
-        child: InAppWebView(
+        child: TvWebInput(child: InAppWebView(
           webViewEnvironment: webViewEnvironment,
           initialSettings: InAppWebViewSettings(
             clearCache: true,
@@ -350,7 +351,7 @@ class _WebviewPageState extends State<WebviewPage> {
 
             return .ALLOW;
           },
-        ),
+        )),
       ),
     );
   }
