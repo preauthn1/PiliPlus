@@ -311,8 +311,9 @@ class LiveRoomChatPanel extends StatelessWidget {
     final dx = details.globalPosition.dx;
     if (!context.mounted || !itemContext.mounted) return;
     final renderBox = itemContext.findRenderObject();
-    if (renderBox is! RenderBox || !renderBox.attached || !renderBox.hasSize)
+    if (renderBox is! RenderBox || !renderBox.attached || !renderBox.hasSize) {
       return;
+    }
     final dy =
         details.globalPosition.dy -
         details.localPosition.dy +
