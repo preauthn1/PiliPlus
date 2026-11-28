@@ -495,7 +495,7 @@ abstract final class PageUtils {
           return SafeArea(
             child: CustomFractionallySizedBox(
               maxWidth: maxWidth,
-              widthFactor: isPortrait ? 1.0 : 0.5,
+              widthFactor: isPortrait || (PlatformUtils.isTV && MediaQuery.sizeOf(context).width < 720) ? 1.0 : 0.5,
               heightFactor: isPortrait ? 0.7 : 1.0,
               alignment: isPortrait ? .bottomCenter : .centerRight,
               child: Padding(

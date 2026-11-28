@@ -518,7 +518,7 @@ class VideoDetailController extends GetxController
   bool get horizontalScreen => plPlayerController.horizontalScreen;
 
   bool get showVideoSheet =>
-      (!horizontalScreen && !isPortrait) || plPlayerController.isDesktopPip;
+      PlatformUtils.isTV || (!horizontalScreen && !isPortrait) || plPlayerController.isDesktopPip;
 
   @override
   late final RxString videoLabel = ''.obs;
@@ -563,6 +563,10 @@ class VideoDetailController extends GetxController
               }
             },
             child: SearchText(
+              onLongPress: PlatformUtils.isTV ? (_) {
+                final index = listData.indexOf(item);
+                if (index >= 0) onRemoveItem(index, item);
+              } : null,
               bgColor: theme.colorScheme.secondaryContainer.withValues(
                 alpha: 0.8,
               ),

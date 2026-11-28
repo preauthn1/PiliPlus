@@ -331,7 +331,10 @@ class _LiveRoomPageState extends State<LiveRoomPage>
           Positioned(
             left: padding.left + 25,
             bottom: 25,
-            width: fullScreenSCWidth,
+            width: fullScreenSCWidth.clamp(
+              1.0,
+              (width - padding.left - 25).clamp(1.0, double.infinity),
+            ),
             child: Obx(() {
               final item = _liveRoomController.fsSC.value;
               if (item == null) {
@@ -371,14 +374,29 @@ class _LiveRoomPageState extends State<LiveRoomPage>
       );
     }
     final scopeChild = player;
-    Widget buildScope(bool controlsBlockBack) => popScope(
-      canPop: !isFullScreen && !plPlayerController.isDesktopPip && !controlsBlockBack,
-      onPopInvokedWithResult: plPlayerController.onPopInvokedWithResult,
+    Widget buildScope(bool controlsBlockBack, bool superChatOpen) => popScope(
+      canPop:
+          !isFullScreen &&
+          !plPlayerController.isDesktopPip &&
+          !controlsBlockBack &&
+          !superChatOpen,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop && superChatOpen) {
+          _liveRoomController.fsSC.value = null;
+        } else {
+          plPlayerController.onPopInvokedWithResult(didPop, result);
+        }
+      },
       child: scopeChild,
     );
     return PlatformUtils.isTV
-        ? Obx(() => buildScope(plPlayerController.showControls.value))
-        : buildScope(false);
+        ? Obx(
+            () => buildScope(
+              plPlayerController.showControls.value,
+              _liveRoomController.fsSC.value != null,
+            ),
+          )
+        : buildScope(false, false);
   }
 
   Widget get childWhenDisabled {
