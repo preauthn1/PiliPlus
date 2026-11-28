@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io' show exit, Platform;
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/pages/common/common_intro_controller.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
 import 'package:PiliPlus/plugin/pl_player/controller.dart';
@@ -44,9 +45,17 @@ class PlayerFocus extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tv = TvNavigation.enabledOf(context);
     return Focus(
-      autofocus: true,
+      canRequestFocus: !tv,
+      autofocus: !tv,
       onKeyEvent: (node, event) {
+        if (PlatformUtils.isTV &&
+            (tvActivationKeys.contains(event.logicalKey) ||
+                tvDirections.containsKey(event.logicalKey) ||
+                event.logicalKey == LogicalKeyboardKey.tab)) {
+          return KeyEventResult.ignored;
+        }
         final handled = _handleKey(event);
         if (handled || _shouldHandle(event.logicalKey)) {
           return KeyEventResult.handled;
