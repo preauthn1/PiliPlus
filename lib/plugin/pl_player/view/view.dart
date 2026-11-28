@@ -61,6 +61,7 @@ import 'package:PiliPlus/utils/image_utils.dart';
 import 'package:PiliPlus/utils/mobile_observer.dart';
 import 'package:PiliPlus/utils/path_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/pages/video/widgets/tv_player_surface.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/utils.dart';
@@ -2001,7 +2002,32 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         ),
       );
     }
-    return child;
+    return TvPlayerSurface(
+      fullScreen: isFullScreen,
+      controlsVisible: () => plPlayerController.showControls.value,
+      toggle: () {
+        if (plPlayerController.videoPlayerController != null) {
+          plPlayerController.onDoubleTapCenter();
+          plPlayerController.controls = true;
+        }
+      },
+      holdSpeed: plPlayerController.setLongPressStatus,
+      seek: (forward) {
+        if (isLive || plPlayerController.videoPlayerController == null) return;
+        final step = plPlayerController.fastForBackwardDuration;
+        if (forward) {
+          plPlayerController.onForward(step);
+        } else {
+          plPlayerController.onBackward(step);
+        }
+      },
+      volume: (up) => plPlayerController.setVolume(
+        (plPlayerController.volume.value + (up ? 0.1 : -0.1))
+            .clamp(0.0, plPlayerController.maxVolume).toDouble(),
+      ),
+      showControls: () => plPlayerController.controls = true,
+      child: child,
+    );
   }
 
   Widget get _videoWidget {
