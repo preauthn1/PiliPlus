@@ -1733,6 +1733,10 @@ class PlPlayerController with BlockConfigMixin {
       return;
     }
 
+    if (PlatformUtils.isTV && showControls.value) {
+      controls = false;
+      return;
+    }
     if (controlsLock.value) {
       onLockControl(false);
       return;

@@ -368,11 +368,15 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         ],
       );
     }
-    return popScope(
-      canPop: !isFullScreen && !plPlayerController.isDesktopPip,
+    final scopeChild = player;
+    Widget buildScope(bool controlsBlockBack) => popScope(
+      canPop: !isFullScreen && !plPlayerController.isDesktopPip && !controlsBlockBack,
       onPopInvokedWithResult: plPlayerController.onPopInvokedWithResult,
-      child: player,
+      child: scopeChild,
     );
+    return PlatformUtils.isTV
+        ? Obx(() => buildScope(plPlayerController.showControls.value))
+        : buildScope(false);
   }
 
   Widget get childWhenDisabled {

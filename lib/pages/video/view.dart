@@ -1198,10 +1198,11 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     required double width,
     required double height,
     bool isPipMode = false,
-  }) => popScope(
+  }) => Obx(() => popScope(
     key: videoDetailController.videoPlayerKey,
     canPop:
         !isFullScreen &&
+        !(PlatformUtils.isTV && videoDetailController.plPlayerController.showControls.value) &&
         !videoDetailController.plPlayerController.isDesktopPip &&
         (videoDetailController.horizontalScreen || isPortrait),
     onPopInvokedWithResult:
@@ -1242,7 +1243,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
               showViewPoints: showViewPoints,
             ),
     ),
-  );
+  ));
 
   late ThemeData theme;
   ColorScheme get colorScheme => theme.colorScheme;

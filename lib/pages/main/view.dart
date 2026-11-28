@@ -25,6 +25,7 @@ import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:tray_manager/tray_manager.dart';
 import 'package:win32/win32.dart' as kernel32;
 import 'package:window_manager/window_manager.dart';
@@ -265,8 +266,27 @@ class _MainAppState extends PopScopeState<MainApp>
     }
   }
 
+  DateTime? _exitPrompt;
+
   @override
   void onPopInvokedWithResult(bool didPop, Object? result) {
+    final route = ModalRoute.of(context);
+    if (didPop || route?.isCurrent != true || route?.isFirst != true) return;
+    if (PlatformUtils.isTV) {
+      if (_mainController.selectedIndex.value != 0) {
+        _mainController.setIndex(0);
+        return;
+      }
+      final now = DateTime.now();
+      if (_exitPrompt == null || now.difference(_exitPrompt!) > const Duration(seconds: 2)) {
+        _exitPrompt = now;
+        SmartDialog.showToast('再按一次返回退出');
+        return;
+      }
+      _exitPrompt = null;
+      _onBack();
+      return;
+    }
     if (_mainController.directExitOnBack) {
       _onBack();
     } else {

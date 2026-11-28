@@ -5,8 +5,6 @@
 // ignore_for_file: prefer_initializing_formals
 
 import 'package:flutter/material.dart' hide PopScope;
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
 
 abstract class PopScopeState<T extends StatefulWidget> extends State<T>
     implements PopEntry<Object> {
@@ -24,7 +22,16 @@ abstract class PopScopeState<T extends StatefulWidget> extends State<T>
   void initState() {
     super.initState();
     canPopNotifier = ValueNotifier<bool>(initCanPop);
-    _route = (Get.routing.route as ModalRoute)..registerPopEntry(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route == _route) return;
+    _route?.unregisterPopEntry(this);
+    _route = route;
+    route?.registerPopEntry(this);
   }
 
   @override
@@ -63,7 +70,9 @@ class _PopScopeState<T extends PopScope> extends PopScopeState<T> {
 
   @override
   void onPopInvokedWithResult(bool didPop, Object? result) {
-    widget.onPopInvokedWithResult(didPop, result);
+    if (didPop || (!widget.canPop && _route?.isCurrent == true)) {
+      widget.onPopInvokedWithResult(didPop, result);
+    }
   }
 
   @override

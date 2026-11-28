@@ -226,18 +226,7 @@ class MyApp extends StatelessWidget {
       return;
     }
 
-    final route = Get.routing.route;
-    if (route is GetPageRoute) {
-      if (route.popDisposition == .doNotPop) {
-        route.onPopInvokedWithResult(false, null);
-        return;
-      }
-    }
-
-    final navigator = Get.key.currentState;
-    if (navigator?.canPop() ?? false) {
-      navigator!.pop();
-    }
+    Get.key.currentState?.maybePop();
   }
 
   static (ThemeData, ThemeData) getAllTheme() {
@@ -325,13 +314,14 @@ class MyApp extends StatelessWidget {
         child: child!,
       );
     }
-    if (PlatformUtils.isDesktop) {
+    if (Platform.isAndroid) child = TvNavigation(child: child);
+    if (PlatformUtils.isDesktop || Platform.isAndroid) {
       return BackDetector(
         onBack: _onBack,
         child: child,
       );
     }
-    return Platform.isAndroid ? TvNavigation(child: child) : child;
+    return child;
   }
 
   /// from [DynamicColorBuilderState.initPlatformState]
