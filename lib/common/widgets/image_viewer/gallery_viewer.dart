@@ -18,6 +18,7 @@
 import 'dart:io' show File, Platform;
 
 import 'package:PiliPlus/common/widgets/colored_box_transition.dart';
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/gesture/image_horizontal_drag_gesture_recognizer.dart';
 import 'package:PiliPlus/common/widgets/image_viewer/image.dart';
@@ -296,7 +297,9 @@ class _GalleryViewerState extends State<GalleryViewer>
     if (widget.quality != _quality) {
       for (final item in widget.sources) {
         if (item.sourceType == SourceType.networkImage) {
-          CachedNetworkImageProvider(_getActualUrl(item.url)).evict();
+          _galleryImage(
+            CachedNetworkImageProvider(_getActualUrl(item.url)),
+          ).evict();
         }
       }
     }
@@ -346,20 +349,46 @@ class _GalleryViewerState extends State<GalleryViewer>
             },
           ),
           _buildIndicator,
-          if (PlatformUtils.isTV)
-            Positioned(bottom: 8, right: 12, child: Material(
-              color: Colors.black54,
-              child: Obx(() => Row(mainAxisSize: MainAxisSize.min, children: [
-                IconButton(tooltip: '上一张', icon: const Icon(Icons.chevron_left),
-                    onPressed: _currIndex.value > 0 ? () => _pageController.previousPage(
-                      duration: const Duration(milliseconds: 180), curve: Curves.easeOut) : null),
-                IconButton(tooltip: '图片操作', icon: const Icon(Icons.more_vert), onPressed: _onLongPress),
-                IconButton(tooltip: '下一张', icon: const Icon(Icons.chevron_right),
-                    onPressed: _currIndex.value + 1 < widget.sources.length
-                        ? () => _pageController.nextPage(duration: const Duration(milliseconds: 180),
-                            curve: Curves.easeOut) : null),
-              ])),
-            )),
+          if (TvNavigation.enabledOf(context))
+            Positioned(
+              bottom: 8,
+              right: 12,
+              child: Material(
+                color: Colors.black54,
+                child: Obx(
+                  () => Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        tooltip: '上一张',
+                        icon: const Icon(Icons.chevron_left),
+                        onPressed: _currIndex.value > 0
+                            ? () => _pageController.previousPage(
+                                duration: const Duration(milliseconds: 180),
+                                curve: Curves.easeOut,
+                              )
+                            : null,
+                      ),
+                      IconButton(
+                        tooltip: '图片操作',
+                        icon: const Icon(Icons.more_vert),
+                        onPressed: _onLongPress,
+                      ),
+                      IconButton(
+                        tooltip: '下一张',
+                        icon: const Icon(Icons.chevron_right),
+                        onPressed: _currIndex.value + 1 < widget.sources.length
+                            ? () => _pageController.nextPage(
+                                duration: const Duration(milliseconds: 180),
+                                curve: Curves.easeOut,
+                              )
+                            : null,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -428,14 +457,23 @@ class _GalleryViewerState extends State<GalleryViewer>
           }
         };
 
+  ImageProvider _galleryImage(ImageProvider source) => PlatformUtils.isTV
+      ? ResizeImage(
+          source,
+          width: 2560,
+          height: 4096,
+          policy: ResizeImagePolicy.fit,
+        )
+      : source;
+
   Widget _itemBuilder(BuildContext context, int index) {
     final item = widget.sources[index];
     final Widget child;
     switch (item.sourceType) {
       case SourceType.fileImage:
-        child = Image.file(
-          key: _key,
-          File(item.url),
+        child = Image(
+          key: index == widget.initIndex ? _key : null,
+          image: _galleryImage(FileImage(File(item.url))),
           filterQuality: .low,
           minScale: widget.minScale,
           maxScale: widget.maxScale,
@@ -450,8 +488,10 @@ class _GalleryViewerState extends State<GalleryViewer>
       case SourceType.networkImage:
         final isLongPic = item.isLongPic;
         child = Image(
-          key: _key,
-          image: CachedNetworkImageProvider(_getActualUrl(item.url)),
+          key: index == widget.initIndex ? _key : null,
+          image: _galleryImage(
+            CachedNetworkImageProvider(_getActualUrl(item.url)),
+          ),
           minScale: widget.minScale,
           maxScale: widget.maxScale,
           containerSize: _containerSize,
@@ -467,12 +507,13 @@ class _GalleryViewerState extends State<GalleryViewer>
                 return child;
               } else {
                 return Image(
-                  image: ResizeImage.resizeIfNeeded(
-                    _containerSize.width.cacheSize(context),
-                    null,
+                  image: ResizeImage(
                     CachedNetworkImageProvider(
                       ImageUtils.thumbnailUrl(item.url, widget.quality),
                     ),
+                    width: _containerSize.width.cacheSize(context),
+                    height: PlatformUtils.isTV ? 4096 : null,
+                    policy: ResizeImagePolicy.fit,
                   ),
                   minScale: widget.minScale,
                   maxScale: widget.maxScale,
@@ -508,7 +549,7 @@ class _GalleryViewerState extends State<GalleryViewer>
         }
       case SourceType.livePhoto:
         child = Obx(
-          key: _key,
+          key: index == widget.initIndex ? _key : null,
           () => _currIndex.value == index && _videoController != null
               ? Viewer(
                   minScale: widget.minScale,
