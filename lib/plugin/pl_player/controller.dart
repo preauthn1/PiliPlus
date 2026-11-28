@@ -2,7 +2,6 @@ import 'dart:async' show StreamSubscription, Timer;
 import 'dart:convert' show ascii, utf8;
 import 'dart:io' show Platform;
 import 'dart:math' show max, min;
-import 'dart:ui' as ui;
 
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
@@ -488,6 +487,10 @@ class PlPlayerController with BlockConfigMixin {
   }
 
   void _onOrientationChanged(OrientationParams param) {
+    if (PlatformUtils.isTV) {
+      _stopOrientationListener();
+      return;
+    }
     _orientation = param.orientation;
     if (Platform.isIOS && !visible) return;
     final orientation = param.orientation;
@@ -531,7 +534,7 @@ class PlPlayerController with BlockConfigMixin {
 
   // 添加一个私有构造函数
   PlPlayerController._() {
-    if (PlatformUtils.isMobile) {
+    if (PlatformUtils.isMobile && !PlatformUtils.isTV) {
       _orientationListener = NativeDeviceOrientationPlatform.instance
           .onOrientationChanged(
             checkIsAutoRotate: checkIsAutoRotate,
@@ -1169,6 +1172,8 @@ class PlPlayerController with BlockConfigMixin {
   /// 隐藏控制条
   void hideTaskControls() {
     _timer?.cancel();
+    // A remote user may still be traversing the toolbar when the touch timer expires.
+    if (PlatformUtils.isTV) return;
     _timer = Timer(showControlDuration, () {
       if (!isSeeking.value && !tripling) {
         controls = false;
@@ -1574,6 +1579,7 @@ class PlPlayerController with BlockConfigMixin {
       AndroidHelper$ToDart.onUserLeaveHint = null;
     }
     _timer?.cancel();
+    volumeTimer?.cancel();
     // _position.close();
     // _playerEventSubs?.cancel();
     // _sliderPosition.close();
@@ -1630,7 +1636,7 @@ class PlPlayerController with BlockConfigMixin {
     videoPlayerController?.setVideoTrack(onlyPlayAudio.value ? .no() : .auto());
   }
 
-  late final Map<String, ui.Image?> previewCache = {};
+  int _previewGeneration = 0;
   LoadingState<VideoShotData>? videoShot;
   late final RxBool showPreview = false.obs;
   late final showSeekPreview = Pref.showSeekPreview;
@@ -1655,14 +1661,13 @@ class PlPlayerController with BlockConfigMixin {
     showPreview.value = false;
     previewIndex.value = null;
     videoShot = null;
-    for (final i in previewCache.values) {
-      i?.dispose();
-    }
-    previewCache.clear();
+    _previewGeneration++;
   }
 
   Future<void> getVideoShot() async {
-    videoShot = await VideoHttp.videoshot(bvid: bvid, cid: cid!);
+    final generation = _previewGeneration;
+    final shot = await VideoHttp.videoshot(bvid: bvid, cid: cid!);
+    if (generation == _previewGeneration) videoShot = shot;
   }
 
   Future<void> takeScreenshot() async {

@@ -93,6 +93,7 @@ class VideoCardV extends StatelessWidget {
         Card(
           child: TvInkWell(
             onTap: onPushDetail,
+            opensMenu: true,
             onLongPress: onLongPress,
             onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
             borderRadius: const .all(.circular(12)),
@@ -152,6 +153,8 @@ class VideoCardV extends StatelessWidget {
 
   Widget content(BuildContext context) {
     final theme = Theme.of(context);
+    Widget badge(Widget child) =>
+        PlatformUtils.isTV ? Flexible(child: child) : child;
     return Expanded(
       child: Padding(
         padding: const .fromLTRB(6, 5, 6, 5),
@@ -171,41 +174,49 @@ class VideoCardV extends StatelessWidget {
               spacing: 2,
               children: [
                 if (videoItem.goto == 'bangumi')
-                  PBadge(
-                    text: videoItem.pgcBadge,
-                    isStack: false,
-                    size: .small,
-                    type: .line_primary,
-                    fontSize: 9,
+                  badge(
+                    PBadge(
+                      text: videoItem.pgcBadge,
+                      isStack: false,
+                      size: .small,
+                      type: .line_primary,
+                      fontSize: 9,
+                    ),
                   ),
                 if (videoItem.rcmdReason != null)
-                  PBadge(
-                    text: videoItem.rcmdReason,
-                    isStack: false,
-                    size: .small,
-                    type: .secondary,
+                  badge(
+                    PBadge(
+                      text: videoItem.rcmdReason,
+                      isStack: false,
+                      size: .small,
+                      type: .secondary,
+                    ),
                   ),
                 if (videoItem.goto == 'picture')
-                  const PBadge(
-                    text: '动态',
-                    isStack: false,
-                    size: .small,
-                    type: .line_primary,
-                    fontSize: 9,
+                  badge(
+                    const PBadge(
+                      text: '动态',
+                      isStack: false,
+                      size: .small,
+                      type: .line_primary,
+                      fontSize: 9,
+                    ),
                   ),
                 if (videoItem.isFollowed)
-                  const PBadge(
-                    text: '已关注',
-                    isStack: false,
-                    size: .small,
-                    type: .secondary,
+                  badge(
+                    const PBadge(
+                      text: '已关注',
+                      isStack: false,
+                      size: .small,
+                      type: .secondary,
+                    ),
                   ),
                 Expanded(
                   flex: 1,
                   child: Text(
                     videoItem.owner.name.toString(),
                     maxLines: 1,
-                    overflow: .clip,
+                    overflow: .ellipsis,
                     semanticsLabel: 'UP：${videoItem.owner.name}',
                     style: TextStyle(
                       height: 1.5,

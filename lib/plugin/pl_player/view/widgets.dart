@@ -53,9 +53,7 @@ Widget buildDmChart(
 
 Widget buildSeekPreviewWidget(
   PlPlayerController plPlayerController,
-  double maxWidth,
   double maxHeight,
-  ValueGetter<bool> isMounted,
 ) {
   return Obx(
     () {
@@ -80,8 +78,9 @@ Widget buildSeekPreviewWidget(
         final int imgXLen = data.imgXLen;
         final int imgYLen = data.imgYLen;
         final int totalPerImage = data.totalPerImage;
-        double imgXSize = data.imgXSize;
-        double imgYSize = data.imgYSize;
+        if (imgXLen <= 0 || imgYLen <= 0 || data.image.isEmpty) {
+          return const SizedBox.shrink();
+        }
 
         return Align(
           alignment: Alignment.center,
@@ -94,23 +93,22 @@ Widget buildSeekPreviewWidget(
               );
               int align = index % totalPerImage;
               int x = align % imgXLen;
-              int y = align ~/ imgYLen;
+              int y = align ~/ imgXLen;
               final url = data.image[pageIndex];
 
               return ClipRRect(
                 borderRadius: Style.mdRadius,
                 child: VideoShotImage(
-                  url: url,
+                  image: CachedNetworkImageProvider(
+                    ImageUtils.safeThumbnailUrl(url),
+                    headers: Constants.baseHeaders,
+                    cacheKey: Utils.getFileName(url, fileExt: false),
+                  ),
                   x: x,
                   y: y,
-                  imgXSize: imgXSize,
-                  imgYSize: imgYSize,
+                  columns: imgXLen,
+                  rows: imgYLen,
                   height: height,
-                  imageCache: plPlayerController.previewCache,
-                  onSetSize: (xSize, ySize) => data
-                    ..imgXSize = imgXSize = xSize
-                    ..imgYSize = imgYSize = ySize,
-                  isMounted: isMounted,
                 ),
               );
             },
@@ -124,169 +122,102 @@ Widget buildSeekPreviewWidget(
   );
 }
 
+/// Flutter's ImageCache coalesces sprite requests and evicts old sheets.
 class VideoShotImage extends StatefulWidget {
   const VideoShotImage({
     super.key,
-    required this.imageCache,
-    required this.url,
+    required this.image,
     required this.x,
     required this.y,
-    required this.imgXSize,
-    required this.imgYSize,
+    required this.columns,
+    required this.rows,
     required this.height,
-    required this.onSetSize,
-    required this.isMounted,
   });
-
-  final Map<String, ui.Image?> imageCache;
-  final String url;
-  final int x;
-  final int y;
-  final double imgXSize;
-  final double imgYSize;
+  final ImageProvider image;
+  final int x, y, columns, rows;
   final double height;
-  final Function(double imgXSize, double imgYSize) onSetSize;
-  final ValueGetter<bool> isMounted;
 
   @override
   State<VideoShotImage> createState() => _VideoShotImageState();
 }
 
-Future<ui.Image?> _getImg(String url) async {
-  final cacheKey = Utils.getFileName(url, fileExt: false);
-  try {
-    final fileInfo = await CacheManager.manager.getSingleFile(
-      ImageUtils.safeThumbnailUrl(url),
-      key: cacheKey,
-      headers: Constants.baseHeaders,
-    );
-    return await _loadImg(fileInfo.path);
-  } catch (_) {
-    return null;
-  }
-}
-
-Future<ui.Image?> _loadImg(String path) async {
-  final codec = await ui.instantiateImageCodecFromBuffer(
-    await ImmutableBuffer.fromFilePath(path),
-  );
-  final frame = await codec.getNextFrame();
-  codec.dispose();
-  return frame.image;
-}
-
 class _VideoShotImageState extends State<VideoShotImage> {
-  late Size _size;
-  late Rect _srcRect;
-  late Rect _dstRect;
-  late RRect _rrect;
-  ui.Image? _image;
+  ImageStream? stream;
+  ImageInfo? frame;
+  late final listener = ImageStreamListener(
+    _frame,
+    onError: (Object _, StackTrace? _) {},
+  );
+  final imgPaint = Paint()..filterQuality = FilterQuality.medium;
+  final borderPaint = Paint()
+    ..color = Colors.white
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.5;
+
+  void _frame(ImageInfo next, bool synchronous) {
+    frame?.dispose();
+    frame = next;
+    if (!synchronous) setState(() {});
+  }
+
+  void _resolve() {
+    final source = PlatformUtils.isTV
+        ? ResizeImage(
+            widget.image,
+            width: 1920,
+            height: 1080,
+            policy: ResizeImagePolicy.fit,
+          )
+        : widget.image;
+    final next = source.resolve(createLocalImageConfiguration(context));
+    if (next.key == stream?.key) return;
+    stream?.removeListener(listener);
+    frame?.dispose();
+    frame = null;
+    stream = next..addListener(listener);
+  }
 
   @override
-  void initState() {
-    super.initState();
-    _initSize();
-    _loadImg();
-  }
-
-  void _initSizeIfNeeded() {
-    if (_size.width.isNaN) {
-      _initSize();
-    }
-  }
-
-  void _initSize() {
-    if (widget.imgXSize == 0) {
-      if (_image != null) {
-        final imgXSize = _image!.width / 10;
-        final imgYSize = _image!.height / 10;
-        final height = widget.height;
-        final width = height * imgXSize / imgYSize;
-        _setRect(width, height);
-        _setSrcRect(imgXSize, imgYSize);
-        widget.onSetSize(imgXSize, imgYSize);
-      } else {
-        _setRect(double.nan, double.nan);
-        _setSrcRect(widget.imgXSize, widget.imgYSize);
-      }
-    } else {
-      final height = widget.height;
-      final width = height * widget.imgXSize / widget.imgYSize;
-      _setRect(width, height);
-      _setSrcRect(widget.imgXSize, widget.imgYSize);
-    }
-  }
-
-  void _setRect(double width, double height) {
-    _size = Size(width, height);
-    _dstRect = Rect.fromLTRB(0, 0, width, height);
-    _rrect = RRect.fromRectAndRadius(_dstRect, const Radius.circular(10));
-  }
-
-  void _setSrcRect(double imgXSize, double imgYSize) {
-    _srcRect = Rect.fromLTWH(
-      widget.x * imgXSize,
-      widget.y * imgYSize,
-      imgXSize,
-      imgYSize,
-    );
-  }
-
-  void _loadImg() {
-    final url = widget.url;
-    _image = widget.imageCache[url];
-    if (_image != null) {
-      _initSizeIfNeeded();
-    } else if (!widget.imageCache.containsKey(url)) {
-      widget.imageCache[url] = null;
-      _getImg(url).then((image) {
-        if (image != null) {
-          if (widget.isMounted()) {
-            widget.imageCache[url] = image;
-          }
-          if (mounted) {
-            _image = image;
-            _initSizeIfNeeded();
-            setState(() {});
-          }
-        } else {
-          widget.imageCache.remove(url);
-        }
-      });
-    }
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _resolve();
   }
 
   @override
   void didUpdateWidget(VideoShotImage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.url != widget.url) {
-      _loadImg();
-    }
-    if (oldWidget.x != widget.x || oldWidget.y != widget.y) {
-      _setSrcRect(widget.imgXSize, widget.imgYSize);
-    }
+    if (oldWidget.image != widget.image) _resolve();
   }
 
-  late final _imgPaint = Paint()..filterQuality = FilterQuality.medium;
-  late final _borderPaint = Paint()
-    ..color = Colors.white
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 1.5;
+  @override
+  void dispose() {
+    stream?.removeListener(listener);
+    frame?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    if (_image != null) {
-      return CroppedImage(
-        size: _size,
-        image: _image!,
-        srcRect: _srcRect,
-        dstRect: _dstRect,
-        rrect: _rrect,
-        imgPaint: _imgPaint,
-        borderPaint: _borderPaint,
-      );
-    }
-    return const SizedBox.shrink();
+    final image = frame?.image;
+    if (image == null) return const SizedBox.shrink();
+    final width = image.width / widget.columns;
+    final height = image.height / widget.rows;
+    final size = Size(widget.height * width / height, widget.height);
+    final dst = Offset.zero & size;
+    return CroppedImage(
+      size: size,
+      image: image,
+      srcRect: Rect.fromLTWH(
+        widget.x * width,
+        widget.y * height,
+        width,
+        height,
+      ),
+      dstRect: dst,
+      rrect: RRect.fromRectAndRadius(dst, const Radius.circular(10)),
+      imgPaint: imgPaint,
+      borderPaint: borderPaint,
+    );
   }
 }
 

@@ -2,7 +2,8 @@ import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart'
     show displacement, kIndicatorSize;
 import 'package:PiliPlus/common/widgets/slotted_layout_helper.dart';
 import 'package:flutter/material.dart' hide RefreshIndicatorStatus;
-import 'package:flutter/rendering.dart' show BoxHitTestResult, ClipRectLayer;
+import 'package:flutter/rendering.dart'
+    show BoxHitTestResult, ClipRectLayer, RenderObjectVisitor;
 
 enum RefreshType { indicator, body }
 
@@ -62,8 +63,8 @@ class RenderRefreshLayout extends RenderBox
       return;
     }
     _heightFactor = value;
-    _layoutIndicator();
-    markNeedsPaint();
+    markNeedsLayout();
+    markNeedsSemanticsUpdate();
   }
 
   double _scaleFactor = 0;
@@ -73,8 +74,8 @@ class RenderRefreshLayout extends RenderBox
       return;
     }
     _scaleFactor = value;
-    _layoutIndicator();
-    markNeedsPaint();
+    markNeedsLayout();
+    markNeedsSemanticsUpdate();
   }
 
   void _scaleListener() {
@@ -103,9 +104,8 @@ class RenderRefreshLayout extends RenderBox
     final body = this.body..layout(constraints);
     setOffset(body, .zero);
 
-    if (heightFactor > 0 && scaleFactor > 0) {
-      _layoutIndicator();
-    }
+    // The invisible indicator still participates in semantics and focus walks.
+    _layoutIndicator();
   }
 
   void _layoutIndicator() {
@@ -123,6 +123,16 @@ class RenderRefreshLayout extends RenderBox
             (kIndicatorSize - scaleSize) / 2,
       ),
     );
+  }
+
+  @override
+  bool paintsChild(RenderBox child) =>
+      child == body || (heightFactor > 0 && scaleFactor > 0);
+
+  @override
+  void visitChildrenForSemantics(RenderObjectVisitor visitor) {
+    visitor(body);
+    if (paintsChild(indicator)) visitor(indicator);
   }
 
   @override

@@ -1,13 +1,16 @@
 import 'dart:math' show pow;
 
+import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:flutter/widgets.dart' show BuildContext, MediaQuery;
 
 extension ImageExtension on num {
   int? cacheSize(BuildContext context) {
-    if (this == 0) {
+    if (!isFinite || this <= 0) {
       return null;
     }
-    return (this * MediaQuery.devicePixelRatioOf(context)).round();
+    final physical = this * MediaQuery.devicePixelRatioOf(context);
+    if (PlatformUtils.isTV) return physical.clamp(1, 1920).round();
+    return physical.round().clamp(1, 0x7fffffff);
   }
 }
 
