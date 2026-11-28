@@ -20,6 +20,7 @@ library;
 
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:flutter/material.dart' hide ListTile;
 import 'package:flutter/rendering.dart';
 
@@ -995,7 +996,7 @@ class ListTile extends StatelessWidget {
       );
     }
 
-    return InkWell(
+    return TvInkWell(
       customBorder: shape ?? tileTheme.shape,
       onTap: enabled ? onTap : null,
       onTapUp: enabled ? onTapUp : null,

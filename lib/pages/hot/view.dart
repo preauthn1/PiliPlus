@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -34,7 +35,7 @@ class _HotPageState extends State<HotPage>
     required String title,
     required VoidCallback onTap,
   }) {
-    return GestureDetector(
+    return TvGestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: Column(

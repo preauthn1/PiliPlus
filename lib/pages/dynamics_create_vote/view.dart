@@ -1,5 +1,7 @@
 import 'dart:io' show File;
 
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -188,7 +190,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                 return Listener(
                   onPointerDown: (_) =>
                       FocusManager.instance.primaryFocus?.unfocus(),
-                  child: PopupMenuButton<int>(
+                  child: TvPopupMenuButton<int>(
                     initialValue: choiceCnt,
                     requestFocus: false,
                     onSelected: _controller.choiceCnt.call,
@@ -219,7 +221,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                 width: 100,
                 child: Text('投票截止时间', style: _leadingStyle),
               ),
-              GestureDetector(
+              TvGestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () async {
                   FocusManager.instance.primaryFocus?.unfocus();
@@ -323,7 +325,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
           ),
         ),
         if (showImg)
-          GestureDetector(
+          TvGestureDetector(
             onTap: onPickImg,
             child: NetworkImgLayer(
               src: imgUrl,

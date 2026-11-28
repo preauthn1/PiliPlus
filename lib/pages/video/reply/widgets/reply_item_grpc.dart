@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -100,6 +101,8 @@ class ReplyItemGrpc extends StatelessWidget {
     final colorScheme = ColorScheme.of(context);
 
     void showMore() => showModalBottomSheet(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -136,7 +139,7 @@ class ReplyItemGrpc extends StatelessWidget {
     }
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: TvInkWell(
         onTap: () => replyReply?.call(replyItem, null),
         onLongPress: showMore,
         onSecondaryTap: PlatformUtils.isMobile ? null : showMore,
@@ -147,7 +150,7 @@ class ReplyItemGrpc extends StatelessWidget {
 
   Widget _buildHeader(BuildContext context, ColorScheme colorScheme) {
     final member = replyItem.member;
-    Widget header = GestureDetector(
+    Widget header = TvGestureDetector(
       onTap: () {
         feedBack();
         Get.toNamed('/member?mid=${replyItem.mid}');
@@ -594,6 +597,8 @@ class ReplyItemGrpc extends StatelessWidget {
                   }
                 }
                 void showMore() => showModalBottomSheet(
+                  useRootNavigator: PlatformUtils.isTV,
+                  requestFocus: PlatformUtils.isTV ? true : null,
                   context: context,
                   useSafeArea: true,
                   isScrollControlled: true,
@@ -609,7 +614,7 @@ class ReplyItemGrpc extends StatelessWidget {
                     );
                   },
                 );
-                return InkWell(
+                return TvInkWell(
                   borderRadius: borderRadius,
                   onTap: () =>
                       replyReply?.call(replyItem, childReply.id.toInt()),

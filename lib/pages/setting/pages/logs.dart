@@ -1,6 +1,7 @@
 import 'dart:async' show Timer;
 import 'dart:convert' show jsonDecode;
 
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -112,7 +113,7 @@ class _LogsPageState extends State<LogsPage> {
       appBar: AppBar(
         title: const Text('日志'),
         actions: [
-          PopupMenuButton(
+          TvPopupMenuButton(
             itemBuilder: (_) => [
               if (kDebugMode)
                 PopupMenuItem(

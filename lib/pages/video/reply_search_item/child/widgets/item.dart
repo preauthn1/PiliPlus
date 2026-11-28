@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -54,7 +55,7 @@ class ReplySearchItem extends StatelessWidget {
     );
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: TvInkWell(
         onTap: () => Get.back(result: (title: title, url: item.url)),
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,

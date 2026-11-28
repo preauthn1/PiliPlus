@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/models_new/video/video_ai_conclusion/model_result.dart';
 import 'package:PiliPlus/pages/common/slide/common_slide_page.dart';
@@ -140,7 +141,7 @@ class _AiDetailState extends State<AiConclusionPanel>
       color: theme.colorScheme.surface,
       child: Column(
         children: [
-          GestureDetector(
+          TvGestureDetector(
             onTap: Get.back,
             child: SizedBox(
               height: 35,

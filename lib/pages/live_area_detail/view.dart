@@ -1,3 +1,5 @@
+import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -158,7 +160,7 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
     required AreaItem item,
     required VoidCallback onTap,
   }) {
-    return GestureDetector(
+    return TvGestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Column(
@@ -189,6 +191,8 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
     List<AreaItem> list,
   ) {
     showModalBottomSheet(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       useSafeArea: true,
       isScrollControlled: true,

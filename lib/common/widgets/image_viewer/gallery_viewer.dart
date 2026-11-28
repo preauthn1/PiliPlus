@@ -346,6 +346,20 @@ class _GalleryViewerState extends State<GalleryViewer>
             },
           ),
           _buildIndicator,
+          if (PlatformUtils.isTV)
+            Positioned(bottom: 8, right: 12, child: Material(
+              color: Colors.black54,
+              child: Obx(() => Row(mainAxisSize: MainAxisSize.min, children: [
+                IconButton(tooltip: '上一张', icon: const Icon(Icons.chevron_left),
+                    onPressed: _currIndex.value > 0 ? () => _pageController.previousPage(
+                      duration: const Duration(milliseconds: 180), curve: Curves.easeOut) : null),
+                IconButton(tooltip: '图片操作', icon: const Icon(Icons.more_vert), onPressed: _onLongPress),
+                IconButton(tooltip: '下一张', icon: const Icon(Icons.chevron_right),
+                    onPressed: _currIndex.value + 1 < widget.sources.length
+                        ? () => _pageController.nextPage(duration: const Duration(milliseconds: 180),
+                            curve: Curves.easeOut) : null),
+              ])),
+            )),
         ],
       ),
     );
@@ -604,6 +618,8 @@ class _GalleryViewerState extends State<GalleryViewer>
     final item = widget.sources[_currIndex.value];
     if (item.sourceType == .fileImage) return;
     showMenu(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       position: PageUtils.menuPosition(details.globalPosition),
       items: [

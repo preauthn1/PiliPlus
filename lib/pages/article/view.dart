@@ -1,5 +1,8 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -261,7 +264,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage> {
         onPressed: () => PageUtils.inAppWebview(controller.url),
         icon: const Icon(Icons.open_in_browser_outlined, size: 19),
       ),
-      PopupMenuButton(
+      TvPopupMenuButton(
         icon: const Icon(Icons.more_vert, size: 19),
         itemBuilder: (BuildContext context) => <PopupMenuEntry>[
           PopupMenuItem(
@@ -422,6 +425,8 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage> {
                             }
                             final summary = controller.summary;
                             showModalBottomSheet(
+                              useRootNavigator: PlatformUtils.isTV,
+                              requestFocus: PlatformUtils.isTV ? true : null,
                               context: context,
                               isScrollControlled: true,
                               useSafeArea: true,
@@ -522,7 +527,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage> {
                   );
                 }
               }
-              return GestureDetector(
+              return TvGestureDetector(
                 behavior: .opaque,
                 onTap: () => PageUtils.imageView(
                   quality: 60,
@@ -578,7 +583,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage> {
         controller.articleData?.publishTime;
     return Padding(
       padding: const .symmetric(vertical: 10),
-      child: GestureDetector(
+      child: TvGestureDetector(
         onTap: () => Get.toNamed(
           '/member?mid=${controller.summary.author?.mid}',
         ),

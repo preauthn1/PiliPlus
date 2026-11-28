@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io' show File;
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/dialog/report.dart';
 import 'package:PiliPlus/common/widgets/flutter/chat_list_view.dart';
@@ -63,7 +64,7 @@ class _WhisperDetailPageState
     );
     return SimpleScaffold(
       appBar: AppBar(
-        title: GestureDetector(
+        title: TvGestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () {
             if (_whisperDetailController.mid != null) {
@@ -196,6 +197,8 @@ class _WhisperDetailPageState
 
   void _showMenu(Offset offset, int index, Msg item, bool isOwner) {
     showMenu(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       position: PageUtils.menuPosition(offset),
       items: [

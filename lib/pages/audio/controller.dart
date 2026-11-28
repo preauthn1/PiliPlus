@@ -582,6 +582,8 @@ class AudioController extends GetxController
                   :final owner,
                 )) {
                   showModalBottomSheet(
+                    useRootNavigator: PlatformUtils.isTV,
+                    requestFocus: PlatformUtils.isTV ? true : null,
                     context: context,
                     isScrollControlled: true,
                     useSafeArea: true,

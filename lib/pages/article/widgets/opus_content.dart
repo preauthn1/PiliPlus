@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/emote_span.dart';
@@ -268,7 +269,7 @@ class OpusContent extends StatelessWidget {
                   );
                 }
                 final images = this.images();
-                return GestureDetector(
+                return TvGestureDetector(
                   onTap: () => PageUtils.imageView(
                     imgList: images,
                     initialPage: images.indexWhere((e) => e.url == pic.url),
@@ -563,7 +564,7 @@ class OpusContent extends StatelessWidget {
                   final goods = element.linkCard!.card!.goods!;
                   child = Column(
                     children: goods.items!.map((e) {
-                      return GestureDetector(
+                      return TvGestureDetector(
                         onTap: () {
                           if (e.jumpUrl?.isNotEmpty == true) {
                             PiliScheme.routePushFromUrl(e.jumpUrl!);

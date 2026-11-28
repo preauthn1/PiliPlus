@@ -1,6 +1,8 @@
 import 'dart:io' show Platform;
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/report_member.dart';
@@ -130,7 +132,7 @@ class _MemberPageState extends State<MemberPage> {
                 SliverAppBar(
                   pinned: true,
                   actions: _actions(theme),
-                  title: GestureDetector(
+                  title: TvGestureDetector(
                     onTap: _userController.onReload,
                     behavior: HitTestBehavior.opaque,
                     child: Text(_userController.username ?? ''),
@@ -184,6 +186,8 @@ class _MemberPageState extends State<MemberPage> {
 
   void _showReserveList(List<ReservationCardItem> list) {
     showModalBottomSheet(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -342,7 +346,7 @@ class _MemberPageState extends State<MemberPage> {
       ),
       icon: const Icon(Icons.search_outlined),
     ),
-    PopupMenuButton(
+    TvPopupMenuButton(
       icon: const Icon(Icons.more_vert),
       itemBuilder: (_) => <PopupMenuEntry>[
         if (_userController.account.isLogin &&

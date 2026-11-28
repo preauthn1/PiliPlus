@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
@@ -206,7 +209,7 @@ class _FavDetailPageState extends State<FavDetailPage> with GridMixin {
       }),
       Obx(
         () {
-          return PopupMenuButton<FavOrderType>(
+          return TvPopupMenuButton<FavOrderType>(
             icon: const Icon(Icons.sort),
             initialValue: _favDetailController.order.value,
             tooltip: '排序方式',
@@ -225,7 +228,7 @@ class _FavDetailPageState extends State<FavDetailPage> with GridMixin {
         },
       ),
       if (_favDetailController.account.isLogin)
-        PopupMenuButton(
+        TvPopupMenuButton(
           icon: const Icon(Icons.more_vert),
           itemBuilder: (context) {
             final isOwner = _favDetailController.isOwner;
@@ -257,6 +260,8 @@ class _FavDetailPageState extends State<FavDetailPage> with GridMixin {
               if (BiliUtils.isPublicFav(folderInfo.attr))
                 PopupMenuItem(
                   onTap: () => showModalBottomSheet(
+                    useRootNavigator: PlatformUtils.isTV,
+                    requestFocus: PlatformUtils.isTV ? true : null,
                     context: context,
                     isScrollControlled: true,
                     useSafeArea: true,
@@ -429,7 +434,7 @@ class _FavDetailPageState extends State<FavDetailPage> with GridMixin {
                               ),
                             ),
                           ),
-                          GestureDetector(
+                          TvGestureDetector(
                             onTap: () => Get.toNamed(
                               '/member?mid=${folderInfo.upper!.mid}',
                             ),

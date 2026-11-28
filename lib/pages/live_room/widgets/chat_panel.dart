@@ -1,3 +1,5 @@
+import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/flutter/popup_menu.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -175,7 +177,7 @@ class LiveRoomChatPanel extends StatelessWidget {
               return AnimatedOpacity(
                 opacity: isEmpty ? 0 : 1,
                 duration: const Duration(milliseconds: 120),
-                child: GestureDetector(
+                child: TvGestureDetector(
                   onTap: isEmpty
                       ? null
                       : () => liveRoomController.pageController?.animateToPage(
@@ -319,6 +321,8 @@ class LiveRoomChatPanel extends StatelessWidget {
       liveRoomController.autoScroll = false;
     }
     showMenu(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       position: RelativeRect.fromLTRB(dx, dy, dx, 0),
       items: <PopupMenuEntry<Never>>[

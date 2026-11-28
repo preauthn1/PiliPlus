@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/dial_prefix.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -135,7 +137,7 @@ class _LoginPageState extends State<LoginPage> {
         Obx(
           () {
             final url = _loginPageCtr.codeInfo.value.dataOrNull?.url ?? '';
-            return GestureDetector(
+            return TvGestureDetector(
               onTap: () => Utils.copyText(
                 url,
                 toastText: '已复制到剪贴板，可粘贴至已登录的app私信处发送，然后点击已发送的链接打开',
@@ -377,7 +379,7 @@ class _LoginPageState extends State<LoginPage> {
                 const SizedBox(width: 12),
                 Builder(
                   builder: (context) {
-                    return PopupMenuButton(
+                    return TvPopupMenuButton(
                       padding: EdgeInsets.zero,
                       tooltip:
                           '选择国际冠码，'

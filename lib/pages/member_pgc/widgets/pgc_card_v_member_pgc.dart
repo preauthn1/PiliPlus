@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -23,7 +24,7 @@ class PgcCardVMemberPgc extends StatelessWidget {
     );
     return Card(
       shape: const RoundedRectangleBorder(borderRadius: Style.mdRadius),
-      child: InkWell(
+      child: TvInkWell(
         borderRadius: Style.mdRadius,
         onTap: () => PageUtils.viewPgc(seasonId: item.param),
         onLongPress: onLongPress,

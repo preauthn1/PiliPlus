@@ -1,6 +1,8 @@
 import 'dart:io' show Platform;
 import 'dart:math';
 
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
@@ -716,7 +718,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         }
         return Positioned.fill(
           bottom: -1,
-          child: GestureDetector(
+          child: TvGestureDetector(
             onTap: () {
               if (!videoDetailController.isFileSource) {
                 if (videoDetailController.isQuerying) {
@@ -1148,7 +1150,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     return const SizedBox.shrink();
   });
 
-  Widget _moreBtn(Color color, {List<Shadow>? shadows}) => PopupMenuButton(
+  Widget _moreBtn(Color color, {List<Shadow>? shadows}) => TvPopupMenuButton(
     icon: Icon(
       size: 22,
       Icons.more_vert,
@@ -1461,7 +1463,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         Obx(() {
           if (!videoDetailController.autoPlay) {
             return Positioned.fill(
-              child: GestureDetector(
+              child: TvGestureDetector(
                 onTap: handlePlay,
                 behavior: .opaque,
                 child: Obx(

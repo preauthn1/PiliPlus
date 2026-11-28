@@ -1,5 +1,6 @@
 import 'dart:io' show Platform, Process;
 
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/models/common/video/video_type.dart';
 import 'package:PiliPlus/pages/common/multi_select/base.dart'
     show MultiSelectData;
@@ -61,7 +62,7 @@ class BiliDownloadEntryInfo with MultiSelectData {
   Widget moreBtn(ColorScheme colorScheme) => SizedBox(
     width: 29,
     height: 29,
-    child: PopupMenuButton(
+    child: TvPopupMenuButton(
       padding: EdgeInsets.zero,
       position: PopupMenuPosition.under,
       icon: Icon(

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/skeleton/video_card_v.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -324,7 +325,7 @@ class _LivePageState extends State<LivePage>
                 if (index == listLength) {
                   return Align(
                     alignment: const Alignment(0, -0.3),
-                    child: GestureDetector(
+                    child: TvGestureDetector(
                       onTap: () => Get.to(const LiveFollowPage()),
                       child: Container(
                         width: 40,
@@ -346,7 +347,7 @@ class _LivePageState extends State<LivePage>
                   padding: const .only(right: 5),
                   child: SizedBox(
                     width: 65,
-                    child: GestureDetector(
+                    child: TvGestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: () => PageUtils.toLiveRoom(item.roomid),
                       onLongPress: () {

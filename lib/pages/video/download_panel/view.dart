@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
@@ -115,7 +116,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
             style: textStyle,
           ),
           Builder(
-            builder: (context) => PopupMenuButton<VideoQuality>(
+            builder: (context) => TvPopupMenuButton<VideoQuality>(
               initialValue: _quality,
               onSelected: (value) {
                 _quality = value;

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
@@ -224,7 +225,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
     required AreaItem item,
     required VoidCallback onPressed,
   }) {
-    return GestureDetector(
+    return TvGestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
         if (_controller.isEditing.value) {

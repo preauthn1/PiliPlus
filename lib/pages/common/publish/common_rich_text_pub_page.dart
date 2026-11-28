@@ -1,5 +1,6 @@
 import 'dart:io' show File, HttpException;
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/button/toolbar_icon_button.dart';
@@ -112,7 +113,7 @@ abstract class CommonRichTextPubPageState<T extends CommonRichTextPubPage>
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        GestureDetector(
+        TvGestureDetector(
           onTap: () => PageUtils.imageView(
             imgList: imageList
                 .map(

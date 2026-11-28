@@ -1,5 +1,6 @@
 import 'dart:io' show Platform;
 
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
 import 'package:PiliPlus/http/browser_ua.dart';
@@ -106,7 +107,7 @@ class _WebviewPageState extends State<WebviewPage> {
                 ),
               ),
               actions: [
-                PopupMenuButton(
+                TvPopupMenuButton(
                   onSelected: (item) async {
                     switch (item) {
                       case WebviewMenuItem.refresh:

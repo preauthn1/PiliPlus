@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/skeleton/fav_pgc_item.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -99,7 +100,7 @@ class _FavPgcChildPageState extends State<FavPgcChildPage>
                     },
                   ),
                 ),
-                GestureDetector(
+                TvGestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => _favPgcController.handleSelect(
                     checked: !_favPgcController.allSelected.value,
@@ -126,7 +127,7 @@ class _FavPgcChildPageState extends State<FavPgcChildPage>
                     .map(
                       (item) => Padding(
                         padding: const EdgeInsets.only(left: 25),
-                        child: GestureDetector(
+                        child: TvGestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () {
                             if (_favPgcController.checkedCount != 0) {

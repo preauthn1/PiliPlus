@@ -1,3 +1,5 @@
+import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -151,6 +153,8 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
   void _onAdd() {
     String keyword = '';
     showModalBottomSheet(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       enableDrag: false,
       useSafeArea: true,
@@ -176,7 +180,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    GestureDetector(
+                    TvGestureDetector(
                       onTap: Get.back,
                       behavior: HitTestBehavior.opaque,
                       child: Icon(

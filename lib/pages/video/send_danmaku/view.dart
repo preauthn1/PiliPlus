@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart'
     show platformClampingPhysics;
@@ -106,7 +107,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
           itemCount: length,
           itemBuilder: (context, index) {
             if (index == length - 1) {
-              return GestureDetector(
+              return TvGestureDetector(
                 onTap: _showColorPicker,
                 child: Container(
                   decoration: BoxDecoration(
@@ -235,7 +236,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
   );
 
   Widget _buildColorItem(Color color) {
-    return GestureDetector(
+    return TvGestureDetector(
       onTap: () => _color.value = color,
       child: Container(
         padding: const EdgeInsets.all(2),
@@ -287,7 +288,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
   Widget _buildPositionItem(int mode, String title) {
     return Obx(
       () => Expanded(
-        child: GestureDetector(
+        child: TvGestureDetector(
           onTap: () => _mode.value = mode,
           child: Container(
             alignment: Alignment.center,
@@ -315,7 +316,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
   Widget _buildFontSizeItem(int fontSize, String title) {
     return Obx(
       () => Expanded(
-        child: GestureDetector(
+        child: TvGestureDetector(
           onTap: () => _fontSize.value = fontSize,
           child: Container(
             alignment: Alignment.center,

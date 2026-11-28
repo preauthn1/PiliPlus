@@ -1,3 +1,4 @@
+import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/models/dynamics/result.dart';
 import 'package:PiliPlus/pages/dynamics_repost/view.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
@@ -35,6 +36,8 @@ class ActionPanel extends StatelessWidget {
             builder: (context) {
               return TextButton.icon(
                 onPressed: () => showModalBottomSheet(
+                  useRootNavigator: PlatformUtils.isTV,
+                  requestFocus: PlatformUtils.isTV ? true : null,
                   context: context,
                   isScrollControlled: true,
                   useSafeArea: true,

@@ -4,6 +4,7 @@ import 'dart:io' show Platform;
 import 'dart:math' show max, min;
 import 'dart:ui' as ui;
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/http/browser_ua.dart';
 import 'package:PiliPlus/http/constants.dart';
@@ -1674,7 +1675,7 @@ class PlPlayerController with BlockConfigMixin {
       SmartDialog.showToast('点击弹窗保存截图');
       showDialog(
         context: Get.context!,
-        builder: (context) => GestureDetector(
+        builder: (context) => TvGestureDetector(
           onTap: () async {
             final bytes = await image.toByteData(format: .png);
             if (bytes != null) {

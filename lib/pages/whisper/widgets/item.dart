@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -128,6 +129,8 @@ class WhisperSessionItem extends StatelessWidget {
       ),
       onSecondaryTapUp: PlatformUtils.isDesktop
           ? (details) => showMenu(
+              useRootNavigator: PlatformUtils.isTV,
+              requestFocus: PlatformUtils.isTV ? true : null,
               context: context,
               position: PageUtils.menuPosition(details.globalPosition),
               items: <PopupMenuEntry<Never>>[
@@ -260,7 +263,7 @@ class WhisperSessionItem extends StatelessWidget {
               .resImage
               .imageSrc;
 
-          return GestureDetector(
+          return TvGestureDetector(
             onTap: item.sessionInfo.avatar.hasMid()
                 ? () =>
                       Get.toNamed('/member?mid=${item.sessionInfo.avatar.mid}')

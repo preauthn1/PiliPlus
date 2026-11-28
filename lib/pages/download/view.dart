@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
@@ -275,7 +276,7 @@ class _DownloadPageState extends State<DownloadPage> with GridMixin {
     final first = pageInfo.entries.first;
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: TvInkWell(
         onTap: () {
           if (_controller.enableMultiSelect.value) {
             _controller.onSelect(pageInfo);

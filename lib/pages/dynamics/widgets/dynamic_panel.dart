@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/avatars.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -62,7 +63,7 @@ class DynamicPanel extends StatelessWidget {
 
     final child = Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: TvInkWell(
         onTap:
             isDetail &&
                 !const {
@@ -294,7 +295,7 @@ class DynamicPanel extends StatelessWidget {
       ),
     );
     if (moduleDispute.jumpUrl?.isNotEmpty == true) {
-      return GestureDetector(
+      return TvGestureDetector(
         onTap: () => PageUtils.handleWebview(moduleDispute.jumpUrl!),
         child: child,
       );

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/pages/live_room/controller.dart';
 import 'package:PiliPlus/pages/video/widgets/header_mixin.dart';
@@ -127,7 +128,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
             onTap: () => showSetDanmaku(isLive: true),
           ),
           Obx(
-            () => PopupMenuButton<VideoFitType>(
+            () => TvPopupMenuButton<VideoFitType>(
               tooltip: '画面比例',
               initialValue: plPlayerController.videoFit.value,
               color: Colors.black.withValues(alpha: 0.8),
@@ -160,7 +161,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
             ),
           ),
           Obx(
-            () => PopupMenuButton<int>(
+            () => TvPopupMenuButton<int>(
               tooltip: '画质',
               padding: EdgeInsets.zero,
               initialValue: liveRoomCtr.currentQn,

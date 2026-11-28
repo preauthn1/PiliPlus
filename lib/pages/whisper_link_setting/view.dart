@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -258,7 +259,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
   }
 
   Widget _errWidget(String? errMsg, VoidCallback onTap) {
-    return GestureDetector(
+    return TvGestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -482,7 +483,7 @@ class _SavePanelState extends State<SavePanel> {
                                             ],
                                           ),
                                         ),
-                                        GestureDetector(
+                                        TvGestureDetector(
                                           onTap: () => Utils.copyText(uri),
                                           child: Container(
                                             width: 88,

@@ -1451,6 +1451,8 @@ class VideoDetailController extends GetxController
       );
 
       showModalBottomSheet(
+        useRootNavigator: PlatformUtils.isTV,
+        requestFocus: PlatformUtils.isTV ? true : null,
         context: context,
         useSafeArea: true,
         isScrollControlled: true,

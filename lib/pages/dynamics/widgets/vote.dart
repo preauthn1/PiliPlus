@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/avatars.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/dialog/report.dart';
@@ -153,7 +154,7 @@ class _VotePanelState extends State<VotePanel> {
           Obx(() {
             final list = followeeVote.value;
             if (list != null && list.isNotEmpty) {
-              return GestureDetector(
+              return TvGestureDetector(
                 behavior: .opaque,
                 onTap: () {
                   showDialog(
@@ -322,7 +323,7 @@ class _VotePanelState extends State<VotePanel> {
         builder: (context) {
           final opt = _voteInfo.options[index];
           final selected = groupValue.contains(opt.optIdx);
-          return InkWell(
+          return TvInkWell(
             onTap: !_enabled
                 ? null
                 : () => _onSelected(context, !selected, opt.optIdx!),

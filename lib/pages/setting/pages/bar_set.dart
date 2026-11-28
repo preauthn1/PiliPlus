@@ -87,9 +87,12 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
             child: Text('*长按拖动排序'),
           ),
         ),
-        children: list
+        children: list.indexed
             .map(
-              (e) => CheckboxListTile(
+              (entry) {
+                final (index, e) = entry;
+                return reorderRow(index: index, length: list.length,
+                    move: onReorderItem, child: CheckboxListTile(
                 key: ValueKey(e.hashCode),
                 value: e.second,
                 onChanged: (bool? value) {
@@ -98,7 +101,8 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
                 },
                 title: Text(e.first.label),
                 secondary: const Icon(Icons.drag_indicator_rounded),
-              ),
+              ));
+              },
             )
             .toList(),
       ),

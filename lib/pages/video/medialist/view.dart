@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -173,7 +174,7 @@ class _MediaListPanelState extends State<MediaListPanel>
         height: 110,
         child: Material(
           type: MaterialType.transparency,
-          child: InkWell(
+          child: TvInkWell(
             onTap: () {
               if (item.type != 2) {
                 SmartDialog.showToast('不支持播放该类型视频');
@@ -288,7 +289,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                   Positioned(
                     right: 12,
                     bottom: -6,
-                    child: InkWell(
+                    child: TvInkWell(
                       customBorder: const CircleBorder(),
                       onTap: () => showConfirmDialog(
                         context: context,

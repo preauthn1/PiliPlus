@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -93,7 +94,7 @@ class _FavNoteChildPageState extends State<FavNoteChildPage>
                     },
                   ),
                 ),
-                GestureDetector(
+                TvGestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => _favNoteController.handleSelect(
                     checked: !_favNoteController.allSelected.value,

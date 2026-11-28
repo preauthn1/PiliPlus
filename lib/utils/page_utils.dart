@@ -96,6 +96,8 @@ abstract final class PageUtils {
 
     if (context.mounted) {
       showModalBottomSheet(
+        useRootNavigator: PlatformUtils.isTV,
+        requestFocus: PlatformUtils.isTV ? true : null,
         context: context,
         builder: (context) => SharePanel(
           content: content,
@@ -151,6 +153,8 @@ abstract final class PageUtils {
     required FavMixin ctr,
   }) {
     showModalBottomSheet(
+      useRootNavigator: PlatformUtils.isTV,
+      requestFocus: PlatformUtils.isTV ? true : null,
       context: context,
       useSafeArea: true,
       isScrollControlled: true,

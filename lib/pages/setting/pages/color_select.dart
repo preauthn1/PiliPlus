@@ -1,5 +1,6 @@
 import 'dart:io' show Platform;
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/animated_height.dart';
 import 'package:PiliPlus/common/widgets/color_palette.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -153,7 +154,7 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
                   runSpacing: 18,
                   children: colorThemeTypes.mapIndexed(
                     (i, e) {
-                      return GestureDetector(
+                      return TvGestureDetector(
                         behavior: .opaque,
                         onTap: () {
                           ctr.currentColor.value = i;

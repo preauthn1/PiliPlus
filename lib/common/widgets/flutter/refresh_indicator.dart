@@ -14,6 +14,7 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:extended_nested_scroll_view/refresh.dart';
 import 'package:flutter/foundation.dart' show clampDouble;
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:flutter/material.dart' hide RefreshIndicator;
 
 const kIndicatorSize = 49.0;
@@ -531,6 +532,20 @@ class RefreshIndicatorState extends State<RefreshIndicator>
         ),
       ),
     );
+
+    if (TvNavigation.enabledOf(context)) {
+      child = Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          TextButton.icon(
+            onPressed: show,
+            icon: const Icon(Icons.refresh),
+            label: const Text('刷新'),
+          ),
+          Expanded(child: child),
+        ],
+      );
+    }
 
     if (PlatformUtils.isDarwin) {
       if (widget.isClampingScrollPhysics) {

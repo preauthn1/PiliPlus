@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models/common/dynamic/up_panel_position.dart';
@@ -44,7 +45,7 @@ class _UpPanelState extends State<UpPanel> {
       controller: controller.scrollController,
       slivers: [
         SliverToBoxAdapter(
-          child: InkWell(
+          child: TvInkWell(
             onTap: () => setState(() {
               controller.showLiveUp = !controller.showLiveUp;
             }),
@@ -205,7 +206,7 @@ class _UpPanelState extends State<UpPanel> {
     return SizedBox(
       height: 76,
       width: isTop ? 70 : null,
-      child: InkWell(
+      child: TvInkWell(
         onTap: () {
           feedBack();
           if (isLive) {

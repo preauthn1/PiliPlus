@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/models/dynamics/result.dart';
 import 'package:PiliPlus/pages/dynamics/widgets/dyn_content.dart';
@@ -94,7 +95,7 @@ Widget forwardPanel(
     }
   }
 
-  return InkWell(
+  return TvInkWell(
     onTap: () => PageUtils.pushDynDetail(orig),
     onLongPress: showMore,
     onSecondaryTap: PlatformUtils.isMobile ? null : showMore,
@@ -110,7 +111,7 @@ Widget _forwardAuthor({
   final isNormalAuth = moduleAuthor.type == 'AUTHOR_TYPE_NORMAL';
   return Row(
     children: [
-      GestureDetector(
+      TvGestureDetector(
         onTap: isNormalAuth
             ? () => Get.toNamed('/member?mid=${moduleAuthor.mid}')
             : null,

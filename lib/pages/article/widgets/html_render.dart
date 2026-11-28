@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/image_viewer/hero.dart';
 import 'package:PiliPlus/models/common/image_preview_type.dart';
@@ -51,7 +52,7 @@ Widget htmlRender({
             );
           }
           final width = isEmote ? 22.0 : maxWidth;
-          return GestureDetector(
+          return TvGestureDetector(
             onTap: () => PageUtils.imageView(
               imgList: [SourceModel(url: imgUrl)],
               quality: 60,

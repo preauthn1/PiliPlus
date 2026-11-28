@@ -1,5 +1,8 @@
 import 'dart:math' show max;
 
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/button/toolbar_icon_button.dart';
@@ -75,6 +78,8 @@ class CreateDynPanel extends CommonRichTextPubPage {
     ({Object dynId, Object? repostDynId})? editConfig,
     VoidCallback? onSuccess,
   }) => showModalBottomSheet(
+    useRootNavigator: PlatformUtils.isTV,
+    requestFocus: PlatformUtils.isTV ? true : null,
     context: context,
     useSafeArea: true,
     isScrollControlled: true,
@@ -380,7 +385,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
     final color = _isPrivate.value
         ? theme.colorScheme.error
         : theme.colorScheme.secondary;
-    return PopupMenuButton<bool>(
+    return TvPopupMenuButton<bool>(
       requestFocus: false,
       initialValue: _isPrivate.value,
       onSelected: _isPrivate.call,
@@ -436,7 +441,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
     final color = _replyOption.value == ReplyOptionType.close
         ? theme.colorScheme.error
         : theme.colorScheme.secondary;
-    return PopupMenuButton<ReplyOptionType>(
+    return TvPopupMenuButton<ReplyOptionType>(
       requestFocus: false,
       initialValue: _replyOption.value,
       onSelected: (item) => _replyOption.value = item,
@@ -596,7 +601,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
       required Icon icon,
       required String title,
     }) {
-      return GestureDetector(
+      return TvGestureDetector(
         onTap: onTap,
         child: Column(
           spacing: 5,
@@ -831,7 +836,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         return Stack(
           clipBehavior: Clip.none,
           children: [
-            GestureDetector(
+            TvGestureDetector(
               onTap: _onReserve,
               behavior: HitTestBehavior.opaque,
               child: Container(
