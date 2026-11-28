@@ -136,6 +136,31 @@ void main() {
     expect(count, 1);
   });
 
+  testWidgets(
+    'remote activates tap-up-only chat spans with a laid-out anchor',
+    (t) async {
+      TapUpDetails? position;
+      final link = TapGestureRecognizer()
+        ..onTapUp = (details) => position = details;
+      addTearDown(link.dispose);
+      await t.pumpWidget(
+        MaterialApp(
+          builder: (_, child) => TvNavigation(child: child!),
+          home: Scaffold(
+            body: SelectionText.rich(TextSpan(text: '发送者', recognizer: link)),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      await t.sendKeyEvent(LogicalKeyboardKey.select);
+      await t.pumpAndSettle();
+      expect(find.text('内容操作'), findsOneWidget);
+      await t.sendKeyEvent(LogicalKeyboardKey.select);
+      await t.pumpAndSettle();
+      expect(position?.globalPosition.isFinite, isTrue);
+    },
+  );
+
   testWidgets('activating a nested button leaves its enclosing item alone', (
     t,
   ) async {

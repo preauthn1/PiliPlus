@@ -309,7 +309,10 @@ class LiveRoomChatPanel extends StatelessWidget {
     DanmakuMsg item,
   ) {
     final dx = details.globalPosition.dx;
-    final renderBox = itemContext.findRenderObject() as RenderBox;
+    if (!context.mounted || !itemContext.mounted) return;
+    final renderBox = itemContext.findRenderObject();
+    if (renderBox is! RenderBox || !renderBox.attached || !renderBox.hasSize)
+      return;
     final dy =
         details.globalPosition.dy -
         details.localPosition.dy +

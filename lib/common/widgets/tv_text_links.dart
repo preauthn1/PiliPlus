@@ -16,9 +16,27 @@ Widget tvTextLinks(
   text?.visitChildren((span) {
     if (span case TextSpan(
       text: final label?,
-      recognizer: TapGestureRecognizer(:final onTap?),
+      recognizer: final TapGestureRecognizer tap,
     )) {
-      if (label.trim().isNotEmpty) links.add((label.trim(), onTap));
+      final title = label.trim();
+      if (title.isNotEmpty && (tap.onTap != null || tap.onTapUp != null)) {
+        links.add((
+          title,
+          () {
+            final box = context.findRenderObject();
+            if (box is! RenderBox || !box.attached || !box.hasSize) return;
+            final local = box.size.center(Offset.zero);
+            tap.onTapUp?.call(
+              TapUpDetails(
+                localPosition: local,
+                globalPosition: box.localToGlobal(local),
+                kind: PointerDeviceKind.unknown,
+              ),
+            );
+            tap.onTap?.call();
+          },
+        ));
+      }
     }
     return true;
   });
