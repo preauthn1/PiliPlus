@@ -1,6 +1,7 @@
 import 'dart:io' show Platform;
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
 import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -283,7 +284,7 @@ class _MemberPageState extends State<MemberPage> {
                       ),
                       subtitle: Padding(
                         padding: const .only(top: 2.0),
-                        child: Text.rich(
+                        child: TvRichText(
                           style: TextStyle(fontSize: 12, color: scheme.outline),
                           TextSpan(
                             children: [

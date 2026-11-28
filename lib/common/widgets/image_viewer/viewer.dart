@@ -29,7 +29,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart' show FrictionSimulation;
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
-import 'package:flutter/services.dart' show HardwareKeyboard;
+import 'package:flutter/services.dart'
+    show HardwareKeyboard, KeyUpEvent, LogicalKeyboardKey;
 
 ///
 /// created by dom on 2026/02/14
@@ -484,7 +485,32 @@ class _ViewerState extends State<Viewer> with SingleTickerProviderStateMixin {
       _downPos = widget.containerSize.center(Offset.zero);
       _onDoubleTap();
     }
-    return TvGestureDetector(onTap: zoom, child: image);
+
+    return Focus(
+      canRequestFocus: false,
+      onKeyEvent: (_, event) {
+        final viewport = widget.containerSize;
+        final step = switch (event.logicalKey) {
+          LogicalKeyboardKey.arrowUp => Offset(0, viewport.height / 3),
+          LogicalKeyboardKey.arrowDown => Offset(0, -viewport.height / 3),
+          LogicalKeyboardKey.arrowLeft => Offset(viewport.width / 3, 0),
+          LogicalKeyboardKey.arrowRight => Offset(-viewport.width / 3, 0),
+          _ => Offset.zero,
+        };
+        if (step == Offset.zero || event is KeyUpEvent) return .ignored;
+        final next = _clampPosition(_position + step, _scale);
+        if ((next - _position).distance < 1) return .ignored;
+        _stopFling();
+        setState(() => _position = next);
+        return .handled;
+      },
+      child: TvGestureDetector(
+        onTap: zoom,
+        onLongPress: zoom,
+        longPressLabel: '缩放图片',
+        child: image,
+      ),
+    );
   }
 
   void _onPointerDown(PointerDownEvent event) {

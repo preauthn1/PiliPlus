@@ -26,6 +26,7 @@ class SeasonSeriesCard extends StatelessWidget {
     return Material(
       type: MaterialType.transparency,
       child: TvInkWell(
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         onTap: onTap,

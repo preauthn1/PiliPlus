@@ -23,6 +23,7 @@ class LiveItem extends StatelessWidget {
     return Card(
       child: TvInkWell(
         onTap: () => PageUtils.toLiveRoom(liveItem.roomid),
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         borderRadius: const .all(.circular(12)),

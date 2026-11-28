@@ -31,6 +31,7 @@ class MemberAudioItem extends StatelessWidget {
           oid: item.id!,
           from: PlaylistSource.MEM_SPACE,
         ),
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         child: Padding(

@@ -29,6 +29,7 @@ class PgcCardVPgcIndex extends StatelessWidget {
       child: TvInkWell(
         borderRadius: Style.mdRadius,
         onTap: () => PageUtils.viewPgc(seasonId: item.seasonId),
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         child: Column(

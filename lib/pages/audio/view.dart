@@ -1,5 +1,6 @@
 import 'dart:math' show min;
 
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
 import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
@@ -285,7 +286,7 @@ class _AudioPageState extends State<AudioPage> {
                                 );
                               }
                             },
-                            title: Text.rich(
+                            title: TvRichText(
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: isCurr
@@ -332,7 +333,7 @@ class _AudioPageState extends State<AudioPage> {
                           _controller.playIndex(index);
                         }
                       },
-                      title: Text.rich(
+                      title: TvRichText(
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: isCurr
@@ -981,7 +982,7 @@ class _AudioPageState extends State<AudioPage> {
                           Icons.headphones_outlined,
                           color: colorScheme.outline,
                         ),
-                        Text.rich(
+                        TvRichText(
                           TextSpan(
                             children: [
                               TextSpan(

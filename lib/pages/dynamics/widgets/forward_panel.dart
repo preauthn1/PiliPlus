@@ -97,6 +97,7 @@ Widget forwardPanel(
 
   return TvInkWell(
     onTap: () => PageUtils.pushDynDetail(orig),
+    opensMenu: true,
     onLongPress: showMore,
     onSecondaryTap: PlatformUtils.isMobile ? null : showMore,
     child: child,

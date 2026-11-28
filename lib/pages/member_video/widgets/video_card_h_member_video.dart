@@ -44,6 +44,7 @@ class VideoCardHMemberVideo extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           TvInkWell(
+            opensMenu: true,
             onLongPress: onLongPress,
             onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
             onTap:

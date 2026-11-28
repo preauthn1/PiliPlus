@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/models/dynamics/result.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
@@ -50,7 +51,7 @@ Widget _item(
   ThemeData theme,
   ModuleInteractionItem item,
 ) {
-  return Text.rich(
+  return TvRichText(
     style: const TextStyle(fontSize: 13, height: 1.3),
     strutStyle: const StrutStyle(fontSize: 13, height: 1.3, leading: 0),
     TextSpan(

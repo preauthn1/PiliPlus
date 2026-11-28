@@ -34,6 +34,7 @@ class SearchArticleItem extends StatelessWidget {
             'type': 'read',
           },
         ),
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         child: Padding(

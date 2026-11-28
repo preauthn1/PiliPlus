@@ -28,6 +28,7 @@ class PgcRankItem extends StatelessWidget {
             PiliScheme.routePushFromUrl(item.url!);
           }
         },
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         child: Padding(

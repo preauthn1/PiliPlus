@@ -27,6 +27,7 @@ class PgcCardVSearch extends StatelessWidget {
       shape: const RoundedRectangleBorder(borderRadius: Style.mdRadius),
       child: TvInkWell(
         borderRadius: Style.mdRadius,
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         onTap: () => PageUtils.viewPgc(seasonId: item.seasonId),

@@ -1,5 +1,8 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/widgets/tv_actions.dart';
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
+import 'package:PiliPlus/utils/duration_utils.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +21,7 @@ import 'package:flutter/services.dart'
 /// This widget does not itself play audio or video content, but you can
 /// use it in conjunction with an audio plugin. It is a more convenient
 /// replacement for the Flutter Slider widget.
-class ProgressBar extends LeafRenderObjectWidget {
+class ProgressBar extends StatelessWidget {
   /// You must set the current audio or video duration [progress] and also
   /// the [total] duration. Optionally set the [buffered] content progress
   /// as well.
@@ -174,49 +177,66 @@ class ProgressBar extends LeafRenderObjectWidget {
   final bool thumbCanPaintOutsideBar;
 
   @override
-  RenderObject createRenderObject(BuildContext context) {
-    return RenderProgressBar(
-      progress: progress,
-      total: total,
-      buffered: buffered,
-      onSeek: onSeek,
-      onDragStart: onDragStart,
-      onDragUpdate: onDragUpdate,
-      onDragEnd: onDragEnd,
-      barHeight: barHeight,
-      baseBarColor: baseBarColor,
-      progressBarColor: progressBarColor,
-      bufferedBarColor: bufferedBarColor,
-      thumbRadius: thumbRadius,
-      thumbColor: thumbColor,
-      thumbGlowColor: thumbGlowColor,
-      thumbGlowRadius: thumbGlowRadius,
-      thumbCanPaintOutsideBar: thumbCanPaintOutsideBar,
+  Widget build(BuildContext context) {
+    final bar = _ProgressBar(this);
+    if (onSeek == null || total <= 0 || !TvNavigation.enabledOf(context)) {
+      return bar;
+    }
+    return TvGestureDetector(
+      onTap: () async {
+        var seconds = progress.clamp(0, total);
+        final selected = await showDialog<int>(
+          context: context,
+          builder: (context) => StatefulBuilder(
+            builder: (context, setState) => AlertDialog(
+              title: const Text('播放进度'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '${DurationUtils.formatDuration(seconds)} / ${DurationUtils.formatDuration(total)}',
+                  ),
+                  Slider(
+                    autofocus: true,
+                    value: seconds.toDouble(),
+                    max: total.toDouble(),
+                    onChanged: (v) => setState(() => seconds = v.round()),
+                  ),
+                  Wrap(
+                    children: [
+                      for (final step in [-10, 10])
+                        TextButton(
+                          onPressed: () => setState(
+                            () => seconds = (seconds + step).clamp(0, total),
+                          ),
+                          child: Text(step < 0 ? '后退 10 秒' : '前进 10 秒'),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+              scrollable: true,
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('取消'),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.pop(context, seconds),
+                  child: const Text('跳转'),
+                ),
+              ],
+            ),
+          ),
+        );
+        if (selected != null &&
+            context.mounted &&
+            ModalRoute.isCurrentOf(context) != false) {
+          onSeek!(selected * 1000);
+        }
+      },
+      child: bar,
     );
-  }
-
-  @override
-  void updateRenderObject(
-    BuildContext context,
-    RenderProgressBar renderObject,
-  ) {
-    renderObject
-      ..total = total
-      ..progress = progress
-      ..buffered = buffered
-      ..onSeek = onSeek
-      ..onDragStart = onDragStart
-      ..onDragUpdate = onDragUpdate
-      ..onDragEnd = onDragEnd
-      ..barHeight = barHeight
-      ..baseBarColor = baseBarColor
-      ..progressBarColor = progressBarColor
-      ..bufferedBarColor = bufferedBarColor
-      ..thumbRadius = thumbRadius
-      ..thumbColor = thumbColor
-      ..thumbGlowColor = thumbGlowColor
-      ..thumbGlowRadius = thumbGlowRadius
-      ..thumbCanPaintOutsideBar = thumbCanPaintOutsideBar;
   }
 
   @override
@@ -271,6 +291,57 @@ class ProgressBar extends LeafRenderObjectWidget {
           showName: true,
         ),
       );
+  }
+}
+
+class _ProgressBar extends LeafRenderObjectWidget {
+  const _ProgressBar(this.config);
+  final ProgressBar config;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) {
+    return RenderProgressBar(
+      progress: config.progress,
+      total: config.total,
+      buffered: config.buffered,
+      onSeek: config.onSeek,
+      onDragStart: config.onDragStart,
+      onDragUpdate: config.onDragUpdate,
+      onDragEnd: config.onDragEnd,
+      barHeight: config.barHeight,
+      baseBarColor: config.baseBarColor,
+      progressBarColor: config.progressBarColor,
+      bufferedBarColor: config.bufferedBarColor,
+      thumbRadius: config.thumbRadius,
+      thumbColor: config.thumbColor,
+      thumbGlowColor: config.thumbGlowColor,
+      thumbGlowRadius: config.thumbGlowRadius,
+      thumbCanPaintOutsideBar: config.thumbCanPaintOutsideBar,
+    );
+  }
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    RenderProgressBar renderObject,
+  ) {
+    renderObject
+      ..total = config.total
+      ..progress = config.progress
+      ..buffered = config.buffered
+      ..onSeek = config.onSeek
+      ..onDragStart = config.onDragStart
+      ..onDragUpdate = config.onDragUpdate
+      ..onDragEnd = config.onDragEnd
+      ..barHeight = config.barHeight
+      ..baseBarColor = config.baseBarColor
+      ..progressBarColor = config.progressBarColor
+      ..bufferedBarColor = config.bufferedBarColor
+      ..thumbRadius = config.thumbRadius
+      ..thumbColor = config.thumbColor
+      ..thumbGlowColor = config.thumbGlowColor
+      ..thumbGlowRadius = config.thumbGlowRadius
+      ..thumbCanPaintOutsideBar = config.thumbCanPaintOutsideBar;
   }
 }
 
@@ -789,7 +860,7 @@ class RenderProgressBar extends RenderBox implements MouseTrackerAnnotation {
   void increaseAction() {
     final newValue = _thumbValue + _semanticActionUnit;
     _thumbValue = (newValue).clamp(0.0, 1.0);
-    onSeek?.call(_currentThumbDuration());
+    onSeek?.call(_currentThumbDurationInMilliseconds());
     markNeedsPaint();
     markNeedsSemanticsUpdate();
   }
@@ -797,7 +868,7 @@ class RenderProgressBar extends RenderBox implements MouseTrackerAnnotation {
   void decreaseAction() {
     final newValue = _thumbValue - _semanticActionUnit;
     _thumbValue = (newValue).clamp(0.0, 1.0);
-    onSeek?.call(_currentThumbDuration());
+    onSeek?.call(_currentThumbDurationInMilliseconds());
     markNeedsPaint();
     markNeedsSemanticsUpdate();
   }

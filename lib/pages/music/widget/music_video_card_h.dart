@@ -53,6 +53,7 @@ class MusicVideoCardH extends StatelessWidget {
             );
           }
         },
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         child: Padding(

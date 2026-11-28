@@ -193,6 +193,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                 },
               )
             : null,
+        opensMenu: true,
         onLongPress: !isLongReview ? showMore : null,
         onSecondaryTap: !isLongReview && !PlatformUtils.isMobile
             ? showMore

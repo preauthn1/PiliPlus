@@ -1,4 +1,5 @@
 // 内容
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -49,7 +50,7 @@ Widget content(
                 'name': topic.name!,
               },
             ),
-            child: Text.rich(
+            child: TvRichText(
               TextSpan(
                 children: [
                   WidgetSpan(

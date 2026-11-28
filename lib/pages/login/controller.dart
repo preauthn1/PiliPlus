@@ -51,8 +51,12 @@ class LoginPageController extends GetxController
   @override
   void onInit() {
     super.onInit();
-    tabController = TabController(length: 4, vsync: this)
-      ..addListener(_handleTabChange);
+    tabController = TabController(
+      length: 4,
+      vsync: this,
+      initialIndex: PlatformUtils.isTV ? 2 : 0,
+    )..addListener(_handleTabChange);
+    if (PlatformUtils.isTV) refreshQRCode();
   }
 
   @override
@@ -70,41 +74,65 @@ class LoginPageController extends GetxController
     super.onClose();
   }
 
-  Future<void> refreshQRCode() async {
-    final res = await LoginHttp.getHDcode();
-    if (res case Success(:final response)) {
-      qrCodeTimer?.cancel();
-      codeInfo.value = res;
-      qrCodeTimer = Timer.periodic(const Duration(milliseconds: 1000), (t) {
-        final left = 180 - t.tick;
-        if (left <= 0) {
-          t.cancel();
-          statusQRCode.value = '二维码已过期，请刷新';
-          qrCodeLeftTime.value = 0;
-          return;
-        }
-        qrCodeLeftTime.value = left;
-        if (_isReq || tabController.index != 2) return;
+  int _qrGeneration = 0;
+  bool _gettingCode = false;
 
-        _isReq = true;
-        LoginHttp.codePoll(response.authCode).then((value) async {
-          _isReq = false;
-          if (value['status']) {
-            t.cancel();
-            statusQRCode.value = '扫码成功';
-            await setAccount(
-              value['data'],
-              value['data']['cookie_info']['cookies'],
-            );
-            Get.back();
-          } else if (value['code'] == 86038) {
-            t.cancel();
-            qrCodeLeftTime.value = 0;
-          } else {
-            statusQRCode.value = value['msg'];
+  Future<void> refreshQRCode() async {
+    if (_gettingCode) return;
+    _gettingCode = true;
+    final generation = ++_qrGeneration;
+    qrCodeTimer?.cancel();
+    try {
+      final res = await LoginHttp.getHDcode();
+      if (isClosed) return;
+      codeInfo.value = res;
+      if (res case Success(:final response)) {
+        qrCodeLeftTime.value = 180;
+        statusQRCode.value = '';
+        qrCodeTimer = Timer.periodic(const Duration(seconds: 1), (timer) async {
+          final left = 180 - timer.tick;
+          qrCodeLeftTime.value = left;
+          if (left <= 0) {
+            timer.cancel();
+            statusQRCode.value = '二维码已过期，请刷新';
+            return;
+          }
+          if (_isReq || tabController.index != 2) return;
+          _isReq = true;
+          try {
+            final value = await LoginHttp.codePoll(response.authCode);
+            if (isClosed ||
+                generation != _qrGeneration ||
+                tabController.index != 2) {
+              return;
+            }
+            if (value['status']) {
+              timer.cancel();
+              statusQRCode.value = '扫码成功';
+              await setAccount(
+                value['data'],
+                value['data']['cookie_info']['cookies'],
+              );
+              if (!isClosed && Get.currentRoute == '/loginPage') Get.back();
+            } else if (value['code'] == 86038) {
+              timer.cancel();
+              qrCodeLeftTime.value = 0;
+            } else {
+              statusQRCode.value = value['msg'];
+            }
+          } catch (_) {
+            if (!isClosed && generation == _qrGeneration) {
+              statusQRCode.value = '连接失败，请刷新二维码';
+            }
+          } finally {
+            _isReq = false;
           }
         });
-      });
+      }
+    } catch (_) {
+      if (!isClosed) codeInfo.value = const Error('无法获取二维码，请刷新重试');
+    } finally {
+      _gettingCode = false;
     }
   }
 
@@ -550,7 +578,9 @@ class LoginPageController extends GetxController
       geeChallenge: captchaData.geetest?.challenge,
       recaptchaToken: captchaData.token,
     );
+    if (isClosed) return;
     if (res['status']) {
+      smsSendCooldownTimer?.cancel();
       SmartDialog.showToast('发送成功');
       smsSendTimestamp = DateTime.now().millisecondsSinceEpoch;
       smsSendCooldown.value = 60;

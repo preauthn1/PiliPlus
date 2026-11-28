@@ -99,6 +99,7 @@ class _FavTopicPageState extends State<FavTopicPage>
                           'name': item.name!,
                         },
                       ),
+                      opensMenu: true,
                       onLongPress: onLongPress,
                       onSecondaryTap: PlatformUtils.isMobile
                           ? null

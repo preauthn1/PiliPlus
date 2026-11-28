@@ -7,8 +7,11 @@ Future<T?> showTvMenu<T>(
   List<PopupMenuEntry<T>> entries,
   T? selected,
 ) async {
-  final items = entries.whereType<PopupMenuItem<T>>().where((item) => item.enabled);
-  final initial = items.where((item) => item.represents(selected)).firstOrNull ??
+  final items = entries.whereType<PopupMenuItem<T>>().where(
+    (item) => item.enabled,
+  );
+  final initial =
+      items.where((item) => item.represents(selected)).firstOrNull ??
       items.firstOrNull;
   final picked = await showDialog<PopupMenuItem<T>>(
     context: context,
@@ -35,9 +38,20 @@ Future<T?> showTvMenu<T>(
 
 class TvPopupMenuButton<T> extends PopupMenuButton<T> {
   const TvPopupMenuButton({
-    super.key, required super.itemBuilder, super.initialValue, super.onSelected,
-    super.tooltip, super.padding, super.icon, super.position, super.borderRadius,
-    super.color, super.iconSize, super.iconColor, super.child, super.requestFocus,
+    super.key,
+    required super.itemBuilder,
+    super.initialValue,
+    super.onSelected,
+    super.tooltip,
+    super.padding,
+    super.icon,
+    super.position,
+    super.borderRadius,
+    super.color,
+    super.iconSize,
+    super.iconColor,
+    super.child,
+    super.requestFocus,
   });
 
   @override

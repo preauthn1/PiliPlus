@@ -57,6 +57,7 @@ class ReplySearchItem extends StatelessWidget {
       type: MaterialType.transparency,
       child: TvInkWell(
         onTap: () => Get.back(result: (title: title, url: item.url)),
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         child: Padding(

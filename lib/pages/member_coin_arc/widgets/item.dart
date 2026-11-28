@@ -54,6 +54,7 @@ class MemberCoinLikeItem extends StatelessWidget {
             }
           }
         },
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         borderRadius: const .all(.circular(12)),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/flutter/popup_menu.dart';
@@ -90,7 +91,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                           color: bg,
                           borderRadius: const .all(.circular(14)),
                         ),
-                        child: Text.rich(
+                        child: TvRichText(
                           TextSpan(
                             children: [
                               ?medal,
@@ -192,7 +193,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                       border: Border.all(color: Colors.white24, width: 0.7),
                     ),
                     padding: const EdgeInsets.fromLTRB(10, 4, 4, 4),
-                    child: Text.rich(
+                    child: TvRichText(
                       style: const TextStyle(color: Colors.white, height: 1),
                       strutStyle: const StrutStyle(height: 1, leading: 0),
                       TextSpan(

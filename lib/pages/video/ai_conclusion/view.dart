@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/models_new/video/video_ai_conclusion/model_result.dart';
@@ -81,7 +82,7 @@ class AiConclusionPanel extends CommonSlidePage {
                       ...?item.partOutline?.map(
                         (item) => Wrap(
                           children: [
-                            Text.rich(
+                            TvRichText(
                               TextSpan(
                                 style: TextStyle(
                                   fontSize: 14,

@@ -30,6 +30,7 @@ class MemberArticleItem extends StatelessWidget {
             PiliScheme.routePushFromUrl(item.uri!);
           }
         },
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         child: Padding(

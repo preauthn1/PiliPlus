@@ -29,6 +29,7 @@ class SearchPgcItem extends StatelessWidget {
       type: MaterialType.transparency,
       child: TvInkWell(
         onTap: () => PageUtils.viewPgc(seasonId: item.seasonId),
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         child: Padding(

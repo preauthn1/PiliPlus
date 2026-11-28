@@ -83,6 +83,7 @@ class VideoCardVMemberHome extends StatelessWidget {
     return Card(
       child: TvInkWell(
         onTap: onPushDetail,
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         borderRadius: const .all(.circular(12)),

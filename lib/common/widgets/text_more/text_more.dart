@@ -52,6 +52,9 @@ class TextMore extends BaseText {
   final VoidCallback? onShowMore;
 
   @override
+  VoidCallback? get onExpandText => onShowMore;
+
+  @override
   Widget createRichText({
     required TextAlign textAlign,
     TextDirection? textDirection,

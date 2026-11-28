@@ -1585,6 +1585,9 @@ class HeaderControlState extends State<HeaderControl>
         return ListTile(
           dense: true,
           contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+          onTap: PlatformUtils.isTV
+              ? () => Utils.copyText(item.content.text)
+              : null,
           onLongPress: () => Utils.copyText(item.content.text),
           title: Text(
             item.content.text,

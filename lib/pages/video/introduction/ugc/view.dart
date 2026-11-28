@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_text_links.dart';
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
@@ -222,7 +223,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
   }
 
   Widget _buildArgueInfo(String argueMsg) {
-    return Text.rich(
+    return TvRichText(
       TextSpan(
         children: [
           WidgetSpan(
@@ -267,6 +268,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
     bool isExpand = false,
   }) {
     return TvGestureDetector(
+      longPressLabel: '复制标题',
       onLongPress: () {
         Feedback.forLongPress(context);
         Utils.copyText(videoDetail.title ?? '');
@@ -415,7 +417,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           style: const TextStyle(fontSize: 16),
         );
       }
-      return Text.rich(
+      return TvRichText(
         textSpan,
         maxLines: isExpand ? null : 2,
         overflow: isExpand ? null : .ellipsis,

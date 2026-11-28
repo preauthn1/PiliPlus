@@ -77,6 +77,7 @@ class MemberCheeseItem extends StatelessWidget {
       type: MaterialType.transparency,
       child: TvInkWell(
         onTap: () => PageUtils.viewPugv(seasonId: item.seasonId),
+        opensMenu: true,
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         child: Padding(

@@ -50,7 +50,9 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
   void _showButtonMenu(TapUpDetails details, T value) {
     if (PlatformUtils.isTV) {
       showTvMenu<T>(context, widget.itemBuilder(context), value).then((picked) {
-        if (mounted && picked != null && picked != value) widget.onSelected(picked, _refresh);
+        if (mounted && picked != null && picked != value) {
+          widget.onSelected(picked, _refresh);
+        }
       });
       return;
     }
@@ -97,6 +99,8 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
     Widget? trailing;
     final desc = Text(
       descStr,
+      maxLines: 2,
+      overflow: .ellipsis,
       style: TextStyle(
         fontSize: widget.descFontSize,
         color: widget.enabled
@@ -111,7 +115,10 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
         title = Row(
           spacing: 12,
           mainAxisSize: .min,
-          children: [title, desc],
+          children: [
+            Flexible(child: title),
+            Flexible(child: desc),
+          ],
         );
       case DescPosType.trailing:
         trailing = desc;

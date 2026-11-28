@@ -450,6 +450,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                       children: [
                         TvGestureDetector(
                           onTap: () => _searchMusic(item),
+                          longPressLabel: '复制曲名',
                           onLongPress: () => Utils.copyText(item.musicTitle!),
                           behavior: HitTestBehavior.opaque,
                           child: MarqueeText(

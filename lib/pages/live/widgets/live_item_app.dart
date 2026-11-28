@@ -36,6 +36,7 @@ class LiveCardVApp extends StatelessWidget {
         Card(
           child: TvInkWell(
             onTap: () => PageUtils.toLiveRoom(item.roomid),
+            opensMenu: true,
             onLongPress: onLongPress,
             onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
             borderRadius: const .all(.circular(12)),

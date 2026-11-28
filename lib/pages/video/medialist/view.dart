@@ -183,6 +183,7 @@ class _MediaListPanelState extends State<MediaListPanel>
               Get.back();
               widget.onChangeEpisode(item);
             },
+            opensMenu: true,
             onLongPress: onLongPress,
             onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
             child: Stack(
@@ -296,6 +297,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                         title: const Text('确定移除该视频？'),
                         onConfirm: () => widget.onDelete!(item, index),
                       ),
+                      longPressLabel: '移除视频',
                       onLongPress: () => widget.onDelete!(item, index),
                       child: Padding(
                         padding: const EdgeInsets.all(9),
