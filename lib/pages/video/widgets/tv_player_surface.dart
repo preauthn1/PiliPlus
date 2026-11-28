@@ -64,7 +64,9 @@ class _TvPlayerSurfaceState extends State<TvPlayerSurface> {
       if (event is KeyDownEvent) widget.showControls();
       return .handled;
     }
-    if (widget.fullScreen && !widget.controlsVisible() && tvDirections.containsKey(key)) {
+    if (widget.fullScreen &&
+        !widget.controlsVisible() &&
+        tvDirections.containsKey(key)) {
       if (event is! KeyUpEvent) {
         switch (key) {
           case LogicalKeyboardKey.arrowLeft || LogicalKeyboardKey.arrowRight:

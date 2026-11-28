@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:flutter/material.dart';
 
 class AppBarAni extends StatelessWidget {
@@ -49,7 +50,7 @@ class AppBarAni extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SlideTransition(
+    final bar = SlideTransition(
       position: controller.drive(isTop ? _topPos : _bottomPos),
       child: DecoratedBox(
         decoration: BoxDecoration(
@@ -62,6 +63,17 @@ class AppBarAni extends StatelessWidget {
                 right: isFullScreen,
                 child: child,
               ),
+      ),
+    );
+    if (!TvNavigation.enabledOf(context)) return bar;
+    return ListenableBuilder(
+      listenable: controller,
+      child: bar,
+      builder: (context, child) => ExcludeFocus(
+        excluding:
+            controller.isDismissed ||
+            controller.status == AnimationStatus.reverse,
+        child: child!,
       ),
     );
   }

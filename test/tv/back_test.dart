@@ -4,26 +4,48 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('remote Back closes dialog then details before invoking home', (t) async {
+  testWidgets('remote Back closes dialog then details before invoking home', (
+    t,
+  ) async {
     final nav = GlobalKey<NavigatorState>();
     int exits = 0;
-    await t.pumpWidget(MaterialApp(
-      navigatorKey: nav,
-      builder: (_, child) => BackDetector(
-        onBack: () => nav.currentState!.maybePop(),
-        child: child!,
+    await t.pumpWidget(
+      MaterialApp(
+        navigatorKey: nav,
+        builder: (_, child) => BackDetector(
+          onBack: () => nav.currentState!.maybePop(),
+          child: child!,
+        ),
+        home: PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (_, _) => exits++,
+          child: const Material(child: Text('首页')),
+        ),
       ),
-      home: PopScope(canPop: false, onPopInvokedWithResult: (_, _) => exits++,
-          child: const Material(child: Text('首页'))),
-    ));
-    nav.currentState!.push<void>(MaterialPageRoute(builder: (context) =>
-        Scaffold(body: TextButton(autofocus: true, onPressed: () => showDialog<void>(
-          context: context, builder: (context) => AlertDialog(
-            title: const Text('选项'),
-            actions: [TextButton(autofocus: true, onPressed: () => Navigator.pop(context),
-                child: const Text('关闭'))],
+    );
+    nav.currentState!.push<void>(
+      MaterialPageRoute(
+        builder: (context) => Scaffold(
+          body: TextButton(
+            autofocus: true,
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: const Text('选项'),
+                actions: [
+                  TextButton(
+                    autofocus: true,
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('关闭'),
+                  ),
+                ],
+              ),
+            ),
+            child: const Text('详情'),
           ),
-        ), child: const Text('详情')))));
+        ),
+      ),
+    );
     await t.pumpAndSettle();
     await t.sendKeyEvent(LogicalKeyboardKey.enter);
     await t.pumpAndSettle();

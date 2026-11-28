@@ -51,7 +51,10 @@ class PlayerFocus extends StatelessWidget {
       autofocus: !tv,
       onKeyEvent: (node, event) {
         if (PlatformUtils.isTV &&
-            (tvActivationKeys.contains(event.logicalKey) ||
+            (FocusManager.instance.primaryFocus?.context
+                        ?.findAncestorStateOfType<EditableTextState>() !=
+                    null ||
+                tvActivationKeys.contains(event.logicalKey) ||
                 tvDirections.containsKey(event.logicalKey) ||
                 event.logicalKey == LogicalKeyboardKey.tab)) {
           return KeyEventResult.ignored;
