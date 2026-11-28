@@ -292,6 +292,7 @@ class MyApp extends StatelessWidget {
     final uiScale = Pref.uiScale;
     final mediaQuery = MediaQuery.of(context);
     final textScaler = TextScaler.linear(Pref.defaultTextScale);
+    if (Platform.isAndroid) child = TvNavigation(child: child!);
     if (uiScale != 1.0) {
       child = MediaQuery(
         data: mediaQuery.copyWith(
@@ -314,7 +315,6 @@ class MyApp extends StatelessWidget {
         child: child!,
       );
     }
-    if (Platform.isAndroid) child = TvNavigation(child: child);
     if (PlatformUtils.isDesktop || Platform.isAndroid) {
       return BackDetector(
         onBack: _onBack,

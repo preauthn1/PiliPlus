@@ -277,14 +277,18 @@ class _MainAppState extends PopScopeState<MainApp>
     final route = ModalRoute.of(context);
     if (didPop || route?.isCurrent != true || route?.isFirst != true) return;
     if (PlatformUtils.isTV) {
-      final home = _mainController.navigationBars.indexOf(NavigationBarType.home);
+      final home = _mainController.navigationBars.indexOf(
+        NavigationBarType.home,
+      );
       final rootTab = home < 0 ? 0 : home;
       if (_mainController.selectedIndex.value != rootTab) {
+        _exitPrompt = null;
         _mainController.setIndex(rootTab);
         return;
       }
       final now = DateTime.now();
-      if (_exitPrompt == null || now.difference(_exitPrompt!) > const Duration(seconds: 2)) {
+      if (_exitPrompt == null ||
+          now.difference(_exitPrompt!) > const Duration(seconds: 2)) {
         _exitPrompt = now;
         SmartDialog.showToast('再按一次返回退出');
         return;
@@ -396,7 +400,9 @@ class _MainAppState extends PopScopeState<MainApp>
 
   Widget _sideBar() {
     if (_mainController.navigationBars.length > 1) {
-      if (!PlatformUtils.isTV && context.isTablet && _mainController.optTabletNav) {
+      if (!PlatformUtils.isTV &&
+          context.isTablet &&
+          _mainController.optTabletNav) {
         return Padding(
           padding: const .only(top: 25),
           child: MediaQuery.removePadding(
@@ -434,7 +440,7 @@ class _MainAppState extends PopScopeState<MainApp>
           ),
         );
       }
-      return Obx(
+      final rail = Obx(
         () => NavigationRail(
           groupAlignment: 0.5,
           labelType: .selected,
@@ -456,6 +462,11 @@ class _MainAppState extends PopScopeState<MainApp>
               .toList(),
         ),
       );
+      if (!PlatformUtils.isTV) return rail;
+      return FocusTraversalGroup(
+        policy: tvRailTraversalPolicy,
+        child: rail,
+      );
     }
     return Container(
       width: 80,
@@ -471,11 +482,13 @@ class _MainAppState extends PopScopeState<MainApp>
     final pages = [
       for (final (index, destination) in _mainController.navigationBars.indexed)
         if (tv)
-          Obx(() => TvDestination(
-            selected: _mainController.selectedIndex.value == index,
-            afterSwitch: _mainController.hasSwitchedDestination,
-            child: destination.page,
-          ))
+          Obx(
+            () => TvDestination(
+              selected: _mainController.selectedIndex.value == index,
+              afterSwitch: _mainController.hasSwitchedDestination,
+              child: destination.page,
+            ),
+          )
         else
           destination.page,
     ];

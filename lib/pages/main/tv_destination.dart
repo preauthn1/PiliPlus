@@ -3,7 +3,12 @@ import 'package:flutter/widgets.dart';
 
 /// Kept-alive pages in a PageView can still have attached focus nodes.
 class TvDestination extends StatefulWidget {
-  const TvDestination({super.key, required this.selected, required this.afterSwitch, required this.child});
+  const TvDestination({
+    super.key,
+    required this.selected,
+    required this.afterSwitch,
+    required this.child,
+  });
   final bool selected, afterSwitch;
   final Widget child;
 
@@ -34,20 +39,27 @@ class _TvDestinationState extends State<TvDestination> {
     final origin = FocusManager.instance.primaryFocus;
     void transfer(int remaining) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted || generation != ticket || ModalRoute.isCurrentOf(context) == false) return;
+        if (!mounted ||
+            generation != ticket ||
+            ModalRoute.isCurrentOf(context) == false) {
+          return;
+        }
         final focus = FocusManager.instance.primaryFocus;
         if (focus != origin && tvFocusBox(focus) != null) return;
         for (final node in group.traversalDescendants) {
           if (tvFocusBox(node) == null) continue;
           node.requestFocus();
-          Scrollable.ensureVisible(node.context!,
-              alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtStart);
+          Scrollable.ensureVisible(
+            node.context!,
+            alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+          );
           return;
         }
         if (remaining > 1) transfer(remaining - 1);
       });
       WidgetsBinding.instance.ensureVisualUpdate();
     }
+
     transfer(24);
   }
 
