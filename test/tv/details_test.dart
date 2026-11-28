@@ -11,6 +11,8 @@ import 'package:PiliPlus/models/model_rec_video_item.dart';
 import 'package:PiliPlus/pages/login/controller.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/widgets/action_item.dart';
 import 'package:PiliPlus/pages/login/view.dart';
+import 'package:PiliPlus/pages/setting/pages/bar_set.dart';
+import 'package:PiliPlus/models/common/nav_bar_config.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/path_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
@@ -259,6 +261,43 @@ void main() {
       );
     },
   );
+
+  testWidgets('settings reorders navigation bars without touch instructions', (
+    t,
+  ) async {
+    await t.pumpWidget(
+      GetMaterialApp(
+        builder: (_, child) => TvNavigation(child: child!),
+        home: const Scaffold(body: Text('主页')),
+      ),
+    );
+    Get.to<void>(
+      () => const BarSetPage(),
+      arguments: {
+        'key': 'tvTestNavOrder',
+        'title': '导航',
+        'defaultBars': NavigationBarType.values,
+      },
+    );
+    await t.pumpAndSettle();
+    expect(find.text('*长按拖动排序'), findsNothing);
+    final down = find.byTooltip('下移').first;
+    Focus.of(
+      t.element(
+        find.descendant(of: down, matching: find.byIcon(Icons.arrow_downward)),
+      ),
+    ).requestFocus();
+    await t.pump();
+    await t.sendKeyEvent(LogicalKeyboardKey.select);
+    await t.pumpAndSettle();
+    expect(
+      t.getCenter(find.text('动态')).dy,
+      lessThan(t.getCenter(find.text('首页')).dy),
+    );
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+    Get.reset();
+  });
 
   testWidgets('TV login opens QR tab with unavailable code actions disabled', (
     t,
