@@ -185,7 +185,15 @@ class _TvNavigationState extends State<TvNavigation> {
       ..addListener(_recover);
     PlatformUtils.tvMode.addListener(_modeChanged);
     tvRouteObserver.addListener(_recover);
-    if (PlatformUtils.isTV) _limitCache();
+    if (PlatformUtils.isTV) {
+      _limitCache();
+      // TV detection normally completes before this widget is mounted. Do not
+      // rely on tvMode's listener in that case: the listener only fires on a
+      // false -> true transition, while a cold TV launch already starts true.
+      SystemChrome.setPreferredOrientations(const [
+        DeviceOrientation.landscapeLeft,
+      ]);
+    }
     _recover();
   }
 

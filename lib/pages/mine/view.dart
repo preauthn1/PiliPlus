@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
@@ -223,6 +224,7 @@ class _MediaPageState extends CommonPageState<MinePage>
   }
 
   Widget _buildUserInfo(ThemeData theme, Color secondary) {
+    final isTv = TvNavigation.enabledOf(context);
     final style = TextStyle(
       fontSize: theme.textTheme.titleMedium!.fontSize,
       fontWeight: FontWeight.bold,
@@ -294,7 +296,8 @@ class _MediaPageState extends CommonPageState<MinePage>
                         ),
                       ),
                 const SizedBox(width: 16),
-                Expanded(
+                Flexible(
+                  fit: isTv ? FlexFit.loose : FlexFit.tight,
                   child: Column(
                     mainAxisSize: .min,
                     mainAxisAlignment: .center,
