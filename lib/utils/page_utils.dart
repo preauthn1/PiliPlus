@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:PiliPlus/common/widgets/fractionally_sized_box.dart';
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/common/widgets/image_viewer/gallery_viewer.dart';
 import 'package:PiliPlus/common/widgets/image_viewer/hero_dialog_route.dart';
 import 'package:PiliPlus/grpc/im.dart';
@@ -493,9 +494,15 @@ abstract final class PageUtils {
         pageBuilder: (context, animation, secondaryAnimation) {
           final isPortrait = context.isPortrait;
           return SafeArea(
+            minimum: EdgeInsets.zero,
             child: CustomFractionallySizedBox(
               maxWidth: maxWidth,
-              widthFactor: isPortrait || (PlatformUtils.isTV && MediaQuery.sizeOf(context).width < 720) ? 1.0 : 0.5,
+              widthFactor:
+                  isPortrait ||
+                      (PlatformUtils.isTV &&
+                          MediaQuery.sizeOf(context).width < 720)
+                  ? 1.0
+                  : 0.5,
               heightFactor: isPortrait ? 0.7 : 1.0,
               alignment: isPortrait ? .bottomCenter : .centerRight,
               child: Padding(

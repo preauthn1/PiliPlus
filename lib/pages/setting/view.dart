@@ -1,6 +1,7 @@
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/http/login.dart';
 import 'package:PiliPlus/models/common/setting_type.dart';
 import 'package:PiliPlus/pages/about/view.dart';
@@ -39,6 +40,7 @@ class _SettingPageState extends State<SettingPage> {
   late SettingType _type = SettingType.privacySetting;
   final RxBool _noAccount = Accounts.account.isEmpty.obs;
   late bool _isPortrait;
+  bool _advanced = false;
   late ThemeData theme;
 
   static const List<_SettingsModel> _items = [
@@ -92,10 +94,62 @@ class _SettingPageState extends State<SettingPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (TvNavigation.enabledOf(context)) {
+      return SimpleScaffold(
+        appBar: AppBar(title: const Text('设置')),
+        body: ViewSafeArea(
+          child: Align(
+            alignment: AlignmentDirectional.topStart,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: ListView(
+                children: [
+                  for (final item in _items)
+                    if (item.type == .videoSetting || item.type == .playSetting)
+                      _tvCategory(item),
+                  ListTile(
+                    leading: const Icon(Icons.switch_account_outlined),
+                    title: const Text('切换账号'),
+                    onTap: () =>
+                        LoginPageController.switchAccountDialog(context),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.search),
+                    title: const Text('搜索设置'),
+                    onTap: () => Get.toNamed('/settingsSearch'),
+                  ),
+                  ListTile(
+                    title: const Text('高级设置'),
+                    trailing: Icon(
+                      _advanced ? Icons.expand_less : Icons.expand_more,
+                    ),
+                    onTap: () => setState(() => _advanced = !_advanced),
+                  ),
+                  if (_advanced) ...[
+                    for (final item in _items)
+                      if (item.type != .videoSetting &&
+                          item.type != .playSetting)
+                        _tvCategory(item),
+                    StreamBuilder(
+                      stream: Accounts.account.watch(),
+                      builder: (_, _) => Accounts.account.isEmpty
+                          ? const SizedBox.shrink()
+                          : ListTile(
+                              leading: const Icon(Icons.logout_outlined),
+                              title: const Text('退出登录'),
+                              onTap: () => _logoutDialog(context),
+                            ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return SimpleScaffold(
-      appBar: AppBar(
-        title: _isPortrait ? const Text('设置') : Text(_type.title),
-      ),
+      appBar: AppBar(title: _isPortrait ? const Text('设置') : Text(_type.title)),
       body: ViewSafeArea(
         child: _isPortrait
             ? _buildList(theme)
@@ -140,8 +194,14 @@ class _SettingPageState extends State<SettingPage> {
     super.dispose();
   }
 
+  Widget _tvCategory(_SettingsModel item) => ListTile(
+    leading: item.icon,
+    title: Text(item.type.title),
+    onTap: () => _toPage(item.type),
+  );
+
   void _toPage(SettingType type) {
-    if (_isPortrait) {
+    if (_isPortrait || TvNavigation.enabledOf(context)) {
       Get.to(
         () => switch (type) {
           .privacySetting ||
@@ -169,7 +229,9 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Widget _buildList(ThemeData theme) {
-    final padding = MediaQuery.viewPaddingOf(context);
+    final padding = TvNavigation.enabledOf(context)
+        ? EdgeInsets.zero
+        : MediaQuery.viewPaddingOf(context);
     TextStyle titleStyle = theme.textTheme.titleMedium!;
     TextStyle subTitleStyle = theme.textTheme.labelMedium!.copyWith(
       color: theme.colorScheme.outline,

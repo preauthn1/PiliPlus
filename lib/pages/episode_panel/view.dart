@@ -96,7 +96,8 @@ class _EpisodePanelState extends State<EpisodePanel>
 
   List<ugc.BaseEpisodeItem> get _getCurrEpisodes =>
       widget.type == EpisodeType.season
-      ? widget.list[_currentTabIndex.value].episodes
+      ? widget.list[_currentTabIndex.value].episodes ??
+            const <ugc.EpisodeItem>[]
       : widget.list[_currentTabIndex.value];
 
   // item
@@ -246,7 +247,7 @@ class _EpisodePanelState extends State<EpisodePanel>
           (index) => _buildBody(
             theme,
             index,
-            widget.list[index].episodes,
+            widget.list[index].episodes ?? const <ugc.EpisodeItem>[],
           ),
         ),
       );
@@ -268,7 +269,7 @@ class _EpisodePanelState extends State<EpisodePanel>
   }
 
   double _calcItemHeight(ugc.BaseEpisodeItem episode) {
-    if (episode is ugc.EpisodeItem && episode.pages!.length > 1) {
+    if (episode is ugc.EpisodeItem && (episode.pages?.length ?? 0) > 1) {
       return 167; // 110 + 2 + 10 + 45
     }
     return 112;
@@ -307,7 +308,7 @@ class _EpisodePanelState extends State<EpisodePanel>
                         isCurrentIndex: isCurrItem,
                       );
                       if (episode is ugc.EpisodeItem &&
-                          episode.pages!.length > 1) {
+                          (episode.pages?.length ?? 0) > 1) {
                         return Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,

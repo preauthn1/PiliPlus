@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
+import 'package:PiliPlus/common/widgets/tv_tab_picker.dart';
 import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
@@ -53,9 +55,19 @@ class _HistoryPageState extends State<HistoryPage>
     return _historyController;
   }
 
+  void _onTabSelected(int index) {
+    if (!_historyController.tabController!.indexIsChanging) {
+      currCtr().scrollController.animToTop();
+    } else {
+      if (_historyController.baseCtr.enableMultiSelect.value) {
+        currCtr(_historyController.tabController!.previousIndex).handleSelect();
+      }
+    }
+  }
+
   @override
   void dispose() {
-    Get.delete<HistoryBaseController>();
+    if (widget.type == null) Get.delete<HistoryBaseController>();
     super.dispose();
   }
 
@@ -112,26 +124,25 @@ class _HistoryPageState extends State<HistoryPage>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ?_buildPauseTip,
-                    TabBar(
-                      controller: _historyController.tabController,
-                      onTap: (index) {
-                        if (!_historyController
-                            .tabController!
-                            .indexIsChanging) {
-                          currCtr().scrollController.animToTop();
-                        } else {
-                          if (enableMultiSelect) {
-                            currCtr(
-                              _historyController.tabController!.previousIndex,
-                            ).handleSelect();
-                          }
-                        }
-                      },
-                      tabs: [
-                        const Tab(text: '全部'),
-                        ...tabs.map((item) => Tab(text: item.name)),
-                      ],
-                    ),
+                    if (TvNavigation.enabledOf(context))
+                      TvTabPicker(
+                        tooltip: '筛选观看记录',
+                        labels: [
+                          '全部',
+                          for (final tab in tabs) tab.name ?? tab.type ?? '其它',
+                        ],
+                        controller: _historyController.tabController!,
+                        onTap: _onTabSelected,
+                      )
+                    else
+                      TabBar(
+                        controller: _historyController.tabController,
+                        onTap: _onTabSelected,
+                        tabs: [
+                          const Tab(text: '全部'),
+                          ...tabs.map((item) => Tab(text: item.name)),
+                        ],
+                      ),
                     Expanded(
                       child: TabBarView(
                         physics: enableMultiSelect
@@ -167,6 +178,7 @@ class _HistoryPageState extends State<HistoryPage>
         icon: const Icon(Icons.search_outlined),
       ),
       TvPopupMenuButton(
+        tooltip: TvNavigation.enabledOf(context) ? '更多历史操作' : null,
         itemBuilder: (_) => [
           PopupMenuItem(
             onTap: () => _historyController.baseCtr.onPauseHistory(context),

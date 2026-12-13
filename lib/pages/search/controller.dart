@@ -9,6 +9,7 @@ import 'package:PiliPlus/models_new/search/search_trending/data.dart';
 import 'package:PiliPlus/utils/extension/get_ext.dart';
 import 'package:PiliPlus/utils/extension/string_ext.dart';
 import 'package:PiliPlus/utils/id_utils.dart';
+import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter/material.dart';
@@ -55,19 +56,18 @@ class BaseSearchController extends GetxController {
     GStorage.historyWord.get('cacheList') ?? const <String>[],
   ).obs;
 
-  late final Rx<LoadingState<SearchTrendingData>> trendingState;
+  final trendingState = LoadingState<SearchTrendingData>.loading().obs;
 
   final recordSearchHistory = Pref.recordSearchHistory.obs;
   final searchSuggestion = Pref.searchSuggestion;
   final enableTrending = Pref.enableTrending;
   final enableSearchRcmd = Pref.enableSearchRcmd;
 
-  @override
-  void onInit() {
-    super.onInit();
+  bool _requestedTrending = false;
 
-    if (enableTrending) {
-      trendingState = LoadingState<SearchTrendingData>.loading().obs;
+  void loadTrendingIfNeeded() {
+    if (enableTrending && !_requestedTrending) {
+      _requestedTrending = true;
       queryTrendingList();
     }
   }
@@ -100,7 +100,7 @@ class SSearchController extends GetxController
 
   // suggestion
   bool get searchSuggestion => _baseCtr.searchSuggestion;
-  late final RxList<SearchSuggestItem> searchSuggestList;
+  final searchSuggestList = <SearchSuggestItem>[].obs;
 
   // trending
   bool get enableTrending => _baseCtr.enableTrending;
@@ -109,7 +109,7 @@ class SSearchController extends GetxController
 
   // rcmd
   bool get enableSearchRcmd => _baseCtr.enableSearchRcmd;
-  late final Rx<LoadingState<SearchRcmdData>> recommendData;
+  final recommendData = LoadingState<SearchRcmdData>.loading().obs;
 
   Future<void> Function() get queryTrendingList => _baseCtr.queryTrendingList;
 
@@ -121,15 +121,20 @@ class SSearchController extends GetxController
     final text = params['text'];
     if (text != null) {
       controller.text = text;
+      validateUid();
     }
 
     if (searchSuggestion) {
       subInit();
-      searchSuggestList = <SearchSuggestItem>[].obs;
     }
+  }
 
-    if (enableSearchRcmd) {
-      recommendData = LoadingState<SearchRcmdData>.loading().obs;
+  bool _requestedRecommendations = false;
+
+  void loadDiscovery() {
+    _baseCtr.loadTrendingIfNeeded();
+    if (enableSearchRcmd && !_requestedRecommendations) {
+      _requestedRecommendations = true;
       queryRecommendList();
     }
   }
@@ -180,16 +185,10 @@ class SSearchController extends GetxController
     searchFocusNode.unfocus();
     await Get.toNamed(
       '/searchResult',
-      parameters: {
-        'tag': tag,
-        'keyword': controller.text,
-      },
-      arguments: {
-        'initIndex': initIndex,
-        'fromSearch': true,
-      },
+      parameters: {'tag': tag, 'keyword': controller.text},
+      arguments: {'initIndex': initIndex, 'fromSearch': true},
     );
-    searchFocusNode.requestFocus();
+    if (!isClosed && !PlatformUtils.isTV) searchFocusNode.requestFocus();
   }
 
   Future<void> queryRecommendList() async {
@@ -207,10 +206,9 @@ class SSearchController extends GetxController
   @override
   Future<void> onValueChanged(String value) async {
     final res = await SearchHttp.searchSuggest(term: value);
+    if (isClosed || value != controller.text) return;
     if (res case Success(:final response)) {
-      if (response.tag?.isNotEmpty == true) {
-        searchSuggestList.value = response.tag!;
-      }
+      searchSuggestList.assignAll(response.tag ?? const []);
     }
   }
 

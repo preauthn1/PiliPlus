@@ -2,6 +2,8 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:ui';
 
+import 'package:PiliPlus/pages/video/widgets/tv_playback_layout.dart';
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
@@ -104,7 +106,9 @@ class _LiveRoomPageState extends State<LiveRoomPage>
     if (plPlayerController.removeSafeArea) {
       padding = .zero;
     } else {
-      padding = MediaQuery.viewPaddingOf(context);
+      padding = TvNavigation.enabledOf(context)
+          ? EdgeInsets.zero
+          : MediaQuery.viewPaddingOf(context);
     }
     final size = MediaQuery.sizeOf(context);
     maxWidth = size.width;
@@ -226,6 +230,15 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         isPipMode: true,
         needDm: !plPlayerController.pipNoDanmaku,
       );
+    } else if (TvNavigation.enabledOf(context)) {
+      child = Obx(() {
+        final full = isFullScreen;
+        return TvPlaybackLayout(
+          fullScreen: full,
+          player: (w, h) => videoPlayerPanel(full, width: w, height: h),
+          details: _tvRoomDetails,
+        );
+      });
     } else {
       child = childWhenDisabled;
     }
@@ -237,11 +250,82 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         child: child,
       );
     }
-    return Theme(
-      data: ThemeUtils.darkTheme,
-      child: child,
-    );
+    return Theme(data: ThemeUtils.darkTheme, child: child);
   }
+
+  void _tvChat(int page) {
+    PageUtils.showVideoBottomSheet(
+      context,
+      child: Theme(
+        data: ThemeUtils.darkTheme,
+        child: Material(
+          child: Column(
+            children: [
+              Expanded(child: _buildChatWidget()),
+              _buildInputWidget,
+            ],
+          ),
+        ),
+      ),
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final controller = _liveRoomController.pageController;
+      if (mounted && controller != null && controller.hasClients) {
+        controller.jumpToPage(page);
+      }
+    });
+  }
+
+  Widget _tvRoomDetails(BuildContext context) => ListView(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    children: [
+      Obx(
+        () => Text(
+          _liveRoomController.title.value,
+          maxLines: 3,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+      ),
+      Obx(() {
+        final anchor =
+            _liveRoomController.roomInfoH5.value?.anchorInfo?.baseInfo;
+        return Text(anchor?.uname ?? '');
+      }),
+      Wrap(
+        spacing: 6,
+        children: [
+          Obx(
+            () => FilledButton(
+              onPressed: _liveRoomController.isLoaded.value
+                  ? () => plPlayerController.triggerFullScreen(status: true)
+                  : null,
+              child: const Text('全屏播放'),
+            ),
+          ),
+          OutlinedButton(
+            onPressed: () => _tvChat(0),
+            child: const Text('直播聊天'),
+          ),
+          TvPopupMenuButton<void>(
+            tooltip: '更多直播间操作',
+            itemBuilder: (_) => [
+              tvMenuAction('刷新直播', _liveRoomController.queryLiveUrl),
+              if (_liveRoomController.showSuperChat)
+                tvMenuAction('醒目留言', () => _tvChat(1)),
+              tvMenuAction('发弹幕', _liveRoomController.onSendDanmaku),
+              if (_liveRoomController.ruid case final uid?) ...[
+                tvMenuAction('主播空间', () => Get.toNamed('/member?mid=$uid')),
+                tvMenuAction('高能观众', _showRank),
+              ],
+              ..._roomActions(context),
+              tvMenuAction('返回', Get.back),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
 
   Widget videoPlayerPanel(
     bool isFullScreen, {
@@ -303,7 +387,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         clipBehavior: Clip.none,
         children: [
           Positioned.fill(child: player),
-          if (kDebugMode) ...[
+          if (kDebugMode && !PlatformUtils.isTV) ...[
             Positioned(
               top: 50,
               right: 0,
@@ -644,81 +728,69 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         // ),
         TvPopupMenuButton(
           icon: const Icon(Icons.more_vert, size: 20),
-          itemBuilder: (BuildContext context) {
-            final liveUrl =
-                'https://live.bilibili.com/${_liveRoomController.roomId}';
-            return <PopupMenuEntry>[
-              PopupMenuItem(
-                onTap: () => Utils.copyText(liveUrl),
-                child: const Row(
-                  spacing: 10,
-                  mainAxisSize: .min,
-                  children: [
-                    Icon(Icons.copy, size: 19),
-                    Text('复制链接'),
-                  ],
-                ),
-              ),
-              if (PlatformUtils.isMobile)
-                PopupMenuItem(
-                  onTap: () => ShareUtils.shareText(liveUrl),
-                  child: const Row(
-                    spacing: 10,
-                    mainAxisSize: .min,
-                    children: [
-                      Icon(Icons.share, size: 19),
-                      Text('分享直播间'),
-                    ],
-                  ),
-                ),
-              PopupMenuItem(
-                onTap: () => PageUtils.inAppWebview(liveUrl, off: true),
-                child: const Row(
-                  spacing: 10,
-                  mainAxisSize: .min,
-                  children: [
-                    Icon(Icons.open_in_browser, size: 19),
-                    Text('浏览器打开'),
-                  ],
-                ),
-              ),
-              if (_liveRoomController.roomInfoH5.value != null)
-                PopupMenuItem(
-                  onTap: () {
-                    try {
-                      RoomInfoH5Data roomInfo =
-                          _liveRoomController.roomInfoH5.value!;
-                      PageUtils.pmShare(
-                        this.context,
-                        content: {
-                          "cover": roomInfo.roomInfo!.cover!,
-                          "sourceID": _liveRoomController.roomId.toString(),
-                          "title": roomInfo.roomInfo!.title!,
-                          "url": liveUrl,
-                          "authorID": roomInfo.roomInfo!.uid.toString(),
-                          "source": "直播",
-                          "desc": roomInfo.roomInfo!.title!,
-                          "author": roomInfo.anchorInfo!.baseInfo!.uname,
-                        },
-                      );
-                    } catch (e) {
-                      SmartDialog.showToast(e.toString());
-                    }
-                  },
-                  child: const Row(
-                    spacing: 10,
-                    mainAxisSize: .min,
-                    children: [
-                      Icon(Icons.forward_to_inbox, size: 19),
-                      Text('分享至消息'),
-                    ],
-                  ),
-                ),
-            ];
-          },
+          itemBuilder: _roomActions,
         ),
       ],
     );
+  }
+
+  List<PopupMenuEntry<void>> _roomActions(BuildContext context) {
+    final liveUrl = 'https://live.bilibili.com/${_liveRoomController.roomId}';
+    return <PopupMenuEntry<void>>[
+      PopupMenuItem(
+        onTap: () => Utils.copyText(liveUrl),
+        child: const Row(
+          spacing: 10,
+          mainAxisSize: .min,
+          children: [Icon(Icons.copy, size: 19), Text('复制链接')],
+        ),
+      ),
+      if (PlatformUtils.isMobile)
+        PopupMenuItem(
+          onTap: () => ShareUtils.shareText(liveUrl),
+          child: const Row(
+            spacing: 10,
+            mainAxisSize: .min,
+            children: [Icon(Icons.share, size: 19), Text('分享直播间')],
+          ),
+        ),
+      PopupMenuItem(
+        onTap: () => PageUtils.inAppWebview(liveUrl, off: true),
+        child: const Row(
+          spacing: 10,
+          mainAxisSize: .min,
+          children: [Icon(Icons.open_in_browser, size: 19), Text('浏览器打开')],
+        ),
+      ),
+      if (_liveRoomController.roomInfoH5.value != null)
+        PopupMenuItem(
+          onTap: () {
+            try {
+              RoomInfoH5Data roomInfo = _liveRoomController.roomInfoH5.value!;
+              PageUtils.pmShare(
+                this.context,
+                content: {
+                  "cover": roomInfo.roomInfo!.cover!,
+                  "sourceID": _liveRoomController.roomId.toString(),
+                  "title": roomInfo.roomInfo!.title!,
+                  "url": liveUrl,
+                  "authorID": roomInfo.roomInfo!.uid.toString(),
+                  "source": "直播",
+                  "desc": roomInfo.roomInfo!.title!,
+                  "author": roomInfo.anchorInfo!.baseInfo!.uname,
+                },
+              );
+            } catch (e) {
+              SmartDialog.showToast(e.toString());
+            }
+          },
+          child: const Row(
+            spacing: 10,
+            mainAxisSize: .min,
+            children: [Icon(Icons.forward_to_inbox, size: 19), Text('分享至消息')],
+          ),
+        ),
+    ];
   }
 
   Widget _buildBodyH(bool isFullScreen) {

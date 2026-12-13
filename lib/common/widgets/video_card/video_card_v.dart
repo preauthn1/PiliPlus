@@ -1,4 +1,6 @@
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -82,11 +84,27 @@ class VideoCardV extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    void onLongPress() => imageSaveDialog(
+    final tv = TvNavigation.enabledOf(context);
+    void showCover() => imageSaveDialog(
       title: videoItem.title,
       cover: videoItem.cover,
       bvid: videoItem.bvid,
     );
+    void onLongPress() {
+      if (!tv || videoItem.goto != 'av') {
+        showCover();
+        return;
+      }
+      showTvMenu<void>(context, [
+        PopupMenuItem<void>(onTap: showCover, child: const Text('查看封面')),
+        ...VideoPopupMenu(
+          iconSize: 17,
+          videoItem: videoItem,
+          onRemove: onRemove,
+        ).buildEntries(context),
+      ], null);
+    }
+
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -130,12 +148,12 @@ class VideoCardV extends StatelessWidget {
                     },
                   ),
                 ),
-                content(context),
+                if (tv) _tvCaption(context) else content(context),
               ],
             ),
           ),
         ),
-        if (videoItem.goto == 'av')
+        if (!tv && videoItem.goto == 'av')
           Positioned(
             right: -5,
             bottom: -2,
@@ -148,6 +166,52 @@ class VideoCardV extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+
+  Widget _tvCaption(BuildContext context) {
+    final theme = Theme.of(context);
+    final source = [
+      if (videoItem.goto == 'picture') '动态',
+      if (videoItem.goto == 'bangumi') videoItem.pgcBadge ?? '番剧',
+      videoItem.owner.name,
+    ].whereType<String>().where((s) => s.isNotEmpty).join(' · ');
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Text(
+                videoItem.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleMedium,
+              ),
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    source,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+                const Icon(
+                  Icons.more_horiz,
+                  size: 18,
+                  semanticLabel: '长按确定查看更多操作',
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 

@@ -53,7 +53,7 @@ class _PgcPanelState extends State<PgcPanel> {
     cid = widget.cid!;
     currentIndex = widget.pages.indexWhere((e) => e.cid == cid);
     listViewScrollCtr = ScrollController(
-      initialScrollOffset: currentIndex * 150.0,
+      initialScrollOffset: currentIndex < 0 ? 0 : currentIndex * 150.0,
     );
 
     vipStatus = Pref.userInfoCache?.vipStatus != 1;
@@ -78,6 +78,7 @@ class _PgcPanelState extends State<PgcPanel> {
 
   void scrollToIndex() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !listViewScrollCtr.hasClients || currentIndex < 0) return;
       listViewScrollCtr.animateTo(
         (currentIndex * 150.0).clamp(
           listViewScrollCtr.position.minScrollExtent,
@@ -92,8 +93,10 @@ class _PgcPanelState extends State<PgcPanel> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).colorScheme;
-    final currEpisode = widget.pages[currentIndex];
-    final isPugv = currEpisode.from == 'pugv';
+    final currEpisode = currentIndex >= 0 && currentIndex < widget.pages.length
+        ? widget.pages[currentIndex]
+        : null;
+    final isPugv = (currEpisode ?? widget.pages.firstOrNull)?.from == 'pugv';
     return Column(
       children: [
         Padding(
@@ -104,7 +107,9 @@ class _PgcPanelState extends State<PgcPanel> {
               const Text('合集 '),
               Expanded(
                 child: Text(
-                  ' 正在播放：${currEpisode.longTitle ?? currEpisode.title}',
+                  currEpisode == null
+                      ? ''
+                      : ' 正在播放：${currEpisode.longTitle ?? currEpisode.title}',
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 12, color: theme.outline),
                 ),
@@ -202,10 +207,7 @@ class _PgcPanelState extends State<PgcPanel> {
                               ),
                             TextSpan(
                               text: item.title ?? '第${index + 1}话',
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: color,
-                              ),
+                              style: TextStyle(fontSize: 13, color: color),
                             ),
                           ],
                         ),
@@ -238,10 +240,7 @@ class _PgcPanelState extends State<PgcPanel> {
                   Text(
                     isPugv ? item.title! : item.longTitle!,
                     maxLines: 1,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: color,
-                    ),
+                    style: TextStyle(fontSize: 13, color: color),
                     overflow: TextOverflow.ellipsis,
                   ),
               ],

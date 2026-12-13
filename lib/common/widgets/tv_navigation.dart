@@ -1,3 +1,5 @@
+import 'dart:ui' show KeyEventDeviceType;
+
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -151,8 +153,17 @@ class _RailTraversal extends _TvTraversal {
 }
 
 class TvRouteObserver extends NavigatorObserver with ChangeNotifier {
+  // A dialog over playback must leave the video at the same size.
+  bool playerPage = false;
+  final _underPopup = Expando<bool>();
   @override
   void didChangeTop(Route<dynamic> topRoute, Route<dynamic>? previousTopRoute) {
+    if (topRoute is PageRoute) {
+      final path = topRoute.settings.name?.split('?').first;
+      playerPage = path == '/videoV' || path == '/liveRoom';
+    } else {
+      playerPage = _underPopup[topRoute] ??= playerPage;
+    }
     notifyListeners();
   }
 }
@@ -184,7 +195,7 @@ class _TvNavigationState extends State<TvNavigation> {
       ..addEarlyKeyEventHandler(_key)
       ..addListener(_recover);
     PlatformUtils.tvMode.addListener(_modeChanged);
-    tvRouteObserver.addListener(_recover);
+    tvRouteObserver.addListener(_routeChanged);
     if (PlatformUtils.isTV) {
       _limitCache();
       // TV detection normally completes before this widget is mounted. Do not
@@ -195,6 +206,16 @@ class _TvNavigationState extends State<TvNavigation> {
       ]);
     }
     _recover();
+  }
+
+  bool _playerPage = false;
+  void _routeChanged() {
+    _recover();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _playerPage != tvRouteObserver.playerPage) {
+        setState(() => _playerPage = tvRouteObserver.playerPage);
+      }
+    });
   }
 
   void _limitCache() {
@@ -222,6 +243,11 @@ class _TvNavigationState extends State<TvNavigation> {
     if (!PlatformUtils.isTV &&
         !event.synthesized &&
         event is KeyDownEvent &&
+        (event.deviceType == KeyEventDeviceType.directionalPad ||
+            event.deviceType == KeyEventDeviceType.gamepad ||
+            event.deviceType == KeyEventDeviceType.hdmi ||
+            key == LogicalKeyboardKey.select ||
+            key == LogicalKeyboardKey.gameButtonA) &&
         defaultTargetPlatform == TargetPlatform.android) {
       PlatformUtils.tvMode.value = true;
     }
@@ -277,7 +303,7 @@ class _TvNavigationState extends State<TvNavigation> {
 
   @override
   void dispose() {
-    tvRouteObserver.removeListener(_recover);
+    tvRouteObserver.removeListener(_routeChanged);
     PlatformUtils.tvMode.removeListener(_modeChanged);
     FocusManager.instance
       ..removeListener(_recover)
@@ -288,7 +314,11 @@ class _TvNavigationState extends State<TvNavigation> {
 
   @override
   Widget build(BuildContext context) {
-    final enabled = PlatformUtils.isTV;
+    final enabled = TvNavigation.enabledOf(context);
+    // Player pages own their layout (the details pane and the full-screen
+    // surface apply their own safe margins). The outer shell must not add a
+    // second inset while the route observer is still settling after a push.
+    final playerPage = tvRouteObserver.playerPage;
     return _TvMode(
       enabled: enabled,
       child: FocusTraversalGroup(
@@ -300,7 +330,10 @@ class _TvNavigationState extends State<TvNavigation> {
           },
           child: CustomPaint(
             foregroundPainter: enabled ? _FocusRing(context, repaint) : null,
-            child: TvViewport(child: widget.child),
+            child: TvViewport(
+              edgeToEdge: _playerPage || playerPage,
+              child: widget.child,
+            ),
           ),
         ),
       ),
@@ -311,19 +344,23 @@ class _TvNavigationState extends State<TvNavigation> {
 /// Overscan is applied physically so pages that ignore MediaQuery.padding
 /// still keep their buttons within the visible picture.
 class TvViewport extends StatelessWidget {
-  const TvViewport({super.key, required this.child});
+  const TvViewport({super.key, this.edgeToEdge = false, required this.child});
+  final bool edgeToEdge;
+
+  static EdgeInsets overscan(Size size) => EdgeInsets.symmetric(
+    horizontal: size.width * 0.035,
+    vertical: size.height * 0.035,
+  );
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final enabled = TvNavigation.enabledOf(context);
     final media = MediaQuery.of(context);
-    final inset = enabled
-        ? EdgeInsets.symmetric(
-            horizontal: media.size.width * 0.035,
-            vertical: media.size.height * 0.035,
-          )
-        : EdgeInsets.zero;
+    // Do not physically inset the TV root. A root padding here letterboxes
+    // every route (not only the player) and produces the user's full-app black
+    // frame. Individual controls/pages must own any safe-area margin.
+    final inset = EdgeInsets.zero;
     return Padding(
       padding: inset,
       child: MediaQuery(
@@ -363,6 +400,12 @@ class _TvTextScaler extends TextScaler {
   int get hashCode => base.hashCode;
 }
 
+/// The picture itself has no visible boundary in fullscreen. Individual controls
+/// retain their normal focus ring.
+class TvPlayerFocusNode extends FocusNode {
+  bool fullScreen = false;
+}
+
 class _FocusRing extends CustomPainter {
   _FocusRing(this.context, Listenable repaint) : super(repaint: repaint);
   final BuildContext context;
@@ -370,6 +413,7 @@ class _FocusRing extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final focus = FocusManager.instance.primaryFocus;
+    if (focus is TvPlayerFocusNode && focus.fullScreen) return;
     final box = tvFocusBox(focus);
     if (box == null || !_current(focus!)) return;
     final origin = (context as Element).renderObject;

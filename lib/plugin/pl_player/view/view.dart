@@ -3,6 +3,8 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
+import 'package:PiliPlus/pages/video/widgets/tv_playback_bar.dart';
 import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
@@ -53,7 +55,8 @@ import 'package:PiliPlus/plugin/pl_player/widgets/forward_seek.dart';
 import 'package:PiliPlus/plugin/pl_player/widgets/mpv_convert_webp.dart';
 import 'package:PiliPlus/plugin/pl_player/widgets/play_pause_btn.dart';
 import 'package:PiliPlus/utils/android/bindings.g.dart';
-import 'package:cached_network_image_ce/cached_network_image.dart' show CachedNetworkImageProvider;
+import 'package:cached_network_image_ce/cached_network_image.dart'
+    show CachedNetworkImageProvider;
 import 'package:PiliPlus/utils/connectivity_utils.dart';
 import 'package:PiliPlus/utils/duration_utils.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
@@ -98,6 +101,7 @@ class PLVideoPlayer extends StatefulWidget {
     this.bottomControl,
     this.danmuWidget,
     this.showEpisodes,
+    this.tvEpisodeButton,
     this.showViewPoints,
     this.fill = Colors.black,
     this.alignment = Alignment.center,
@@ -121,6 +125,7 @@ class PLVideoPlayer extends StatefulWidget {
     int?,
   ])?
   showEpisodes;
+  final ValueGetter<Widget?>? tvEpisodeButton;
   final VoidCallback? showViewPoints;
   final Color fill;
   final Alignment alignment;
@@ -137,6 +142,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
   late final VideoDetailController videoDetailController =
       widget.videoDetailController!;
 
+  late final _tvSurfaceFocus = TvPlayerFocusNode();
   final _playerKey = GlobalKey();
   final _videoKey = GlobalKey();
 
@@ -226,6 +232,11 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     if (visible) {
       _animationController.forward();
     } else {
+      if (PlatformUtils.isTV &&
+          _tvSurfaceFocus.hasFocus &&
+          ModalRoute.isCurrentOf(context) == true) {
+        _tvSurfaceFocus.requestFocus();
+      }
       _animationController.reverse();
     }
 
@@ -265,6 +276,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 100),
+      value:
+          PlatformUtils.isTV &&
+              plPlayerController.showControls.value &&
+              !plPlayerController.controlsLock.value
+          ? 1
+          : 0,
     );
     videoController = plPlayerController.videoController!;
 
@@ -380,6 +397,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     _scaleGestureRecognizer.dispose();
     _brightnessListener?.cancel();
     _controlsListener?.cancel();
+    _tvSurfaceFocus.dispose();
     _animationController.dispose();
     _transformationController.dispose();
     _removeDmAction();
@@ -894,6 +912,123 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     };
 
     final isNotFileSource = !plPlayerController.isFileSource;
+
+    if (TvNavigation.enabledOf(context)) {
+      final episodes = widget.tvEpisodeButton?.call();
+      return TvPlaybackBar(
+        play: progressWidget(.playOrPause),
+        status: Obx(
+          () => Text(
+            '${DurationUtils.formatDuration(plPlayerController.position.value)} / ${DurationUtils.formatDuration(plPlayerController.duration.value)}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Colors.white),
+          ),
+        ),
+        episodes: episodes,
+        fullscreen: progressWidget(.fullscreen),
+        more: (_) => [
+          if (episodes != null) ...[
+            tvMenuAction('上一集', () {
+              if (!introController.prevPlay()) SmartDialog.showToast('已经是第一集了');
+            }),
+            tvMenuAction('下一集', () {
+              if (!introController.nextPlay()) {
+                SmartDialog.showToast('已经是最后一集了');
+              }
+            }),
+          ],
+          if (videoDetailController.subtitles.isNotEmpty)
+            tvMenuAction(
+              '字幕',
+              () => showTvChoices<int>(
+                context,
+                options: {
+                  0: '关闭字幕',
+                  for (final (i, sub)
+                      in videoDetailController.subtitles.indexed)
+                    i + 1: sub.lanDoc ?? sub.lan,
+                },
+                selected: videoDetailController.vttSubtitlesIndex.value,
+                onSelected: videoDetailController.setSubtitle,
+              ),
+            ),
+          tvMenuAction(
+            '倍速',
+            () => showTvChoices<double>(
+              context,
+              options: {
+                for (final speed in plPlayerController.speedList)
+                  speed: '${speed}X',
+              },
+              selected: plPlayerController.playbackSpeed,
+              onSelected: plPlayerController.setPlaybackSpeed,
+            ),
+          ),
+          if (plPlayerController.isAnim)
+            tvMenuAction(
+              '超分辨率',
+              () => showTvChoices<SuperResolutionType>(
+                context,
+                options: {
+                  for (final type in SuperResolutionType.values)
+                    type: type.label,
+                },
+                selected: plPlayerController.superResolutionType.value,
+                onSelected: plPlayerController.setShader,
+              ),
+            ),
+          tvMenuAction(
+            '画面比例',
+            () => showTvChoices<VideoFitType>(
+              context,
+              options: {for (final fit in VideoFitType.values) fit: fit.desc},
+              selected: plPlayerController.videoFit.value,
+              onSelected: plPlayerController.toggleVideoFit,
+            ),
+          ),
+          if (videoDetailController.languages.value case final langs?
+              when isNotFileSource && langs.isNotEmpty)
+            tvMenuAction(
+              '翻译',
+              () => showTvChoices<String>(
+                context,
+                options: {
+                  '': '关闭翻译',
+                  for (final lang in langs)
+                    if (lang.lang != null) lang.lang!: lang.title ?? lang.lang!,
+                },
+                selected: videoDetailController.currLang.value,
+                onSelected: videoDetailController.setLanguage,
+              ),
+            ),
+          if (plPlayerController.showDmChart &&
+              videoDetailController.dmTrend.value?.dataOrNull?.isNotEmpty ==
+                  true)
+            tvMenuAction(
+              '高能进度条',
+              videoDetailController.showDmTrendChart.toggle,
+            ),
+          if (plPlayerController.showViewPoints &&
+              videoDetailController.viewPointList.isNotEmpty) ...[
+            tvMenuAction('分段信息', () => widget.showViewPoints?.call()),
+            tvMenuAction('切换分段标记', videoDetailController.showVP.toggle),
+          ],
+          if (isFullScreen && plPlayerController.showFsScreenshotBtn) ...[
+            tvMenuAction('截图', plPlayerController.takeScreenshot),
+            if (Platform.isAndroid &&
+                isNotFileSource &&
+                videoDetailController.data.dash?.video?.isNotEmpty == true)
+              tvMenuAction('截取动图', screenshotWebp),
+          ],
+          if (isFullScreen && plPlayerController.showFsLockBtn)
+            tvMenuAction('锁定', () => plPlayerController.onLockControl(true)),
+          if (videoDetailController.headerCtrKey.currentState
+              case final HeaderControlState header)
+            ...header.tvMenuEntries(),
+        ],
+      );
+    }
 
     List<BottomControlType> userSpecifyItemLeft = [
       .playOrPause,
@@ -1802,7 +1937,10 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   translation: const Offset(1, -0.4),
                   child: Obx(
                     () => Offstage(
-                      offstage: !plPlayerController.showControls.value,
+                      offstage:
+                          !plPlayerController.showControls.value ||
+                          (TvNavigation.enabledOf(context) &&
+                              !plPlayerController.controlsLock.value),
                       child: DecoratedBox(
                         decoration: const BoxDecoration(
                           color: Color(0x45000000),
@@ -1836,7 +1974,8 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
             ),
 
           // 截图
-          if (plPlayerController.showFsScreenshotBtn)
+          if (plPlayerController.showFsScreenshotBtn &&
+              !TvNavigation.enabledOf(context))
             ViewSafeArea(
               left: false,
               right: !plPlayerController.removeSafeArea,
@@ -2002,13 +2141,15 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
       );
     }
     return TvPlayerSurface(
+      focusNode: PlatformUtils.isTV ? _tvSurfaceFocus : null,
       fullScreen: isFullScreen,
       controlsVisible: () => plPlayerController.showControls.value,
       toggle: () {
         if (plPlayerController.videoPlayerController != null) {
-          plPlayerController
-            ..onDoubleTapCenter()
-            ..controls = true;
+          if (!plPlayerController.controlsLock.value) {
+            plPlayerController.onDoubleTapCenter();
+          }
+          plPlayerController.controls = true;
         }
       },
       holdSpeed: plPlayerController.setLongPressStatus,
@@ -2023,7 +2164,8 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
       },
       volume: (up) => plPlayerController.setVolume(
         (plPlayerController.volume.value + (up ? 0.1 : -0.1))
-            .clamp(0.0, plPlayerController.maxVolume).toDouble(),
+            .clamp(0.0, plPlayerController.maxVolume)
+            .toDouble(),
       ),
       showControls: () => plPlayerController.controls = true,
       child: child,
@@ -2421,10 +2563,11 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   color: Colors.white,
                 ),
                 onTap: () => HeaderControl.reportLiveDanmaku(
-                  context,
-                  roomId: (widget.bottomControl as live_bottom.BottomControl)
-                      .liveRoomCtr
-                      .roomId,
+                  Get.context!,
+                  roomId:
+                      (this.widget.bottomControl as live_bottom.BottomControl)
+                          .liveRoomCtr
+                          .roomId,
                   msg: item.content.text,
                   extra: extra,
                 ),

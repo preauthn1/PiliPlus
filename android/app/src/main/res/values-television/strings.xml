@@ -1,0 +1,7 @@
+<resources>
+    <!-- Android TV boxes commonly expose a smallest-width below 600dp at
+         high density, so values-sw600dp is not sufficient to select the TV
+         orientation. The television UI-mode qualifier is the authoritative
+         resource match for Leanback devices. -->
+    <string name="activity_orientation">landscape</string>
+</resources>

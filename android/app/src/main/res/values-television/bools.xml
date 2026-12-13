@@ -1,0 +1,6 @@
+<resources>
+    <!-- Keep the TV Activity resizable. Non-resizable activities are
+         letterboxed by Android on large screens, which creates black bars
+         around the entire Flutter surface. -->
+    <bool name="activity_resizeable">true</bool>
+</resources>

@@ -239,7 +239,10 @@ void main() {
       TextButton(focusNode: focus, onPressed: () {}, child: const Text('首页')),
     );
     expect(PlatformUtils.isTV, isFalse);
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
     await t.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    expect(PlatformUtils.isTV, isFalse);
+    await t.sendKeyEvent(LogicalKeyboardKey.select);
     await t.pumpAndSettle();
     expect(PlatformUtils.isTV, isTrue);
     expect(focus.hasPrimaryFocus, isTrue);

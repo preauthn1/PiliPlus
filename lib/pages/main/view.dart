@@ -76,7 +76,9 @@ class _MainAppState extends PopScopeState<MainApp>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _padding = MediaQuery.viewPaddingOf(context);
+    _padding = TvNavigation.enabledOf(context)
+        ? EdgeInsets.zero
+        : MediaQuery.viewPaddingOf(context);
     _colorScheme = ColorScheme.of(context);
     final brightness = _colorScheme.brightness;
     NetworkImgLayer.reduce =
@@ -399,10 +401,9 @@ class _MainAppState extends PopScopeState<MainApp>
   }
 
   Widget _sideBar() {
+    final tv = TvNavigation.enabledOf(context);
     if (_mainController.navigationBars.length > 1) {
-      if (!PlatformUtils.isTV &&
-          context.isTablet &&
-          _mainController.optTabletNav) {
+      if (!tv && context.isTablet && _mainController.optTabletNav) {
         return Padding(
           padding: const .only(top: 25),
           child: MediaQuery.removePadding(
@@ -442,12 +443,12 @@ class _MainAppState extends PopScopeState<MainApp>
       }
       final rail = Obx(
         () => NavigationRail(
-          groupAlignment: 0.5,
-          labelType: .selected,
-          scrollable: PlatformUtils.isTV,
-          leading: PlatformUtils.isTV ? null : userAndSearchVertical(),
-          trailing: PlatformUtils.isTV ? userAndSearchVertical() : null,
-          trailingAtBottom: !PlatformUtils.isTV,
+          groupAlignment: tv ? -1 : 0.5,
+          labelType: tv ? .all : .selected,
+          scrollable: tv,
+          leading: tv ? null : userAndSearchVertical(),
+          trailing: tv ? _tvUtilities() : null,
+          trailingAtBottom: !tv,
           backgroundColor: Colors.transparent,
           onDestinationSelected: _mainController.setIndex,
           selectedIndex: _mainController.selectedIndex.value,
@@ -462,16 +463,15 @@ class _MainAppState extends PopScopeState<MainApp>
               .toList(),
         ),
       );
-      if (!PlatformUtils.isTV) return rail;
-      return FocusTraversalGroup(
-        policy: tvRailTraversalPolicy,
-        child: rail,
-      );
+      if (!tv) return rail;
+      return FocusTraversalGroup(policy: tvRailTraversalPolicy, child: rail);
     }
     return Container(
       width: 80,
       margin: .only(top: 12 + _padding.top, left: _padding.left),
-      child: userAndSearchVertical(),
+      child: tv
+          ? SingleChildScrollView(child: _tvUtilities())
+          : userAndSearchVertical(),
     );
   }
 
@@ -581,6 +581,30 @@ class _MainAppState extends PopScopeState<MainApp>
           )
         : icon;
   }
+
+  Widget _tvUtilities() => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      IconButton(
+        tooltip: '搜索',
+        icon: const Icon(Icons.search),
+        onPressed: () {
+          final home = _mainController.hasHome
+              ? _mainController.homeController
+              : null;
+          Get.toNamed(
+            '/search',
+            parameters: home?.enableSearchWord == true
+                ? {'hintText': home!.defaultSearch.value}
+                : null,
+          );
+        },
+      ),
+      msgBadge(_mainController),
+      if (!_mainController.navigationBars.contains(NavigationBarType.mine))
+        userAvatar(colorScheme: _colorScheme, mainController: _mainController),
+    ],
+  );
 
   Widget userAndSearchVertical() {
     return Column(

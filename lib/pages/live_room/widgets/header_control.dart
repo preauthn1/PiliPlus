@@ -1,6 +1,7 @@
 import 'dart:io' show Platform;
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/draggable_sheet/dyn.dart';
@@ -50,10 +51,10 @@ class LiveHeaderControl extends StatefulWidget {
   final Widget onlineWidget;
 
   @override
-  State<LiveHeaderControl> createState() => _LiveHeaderControlState();
+  State<LiveHeaderControl> createState() => LiveHeaderControlState();
 }
 
-class _LiveHeaderControlState extends State<LiveHeaderControl>
+class LiveHeaderControlState extends State<LiveHeaderControl>
     with TimeBatteryMixin {
   @override
   late final plPlayerController = widget.plPlayerController;
@@ -67,9 +68,56 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
   @override
   bool get isPortrait => widget.isPortrait;
 
+  List<PopupMenuEntry<void>> tvMenuEntries() => [
+    tvMenuAction('发弹幕', widget.onSendDanmaku),
+    tvMenuAction(plPlayerController.onlyPlayAudio.value ? '恢复视频' : '仅播放音频', () {
+      plPlayerController.onlyPlayAudio.toggle();
+      widget.onPlayAudio();
+    }),
+    tvMenuAction(
+      plPlayerController.continuePlayInBackground.value ? '关闭后台播放' : '后台播放',
+      plPlayerController.setContinuePlayInBackground,
+    ),
+    tvMenuAction(
+      '定时关闭',
+      () => shutdownTimerService.showScheduleExitDialog(
+        context,
+        isFullScreen: isFullScreen,
+        isLive: true,
+      ),
+    ),
+    if (Platform.isAndroid && AndroidHelper.isPipAvailable)
+      tvMenuAction('画中画', plPlayerController.enterPip),
+    if (plPlayerController.videoPlayerController case final player?) ...[
+      tvMenuAction('切换路线', _showLiveStreamDialog),
+      tvMenuAction(
+        '播放信息',
+        () => HeaderControlState.showPlayerInfo(context, player: player),
+      ),
+      tvMenuAction(
+        '播放器音量',
+        () =>
+            showPlayerVolumeDialog(context, () {}, onChanged: player.setVolume),
+      ),
+    ],
+  ];
+
   @override
   Widget build(BuildContext context) {
     final isFullScreen = this.isFullScreen;
+    if (TvNavigation.enabledOf(context)) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        child: Obx(
+          () => Text(
+            widget.liveController.title.value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Colors.white),
+          ),
+        ),
+      );
+    }
     showCurrTimeIfNeeded(isFullScreen);
     final liveController = widget.liveController;
     Widget child;

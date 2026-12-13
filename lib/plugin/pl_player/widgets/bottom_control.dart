@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/common/widgets/progress_bar/audio_video_progress_bar.dart';
 import 'package:PiliPlus/common/widgets/progress_bar/segment_progress_bar.dart';
 import 'package:PiliPlus/pages/video/controller.dart';
@@ -118,7 +119,10 @@ class BottomControl extends StatelessWidget {
               ),
             ),
           ),
-          buildBottomControl(),
+          if (TvNavigation.enabledOf(context))
+            Obx(buildBottomControl)
+          else
+            buildBottomControl(),
         ],
       ),
     );

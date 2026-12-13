@@ -34,7 +34,11 @@ Future<void> exitDesktopFullScreen() async {
 
 List<DeviceOrientation>? _lastOrientation;
 Future<void>? _setPreferredOrientations(List<DeviceOrientation> orientations) {
-  if (PlatformUtils.isTV) orientations = const [.landscapeLeft];
+  // Android TV must not receive any orientation request. Even a landscape
+  // request can put Android 12+ into compatibility/letterbox mode when the
+  // launcher reports a different natural orientation. The TV activity is
+  // already landscape-capable; leave the window manager in control.
+  if (PlatformUtils.isTV) return null;
   if (_lastOrientation == orientations) {
     return null;
   }
@@ -76,6 +80,9 @@ Future<void>? hideSystemBar() {
 
 //退出全屏显示
 Future<void>? showSystemBar() {
+  if (PlatformUtils.isTV) {
+    return null;
+  }
   if (_showSystemBar) {
     return null;
   }

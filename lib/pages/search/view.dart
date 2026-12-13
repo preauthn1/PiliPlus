@@ -5,6 +5,7 @@ import 'package:PiliPlus/common/widgets/disabled_icon.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/sliver_wrap.dart';
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models_new/search/search_rcmd/data.dart';
@@ -32,6 +33,7 @@ class _SearchPageState extends State<SearchPage> {
   late ThemeData theme;
   late bool isPortrait;
   late EdgeInsets padding;
+  bool _moreSearch = false;
 
   @override
   void initState() {
@@ -46,12 +48,18 @@ class _SearchPageState extends State<SearchPage> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     theme = Theme.of(context);
-    padding = MediaQuery.viewPaddingOf(context);
+    padding = TvNavigation.enabledOf(context)
+        ? EdgeInsets.zero
+        : MediaQuery.viewPaddingOf(context);
     isPortrait = MediaQuery.sizeOf(context).isPortrait;
+    if (!TvNavigation.enabledOf(context) || _moreSearch) {
+      _searchController.loadDiscovery();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    if (TvNavigation.enabledOf(context)) return _buildTvSearch();
     final trending = _searchController.enableTrending
         ? _buildHotSearch()
         : null;
@@ -89,6 +97,114 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
+  Widget _buildTvSearch() => SimpleScaffold(
+    appBar: AppBar(
+      title: _searchField(tv: true),
+      actions: [
+        FilledButton.icon(
+          autofocus: true,
+          onPressed: () {
+            if (_searchController.controller.text.isEmpty &&
+                (_searchController.hintText?.isEmpty ?? true)) {
+              _searchController.searchFocusNode.requestFocus();
+            } else {
+              _searchController.submit();
+            }
+          },
+          icon: const Icon(Icons.search),
+          label: const Text('搜索'),
+        ),
+        const SizedBox(width: 20),
+      ],
+    ),
+    body: ViewInsetsSafeArea(
+      child: CustomScrollView(
+        slivers: [
+          if (_searchController.searchSuggestion) _buildSearchSuggest(),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+            sliver: SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (!_moreSearch)
+                    Obx(() {
+                      final words = _searchController.historyList
+                          .take(6)
+                          .toList();
+                      if (words.isEmpty) return const SizedBox.shrink();
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 8,
+                        children: [
+                          Text('最近搜索', style: theme.textTheme.titleMedium),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              for (final word in words)
+                                SearchText(
+                                  text: word,
+                                  onTap: _searchController.onClickKeyword,
+                                  onLongPress: _searchController.onLongSelect,
+                                ),
+                            ],
+                          ),
+                        ],
+                      );
+                    }),
+                  TextButton.icon(
+                    onPressed: () {
+                      setState(() => _moreSearch = !_moreSearch);
+                      if (_moreSearch) _searchController.loadDiscovery();
+                    },
+                    icon: Icon(
+                      _moreSearch ? Icons.expand_less : Icons.expand_more,
+                    ),
+                    label: Text(_moreSearch ? '收起搜索选项' : '更多搜索选项'),
+                  ),
+                  if (_moreSearch)
+                    Wrap(
+                      children: [
+                        _recordBtn,
+                        _exportBtn,
+                        IconButton(
+                          tooltip: '清除输入',
+                          icon: const Icon(Icons.backspace_outlined),
+                          onPressed: () {
+                            if (_searchController.controller.text.isNotEmpty) {
+                              _searchController.onClear();
+                            }
+                          },
+                        ),
+                        Obx(
+                          () => _searchController.showUidBtn.value
+                              ? TextButton(
+                                  onPressed: () => Get.toNamed(
+                                    '/member?mid=${_searchController.controller.text}',
+                                  ),
+                                  child: const Text('按 UID 找用户'),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ),
+                ],
+              ),
+            ),
+          ),
+          if (_moreSearch) ...[
+            _history(managementOnly: true),
+            if (_searchController.enableTrending) _buildHotSearch(),
+            if (_searchController.enableSearchRcmd)
+              _buildHotSearch(isTrending: false),
+          ],
+          const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
+        ],
+      ),
+    ),
+  );
+
   PreferredSizeWidget get _buildAppBar => AppBar(
     shape: Border(
       bottom: BorderSide(
@@ -120,19 +236,21 @@ class _SearchPageState extends State<SearchPage> {
       ),
       const SizedBox(width: 10),
     ],
-    title: TextField(
-      autofocus: true,
-      focusNode: _searchController.searchFocusNode,
-      controller: _searchController.controller,
-      textInputAction: TextInputAction.search,
-      onChanged: _searchController.onChange,
-      decoration: InputDecoration(
-        visualDensity: .standard,
-        hintText: _searchController.hintText ?? '搜索',
-        border: InputBorder.none,
-      ),
-      onSubmitted: (value) => _searchController.submit(),
+    title: _searchField(),
+  );
+
+  Widget _searchField({bool tv = false}) => TextField(
+    autofocus: !tv,
+    focusNode: _searchController.searchFocusNode,
+    controller: _searchController.controller,
+    textInputAction: TextInputAction.search,
+    onChanged: _searchController.onChange,
+    decoration: InputDecoration(
+      visualDensity: .standard,
+      hintText: _searchController.hintText ?? (tv ? '输入视频名称或关键词' : '搜索'),
+      border: InputBorder.none,
     ),
+    onSubmitted: (value) => _searchController.submit(),
   );
 
   Widget _buildSearchSuggest() {
@@ -288,90 +406,89 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   late final mainAxisExtent = 16 + MediaQuery.textScalerOf(context).scale(14);
-  Widget get _buildHistory {
-    return Obx(
-      () {
-        final list = _searchController.historyList;
-        if (list.isEmpty) {
-          return const SliverToBoxAdapter();
-        }
-        final secondary = theme.colorScheme.secondary;
-        return SliverPadding(
-          padding: .fromLTRB(
-            10,
-            !isPortrait
-                ? 25
-                : _searchController.enableTrending
-                ? 0
-                : 6,
-            6,
-            25,
-          ),
-          sliver: SliverMainAxisGroup(
-            slivers: [
-              SliverPadding(
-                padding: const .fromLTRB(6, 0, 6, 6),
-                sliver: SliverToBoxAdapter(
-                  child: Row(
-                    children: [
-                      Text(
-                        '搜索历史',
-                        strutStyle: const StrutStyle(leading: 0, height: 1),
-                        style: theme.textTheme.titleMedium!.copyWith(
-                          height: 1,
-                          fontWeight: .bold,
+  Widget get _buildHistory => _history();
+
+  Widget _history({bool managementOnly = false}) {
+    return Obx(() {
+      final list = _searchController.historyList;
+      if (list.isEmpty) {
+        return const SliverToBoxAdapter();
+      }
+      final secondary = theme.colorScheme.secondary;
+      return SliverPadding(
+        padding: .fromLTRB(
+          10,
+          !isPortrait
+              ? 25
+              : _searchController.enableTrending
+              ? 0
+              : 6,
+          6,
+          25,
+        ),
+        sliver: SliverMainAxisGroup(
+          slivers: [
+            SliverPadding(
+              padding: const .fromLTRB(6, 0, 6, 6),
+              sliver: SliverToBoxAdapter(
+                child: Row(
+                  children: [
+                    Text(
+                      '搜索历史',
+                      strutStyle: const StrutStyle(leading: 0, height: 1),
+                      style: theme.textTheme.titleMedium!.copyWith(
+                        height: 1,
+                        fontWeight: .bold,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    if (!managementOnly) ...[_recordBtn, _exportBtn],
+                    const Spacer(),
+                    TextButton.icon(
+                      style: const ButtonStyle(
+                        visualDensity: .compact,
+                        tapTargetSize: .shrinkWrap,
+                        padding: WidgetStatePropertyAll(
+                          .symmetric(horizontal: 10),
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      _recordBtn,
-                      _exportBtn,
-                      const Spacer(),
-                      TextButton.icon(
-                        style: const ButtonStyle(
-                          visualDensity: .compact,
-                          tapTargetSize: .shrinkWrap,
-                          padding: WidgetStatePropertyAll(
-                            .symmetric(horizontal: 10),
-                          ),
-                        ),
-                        onPressed: _searchController.onClearHistory,
-                        icon: Icon(
-                          Icons.clear_all_outlined,
-                          size: 18,
-                          color: secondary,
-                        ),
-                        label: Text(
-                          '清空',
-                          style: TextStyle(height: 1, color: secondary),
-                        ),
+                      onPressed: _searchController.onClearHistory,
+                      icon: Icon(
+                        Icons.clear_all_outlined,
+                        size: 18,
+                        color: secondary,
                       ),
-                    ],
-                  ),
+                      label: Text(
+                        '清空',
+                        style: TextStyle(height: 1, color: secondary),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              SliverFixedWrap(
-                mainAxisExtent: mainAxisExtent,
-                spacing: 8,
-                runSpacing: 8,
-                delegate: SliverChildBuilderDelegate(
-                  addAutomaticKeepAlives: false,
-                  addRepaintBoundaries: false,
-                  childCount: list.length,
-                  (context, index) => SearchText(
-                    text: list[index],
-                    onTap: _searchController.onClickKeyword,
-                    onLongPress: _searchController.onLongSelect,
-                    fontSize: 14,
-                    height: 1,
-                    padding: const .fromLTRB(11, 8, 11, 0),
-                  ),
+            ),
+            SliverFixedWrap(
+              mainAxisExtent: mainAxisExtent,
+              spacing: 8,
+              runSpacing: 8,
+              delegate: SliverChildBuilderDelegate(
+                addAutomaticKeepAlives: false,
+                addRepaintBoundaries: false,
+                childCount: list.length,
+                (context, index) => SearchText(
+                  text: list[index],
+                  onTap: _searchController.onClickKeyword,
+                  onLongPress: _searchController.onLongSelect,
+                  fontSize: 14,
+                  height: 1,
+                  padding: const .fromLTRB(11, 8, 11, 0),
                 ),
               ),
-            ],
-          ),
-        );
-      },
-    );
+            ),
+          ],
+        ),
+      );
+    });
   }
 
   Widget get _recordBtn => Obx(

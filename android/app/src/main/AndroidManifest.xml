@@ -241,6 +241,18 @@
             android:value="2" />
     </application>
 
+    <!-- Explicitly advertise large/xlarge and resizable-screen support. Some
+         TV firmware falls back to size-compatibility letterboxing when this
+         legacy screen capability declaration is absent, even with a modern
+         target SDK and resizeableActivity=true. -->
+    <supports-screens
+        android:anyDensity="true"
+        android:largeScreens="true"
+        android:normalScreens="true"
+        android:resizeable="true"
+        android:smallScreens="true"
+        android:xlargeScreens="true" />
+
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />

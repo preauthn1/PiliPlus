@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -69,6 +70,7 @@ class _MediaPageState extends CommonPageState<MinePage>
   Widget build(BuildContext context) {
     super.build(context);
     final theme = Theme.of(context);
+    if (TvNavigation.enabledOf(context)) return _tvLibrary(theme);
     final secondary = theme.colorScheme.secondary;
     return Column(
       children: [
@@ -103,14 +105,143 @@ class _MediaPageState extends CommonPageState<MinePage>
     );
   }
 
+  Widget _tvLibrary(ThemeData theme) {
+    void withAccount(VoidCallback action) {
+      if (controller.isLogin) {
+        action();
+      } else {
+        controller.onLogin();
+      }
+    }
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            if (widget.showBackBtn) const BackButton(),
+            Obx(
+              () => OutlinedButton.icon(
+                onPressed: controller.onLogin,
+                icon: const Icon(Icons.account_circle_outlined),
+                label: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 180),
+                  child: Text(
+                    controller.userInfo.value.uname ?? '点击登录',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            ),
+            TextButton.icon(
+              onPressed: () =>
+                  Get.toNamed('/setting', preventDuplicates: false),
+              icon: const Icon(Icons.settings_outlined),
+              label: const Text('设置'),
+            ),
+            TvPopupMenuButton<void>(
+              tooltip: '更多个人操作',
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  onTap: () => LoginPageController.switchAccountDialog(context),
+                  child: const Text('切换账号'),
+                ),
+                PopupMenuItem(
+                  onTap: () => controller.onLogin(true),
+                  child: const Text('登录其他账号'),
+                ),
+                for (final entry in const [
+                  MineShortcut.downloads,
+                  MineShortcut.subscriptions,
+                ])
+                  PopupMenuItem(
+                    onTap: () =>
+                        controller.openShortcut(entry, promptLogin: true),
+                    child: Text(entry.title),
+                  ),
+                for (final (label, route) in const [
+                  ('动态', 'memberDynamics'),
+                  ('关注', 'follow'),
+                  ('粉丝', 'fan'),
+                ])
+                  PopupMenuItem(
+                    onTap: () => withAccount(() => controller.push(route)),
+                    child: Text(label),
+                  ),
+                if (GStorage.reply != null)
+                  PopupMenuItem(
+                    onTap: () => Get.toNamed('/myReply'),
+                    child: const Text('评论记录'),
+                  ),
+                PopupMenuItem(
+                  onTap: MineController.onChangeAnonymity,
+                  child: Text(
+                    MineController.anonymity.value ? '退出无痕模式' : '进入无痕模式',
+                  ),
+                ),
+                PopupMenuItem(
+                  onTap: controller.onChangeTheme,
+                  child: Text('切换至${controller.nextThemeType.desc}主题'),
+                ),
+                if (controller.isLogin)
+                  PopupMenuItem(
+                    onTap: controller.onRefresh,
+                    child: const Text('刷新'),
+                  ),
+              ],
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          children: [
+            FilledButton.tonalIcon(
+              onPressed: () => withAccount(
+                () => Get.toNamed('/fav')?.whenComplete(_autoRefresh),
+              ),
+              icon: const Icon(Icons.folder_special_outlined),
+              label: const Text('我的收藏'),
+            ),
+            for (final entry in const [
+              MineShortcut.history,
+              MineShortcut.later,
+            ])
+              FilledButton.tonalIcon(
+                onPressed: () =>
+                    controller.openShortcut(entry, promptLogin: true),
+                icon: Icon(entry.icon),
+                label: Text(entry.title),
+              ),
+          ],
+        ),
+        Obx(() {
+          if (!controller.accountService.isLogin.value) {
+            return const SizedBox.shrink();
+          }
+          return _buildFavBody(
+            theme,
+            theme.colorScheme.secondary,
+            controller.loadingState.value,
+          );
+        }),
+      ],
+    );
+  }
+
   Widget _buildActions(Color primary) {
     return Row(
       mainAxisAlignment: .spaceEvenly,
-      children: controller.list
+      children: MineShortcut.values
           .map(
             (e) => Flexible(
               child: InkWell(
-                onTap: e.onTap,
+                onTap: () => controller.openShortcut(e),
                 borderRadius: Style.mdRadius,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 80),

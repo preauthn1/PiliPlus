@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:flutter/material.dart';
 
 class ViewSafeArea extends StatelessWidget {
@@ -16,7 +17,12 @@ class ViewSafeArea extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final padding = MediaQuery.viewPaddingOf(context);
+    // Android TV has no system gesture/status inset to reserve. Applying the
+    // phone safe-area values on the root TV window creates a frame around the
+    // entire app, which is perceived as letterboxing.
+    final padding = TvNavigation.enabledOf(context)
+        ? EdgeInsets.zero
+        : MediaQuery.viewPaddingOf(context);
     return Padding(
       padding: .only(
         top: top ? padding.top : 0.0,

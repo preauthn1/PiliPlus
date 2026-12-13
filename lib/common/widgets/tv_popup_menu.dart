@@ -32,6 +32,7 @@ Future<T?> showTvMenu<T>(
       ],
     ),
   );
+  if (!context.mounted) return null;
   picked?.onTap?.call();
   return picked?.value;
 }
@@ -70,4 +71,20 @@ class _TvPopupMenuButtonState<T> extends PopupMenuButtonState<T> {
     final result = await showTvMenu(context, items, widget.initialValue);
     if (mounted && result != null) widget.onSelected?.call(result);
   }
+}
+
+PopupMenuItem<void> tvMenuAction(String label, VoidCallback action) =>
+    PopupMenuItem<void>(onTap: action, child: Text(label));
+
+Future<void> showTvChoices<T>(
+  BuildContext context, {
+  required Map<T, String> options,
+  required T? selected,
+  required ValueChanged<T> onSelected,
+}) async {
+  final value = await showTvMenu<T>(context, [
+    for (final entry in options.entries)
+      PopupMenuItem(value: entry.key, child: Text(entry.value)),
+  ], selected);
+  if (context.mounted && value != null) onSelected(value);
 }

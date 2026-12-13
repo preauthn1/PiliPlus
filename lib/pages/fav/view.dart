@@ -1,5 +1,8 @@
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/common/widgets/tv_tab_picker.dart';
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models/common/fav_type.dart';
@@ -50,53 +53,92 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
     super.dispose();
   }
 
+  void _onTabSelected(int index) {
+    try {
+      if (!_tabController.indexIsChanging) {
+        switch (FavTabType.values[index]) {
+          case FavTabType.video:
+            _favController.scrollController.animToTop();
+          case FavTabType.article:
+            Get.find<FavArticleController>().scrollController.animToTop();
+          case FavTabType.topic:
+            Get.find<FavTopicController>().scrollController.animToTop();
+          case FavTabType.cheese:
+            Get.find<FavCheeseController>().scrollController.animToTop();
+          default:
+        }
+      }
+    } catch (_) {}
+  }
+
+  void _createFolder() => Get.toNamed('/createFav')?.then((data) {
+    if (data != null) {
+      final list = _favController.loadingState.value.dataOrNull;
+      if (list != null && list.isNotEmpty) {
+        list.insert(1, data);
+        _favController.loadingState.refresh();
+      } else {
+        _favController.loadingState.value = Success([data]);
+      }
+    }
+  });
+
+  void _sortFolders() {
+    if (_favController.loadingState.value.isSuccess) {
+      if (!_favController.isEnd) {
+        SmartDialog.showToast('加载全部收藏夹再排序');
+        return;
+      }
+      Get.to(FavFolderSortPage(favController: _favController));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final tv = TvNavigation.enabledOf(context);
     return SimpleScaffold(
       appBar: AppBar(
         title: const Text('我的收藏'),
         actions: [
-          Obx(
-            () => _showVideoFavMenu.value
-                ? IconButton(
-                    onPressed: () => Get.toNamed('/createFav')?.then(
-                      (data) {
-                        if (data != null) {
-                          final list =
-                              _favController.loadingState.value.dataOrNull;
-                          if (list != null && list.isNotEmpty) {
-                            list.insert(1, data);
-                            _favController.loadingState.refresh();
-                          } else {
-                            _favController.loadingState.value = Success([data]);
-                          }
-                        }
-                      },
-                    ),
-                    icon: const Icon(Icons.add),
-                    tooltip: '新建收藏夹',
-                  )
-                : const SizedBox.shrink(),
-          ),
-          Obx(
-            () => _showVideoFavMenu.value
-                ? IconButton(
-                    onPressed: () {
-                      if (_favController.loadingState.value.isSuccess) {
-                        if (!_favController.isEnd) {
-                          SmartDialog.showToast('加载全部收藏夹再排序');
-                          return;
-                        }
-                        Get.to(
-                          FavFolderSortPage(favController: _favController),
-                        );
-                      }
-                    },
-                    icon: const Icon(Icons.sort),
-                    tooltip: '收藏夹排序',
-                  )
-                : const SizedBox.shrink(),
-          ),
+          if (tv)
+            Obx(
+              () => _showVideoFavMenu.value
+                  ? TvPopupMenuButton<void>(
+                      tooltip: '收藏夹管理',
+                      icon: const Icon(Icons.more_vert),
+                      itemBuilder: (_) => [
+                        PopupMenuItem(
+                          onTap: _createFolder,
+                          child: const Text('新建收藏夹'),
+                        ),
+                        PopupMenuItem(
+                          onTap: _sortFolders,
+                          child: const Text('收藏夹排序'),
+                        ),
+                      ],
+                    )
+                  : const SizedBox.shrink(),
+            )
+          else ...[
+            Obx(
+              () => _showVideoFavMenu.value
+                  ? IconButton(
+                      onPressed: _createFolder,
+                      icon: const Icon(Icons.add),
+                      tooltip: '新建收藏夹',
+                    )
+                  : const SizedBox.shrink(),
+            ),
+            Obx(
+              () => _showVideoFavMenu.value
+                  ? IconButton(
+                      onPressed: _sortFolders,
+                      icon: const Icon(Icons.sort),
+                      tooltip: '收藏夹排序',
+                    )
+                  : const SizedBox.shrink(),
+            ),
+          ],
           Obx(
             () => _showVideoFavMenu.value
                 ? IconButton(
@@ -130,34 +172,23 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
       body: ViewSafeArea(
         child: Column(
           children: [
-            TabBar(
-              controller: _tabController,
-              isScrollable: true,
-              tabAlignment: TabAlignment.start,
-              tabs: FavTabType.values
-                  .map((item) => Tab(text: item.title))
-                  .toList(),
-              onTap: (index) {
-                try {
-                  if (!_tabController.indexIsChanging) {
-                    switch (FavTabType.values[index]) {
-                      case FavTabType.video:
-                        _favController.scrollController.animToTop();
-                      case FavTabType.article:
-                        Get.find<FavArticleController>().scrollController
-                            .animToTop();
-                      case FavTabType.topic:
-                        Get.find<FavTopicController>().scrollController
-                            .animToTop();
-                      case FavTabType.cheese:
-                        Get.find<FavCheeseController>().scrollController
-                            .animToTop();
-                      default:
-                    }
-                  }
-                } catch (_) {}
-              },
-            ),
+            if (tv)
+              TvTabPicker(
+                labels: [for (final tab in FavTabType.values) tab.title],
+                controller: _tabController,
+                tooltip: '切换收藏分类',
+                onTap: _onTabSelected,
+              )
+            else
+              TabBar(
+                controller: _tabController,
+                isScrollable: true,
+                tabAlignment: TabAlignment.start,
+                tabs: FavTabType.values
+                    .map((item) => Tab(text: item.title))
+                    .toList(),
+                onTap: _onTabSelected,
+              ),
             Expanded(
               child: tabBarView(
                 controller: _tabController,

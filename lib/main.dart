@@ -101,7 +101,6 @@ void main() async {
     if (kDebugMode) debugPrint('GStorage init error: $e');
     exit(0);
   }
-  ScaledWidgetsFlutterBinding.instance.scaleFactor = Pref.uiScale;
   await Future.wait([
     _initDownPath(),
     _initTmpPath(),
@@ -117,8 +116,15 @@ void main() async {
       await PlatformUtils.detectTV();
       MaxScreenSize.init();
     }
+    // The first Flutter frame must use the real TV viewport. Do not alter
+    // RenderView constraints or MediaQuery size on TV; both can create a
+    // smaller centered surface which Android paints around in black.
+    if (!PlatformUtils.isTV) {
+      ScaledWidgetsFlutterBinding.instance.scaleFactor = Pref.uiScale;
+    }
     await Future.wait([
-      if (Pref.horizontalScreen) ?fullMode() else ?portraitUpMode(),
+      if (!PlatformUtils.isTV)
+        if (Pref.horizontalScreen) ?fullMode() else ?portraitUpMode(),
       setupServiceLocator(),
     ]);
   } else if (Platform.isWindows) {
@@ -140,7 +146,14 @@ void main() async {
   SmartDialog.config.toast = SmartConfigToast(displayType: .onlyRefresh);
 
   if (PlatformUtils.isMobile) {
-    SystemChrome.setEnabledSystemUIMode(.edgeToEdge);
+    // Edge-to-edge is useful on phones, but Android TV may reserve an opaque
+    // system-bar strip and letterbox the Flutter surface when it is requested.
+    // Keep the TV window immersive from the first Flutter frame.
+    if (PlatformUtils.isTV) {
+      hideSystemBar();
+    } else {
+      SystemChrome.setEnabledSystemUIMode(.edgeToEdge);
+    }
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(
         systemNavigationBarColor: Colors.transparent,
@@ -289,18 +302,36 @@ class MyApp extends StatelessWidget {
   }
 
   static Widget _builder(BuildContext context, Widget? child) {
-    final uiScale = Pref.uiScale;
+    final uiScale = PlatformUtils.isTV ? 1.0 : Pref.uiScale;
     final mediaQuery = MediaQuery.of(context);
+    final isTv = PlatformUtils.isTV;
     final textScaler = TextScaler.linear(Pref.defaultTextScale);
     if (Platform.isAndroid) child = TvNavigation(child: child!);
-    if (uiScale != 1.0) {
+    // TV keeps the platform-provided viewport size unchanged. Replacing
+    // MediaQuery.size with a scaled size creates a centered, black-framed
+    // render surface even when the Android window itself is full screen.
+    if (isTv) {
+      child = MediaQuery(
+        data: mediaQuery.copyWith(
+          textScaler: textScaler,
+          padding: EdgeInsets.zero,
+          viewPadding: EdgeInsets.zero,
+          viewInsets: EdgeInsets.zero,
+        ),
+        child: child!,
+      );
+    } else if (uiScale != 1.0) {
       child = MediaQuery(
         data: mediaQuery.copyWith(
           textScaler: textScaler,
           size: mediaQuery.size / uiScale,
-          padding: tmpPadding ?? mediaQuery.padding / uiScale,
+          padding: isTv
+              ? EdgeInsets.zero
+              : tmpPadding ?? mediaQuery.padding / uiScale,
           viewInsets: mediaQuery.viewInsets / uiScale,
-          viewPadding: tmpPadding ?? mediaQuery.viewPadding / uiScale,
+          viewPadding: isTv
+              ? EdgeInsets.zero
+              : tmpPadding ?? mediaQuery.viewPadding / uiScale,
           devicePixelRatio: mediaQuery.devicePixelRatio * uiScale,
         ),
         child: child!,
@@ -309,8 +340,8 @@ class MyApp extends StatelessWidget {
       child = MediaQuery(
         data: mediaQuery.copyWith(
           textScaler: textScaler,
-          padding: tmpPadding,
-          viewPadding: tmpPadding,
+          padding: isTv ? EdgeInsets.zero : tmpPadding,
+          viewPadding: isTv ? EdgeInsets.zero : tmpPadding,
         ),
         child: child!,
       );
@@ -318,7 +349,13 @@ class MyApp extends StatelessWidget {
     if (PlatformUtils.isDesktop || Platform.isAndroid) {
       return BackDetector(
         onBack: _onBack,
-        child: child,
+        child: ColoredBox(
+          // Keep the whole TV render surface painted. Without an explicit
+          // full-size surface, transparent outer routes expose the Android
+          // window background as a black frame around the app.
+          color: Theme.of(context).scaffoldBackgroundColor,
+          child: SizedBox.expand(child: child),
+        ),
       );
     }
     return child;

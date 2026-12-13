@@ -1,6 +1,8 @@
 import 'dart:io' show Platform;
 import 'dart:math';
 
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
+import 'package:PiliPlus/pages/video/widgets/tv_playback_layout.dart';
 import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/assets.dart';
@@ -454,7 +456,9 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     if (videoDetailController.removeSafeArea) {
       padding = .zero;
     } else {
-      padding = MediaQuery.viewPaddingOf(context);
+      padding = TvNavigation.enabledOf(context)
+          ? EdgeInsets.zero
+          : MediaQuery.viewPaddingOf(context);
     }
 
     final size = MediaQuery.sizeOf(context);
@@ -1150,102 +1154,101 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     return const SizedBox.shrink();
   });
 
-  Widget _moreBtn(Color color, {List<Shadow>? shadows}) => TvPopupMenuButton(
-    icon: Icon(
-      size: 22,
-      Icons.more_vert,
-      color: color,
-      shadows: shadows,
+  Widget _moreBtn(Color color, {List<Shadow>? shadows}) =>
+      TvPopupMenuButton<void>(
+        icon: Icon(size: 22, Icons.more_vert, color: color, shadows: shadows),
+        itemBuilder: _detailActions,
+      );
+
+  List<PopupMenuEntry<void>> _detailActions(BuildContext context) => [
+    PopupMenuItem(onTap: introController.viewLater, child: const Text('稍后再看')),
+    if (videoDetailController.epId == null)
+      PopupMenuItem(
+        onTap: () => videoDetailController.showNoteList(context),
+        child: const Text('查看笔记'),
+      ),
+    if (!videoDetailController.isFileSource)
+      PopupMenuItem(
+        onTap: () => videoDetailController.onDownload(this.context),
+        child: const Text('缓存视频'),
+      ),
+    if (videoDetailController.cover.value.isNotEmpty)
+      PopupMenuItem(
+        onTap: () =>
+            ImageUtils.downloadImg([videoDetailController.cover.value]),
+        child: const Text('保存封面'),
+      ),
+    if (!videoDetailController.isFileSource && videoDetailController.isUgc)
+      PopupMenuItem(
+        onTap: videoDetailController.toAudioPage,
+        child: const Text('听音频'),
+      ),
+    PopupMenuItem(
+      onTap: () {
+        if (!Accounts.main.isLogin) {
+          SmartDialog.showToast('账号未登录');
+        } else {
+          PageUtils.reportVideo(videoDetailController.aid);
+        }
+      },
+      child: const Text('举报'),
     ),
-    itemBuilder: (BuildContext context) => <PopupMenuEntry>[
-      PopupMenuItem(
-        onTap: introController.viewLater,
-        child: const Text('稍后再看'),
-      ),
-      if (videoDetailController.epId == null)
-        PopupMenuItem(
-          onTap: () => videoDetailController.showNoteList(context),
-          child: const Text('查看笔记'),
-        ),
-      if (!videoDetailController.isFileSource)
-        PopupMenuItem(
-          onTap: () => videoDetailController.onDownload(this.context),
-          child: const Text('缓存视频'),
-        ),
-      if (videoDetailController.cover.value.isNotEmpty)
-        PopupMenuItem(
-          onTap: () =>
-              ImageUtils.downloadImg([videoDetailController.cover.value]),
-          child: const Text('保存封面'),
-        ),
-      if (!videoDetailController.isFileSource && videoDetailController.isUgc)
-        PopupMenuItem(
-          onTap: videoDetailController.toAudioPage,
-          child: const Text('听音频'),
-        ),
-      PopupMenuItem(
-        onTap: () {
-          if (!Accounts.main.isLogin) {
-            SmartDialog.showToast('账号未登录');
-          } else {
-            PageUtils.reportVideo(videoDetailController.aid);
-          }
-        },
-        child: const Text('举报'),
-      ),
-    ],
-  );
+  ];
 
   Widget plPlayer({
     required double width,
     required double height,
     bool isPipMode = false,
-  }) => Obx(() => popScope(
-    key: videoDetailController.videoPlayerKey,
-    canPop:
-        !isFullScreen &&
-        !(PlatformUtils.isTV && videoDetailController.plPlayerController.showControls.value) &&
-        !videoDetailController.plPlayerController.isDesktopPip &&
-        (videoDetailController.horizontalScreen || isPortrait),
-    onPopInvokedWithResult:
-        videoDetailController.plPlayerController.onPopInvokedWithResult,
-    child: Obx(
-      () =>
-          !videoDetailController.videoState.value ||
-              !videoDetailController.autoPlay ||
-              plPlayerController?.videoController == null
-          ? const SizedBox.shrink()
-          : PLVideoPlayer(
-              maxWidth: width,
-              maxHeight: height,
-              plPlayerController: plPlayerController!,
-              videoDetailController: videoDetailController,
-              introController: introController,
-              headerControl: HeaderControl(
-                key: videoDetailController.headerCtrKey,
-                isPortrait: isPortrait,
-                controller: videoDetailController.plPlayerController,
-                videoDetailCtr: videoDetailController,
-                heroTag: heroTag,
-              ),
-              danmuWidget: isPipMode && pipNoDanmaku
-                  ? null
-                  : Obx(
-                      () => PlDanmaku(
-                        key: ValueKey(videoDetailController.cid.value),
-                        isPipMode: isPipMode,
-                        cid: videoDetailController.cid.value,
-                        playerController: plPlayerController!,
-                        isFullScreen: plPlayerController!.isFullScreen.value,
-                        isFileSource: videoDetailController.isFileSource,
-                        size: Size(width, height),
+  }) => Obx(
+    () => popScope(
+      key: videoDetailController.videoPlayerKey,
+      canPop:
+          !isFullScreen &&
+          !(PlatformUtils.isTV &&
+              videoDetailController.plPlayerController.showControls.value) &&
+          !videoDetailController.plPlayerController.isDesktopPip &&
+          (videoDetailController.horizontalScreen || isPortrait),
+      onPopInvokedWithResult:
+          videoDetailController.plPlayerController.onPopInvokedWithResult,
+      child: Obx(
+        () =>
+            !videoDetailController.videoState.value ||
+                !videoDetailController.autoPlay ||
+                plPlayerController?.videoController == null
+            ? const SizedBox.shrink()
+            : PLVideoPlayer(
+                maxWidth: width,
+                maxHeight: height,
+                plPlayerController: plPlayerController!,
+                videoDetailController: videoDetailController,
+                introController: introController,
+                headerControl: HeaderControl(
+                  key: videoDetailController.headerCtrKey,
+                  isPortrait: isPortrait,
+                  controller: videoDetailController.plPlayerController,
+                  videoDetailCtr: videoDetailController,
+                  heroTag: heroTag,
+                ),
+                danmuWidget: isPipMode && pipNoDanmaku
+                    ? null
+                    : Obx(
+                        () => PlDanmaku(
+                          key: ValueKey(videoDetailController.cid.value),
+                          isPipMode: isPipMode,
+                          cid: videoDetailController.cid.value,
+                          playerController: plPlayerController!,
+                          isFullScreen: plPlayerController!.isFullScreen.value,
+                          isFileSource: videoDetailController.isFileSource,
+                          size: Size(width, height),
+                        ),
                       ),
-                    ),
-              showEpisodes: showEpisodes,
-              showViewPoints: showViewPoints,
-            ),
+                showEpisodes: showEpisodes,
+                tvEpisodeButton: () => _tvEpisodeButton(compact: true),
+                showViewPoints: showViewPoints,
+              ),
+      ),
     ),
-  ));
+  );
 
   late ThemeData theme;
   ColorScheme get colorScheme => theme.colorScheme;
@@ -1260,6 +1263,14 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     Widget child;
     if (videoDetailController.plPlayerController.isPipMode) {
       child = plPlayer(width: maxWidth, height: maxHeight, isPipMode: true);
+    } else if (TvNavigation.enabledOf(context)) {
+      child = Obx(
+        () => TvPlaybackLayout(
+          fullScreen: isFullScreen,
+          player: (w, h) => videoPlayer(width: w, height: h),
+          details: _tvDetails,
+        ),
+      );
     } else if (!videoDetailController.horizontalScreen) {
       child = childWhenDisabled;
     } else if (maxWidth / maxHeight >= kScreenRatio) {
@@ -1289,6 +1300,166 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         ? Theme(data: theme, child: child)
         : child;
   }
+
+  void _tvPanel(Widget child) {
+    PageUtils.showVideoBottomSheet(
+      context,
+      child: Theme(
+        data: theme,
+        child: Material(child: child),
+      ),
+    );
+  }
+
+  Widget? _tvEpisodeButton({bool compact = false}) {
+    final ctr = videoDetailController;
+    final data = introController.videoDetail.value;
+    void openEpisodes({
+      UgcSeason? season,
+      List<ugc.BaseEpisodeItem>? episodes,
+    }) {
+      showEpisodes(null, season, episodes, ctr.bvid, ctr.aid, ctr.cid.value);
+    }
+
+    final actions = <PopupMenuItem<void>>[
+      if (ctr.isFileSource) ...[
+        if (localIntroController.list.isNotEmpty)
+          tvMenuAction('离线选集', () => _tvPanel(localIntroPanel(needCtr: false))),
+      ] else ...[
+        if (data.pages case final pages? when pages.length > 1)
+          tvMenuAction('分集', () => openEpisodes(episodes: pages)),
+        if (data.ugcSeason case final season?
+            when season.sections?.any((s) => s.episodes?.isNotEmpty == true) ==
+                true)
+          tvMenuAction('合集', () => openEpisodes(season: season)),
+        if (!ctr.isUgc)
+          if (pgcIntroController.pgcItem.episodes case final episodes?
+              when episodes.isNotEmpty)
+            tvMenuAction('选集', () => openEpisodes(episodes: episodes)),
+        if (ctr.isPlayAll)
+          tvMenuAction('播放列表', () => ctr.showMediaListPanel(context)),
+      ],
+    ];
+    if (actions.isEmpty) return null;
+    void open() {
+      if (actions.length == 1) {
+        actions.single.onTap!();
+      } else {
+        showTvMenu<void>(context, actions, null);
+      }
+    }
+
+    if (compact) {
+      return IconButton(
+        tooltip: '选集',
+        color: Colors.white,
+        icon: const Icon(Icons.list),
+        onPressed: open,
+      );
+    }
+    return OutlinedButton(
+      onPressed: open,
+      child: actions.length == 1 ? actions.single.child : const Text('选集'),
+    );
+  }
+
+  Widget _tvDetails(BuildContext context) => Obx(() {
+    final ctr = videoDetailController;
+    final data = introController.videoDetail.value;
+    final pgc = !ctr.isFileSource && !ctr.isUgc
+        ? pgcIntroController.pgcItem
+        : null;
+    final title =
+        data.title ?? pgc?.title ?? (ctr.args['title'] as String?) ?? '视频';
+    return ListView(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      children: [
+        Text(
+          title,
+          maxLines: 3,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.titleLarge,
+        ),
+        if (data.owner?.name case final name?) Text(name),
+        if (data.argueInfo?.argueMsg case final msg? when msg.isNotEmpty)
+          Text(msg),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            FilledButton.icon(
+              onPressed: () {
+                if (!ctr.autoPlay) {
+                  handlePlay();
+                } else {
+                  ctr.plPlayerController.triggerFullScreen(status: true);
+                }
+              },
+              icon: Icon(ctr.autoPlay ? Icons.fullscreen : Icons.play_arrow),
+              label: Text(ctr.autoPlay ? '全屏播放' : '播放'),
+            ),
+            if (ctr.isUgc &&
+                !ctr.isFileSource &&
+                !ugcIntroController.status.value)
+              OutlinedButton(
+                onPressed: () {
+                  ugcIntroController.queryVideoIntro();
+                  if (ctr.videoUrl == null && !ctr.isQuerying) {
+                    ctr.queryVideoUrl();
+                  }
+                },
+                child: const Text('重新加载'),
+              ),
+            ?_tvEpisodeButton(),
+            TvPopupMenuButton<void>(
+              tooltip: '更多视频操作',
+              itemBuilder: (_) => [
+                if (!ctr.isFileSource) ...[
+                  PopupMenuItem(
+                    child: const Text('视频详情与互动'),
+                    onTap: () {
+                      _tvPanel(
+                        LayoutBuilder(
+                          builder: (_, bounds) => videoIntro(
+                            width: bounds.maxWidth,
+                            height: bounds.maxHeight,
+                            isHorizontal: false,
+                            needRelated: false,
+                            needCtr: false,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  if (ctr.showReply)
+                    PopupMenuItem(
+                      onTap: () => _tvPanel(videoReplyPanel()),
+                      child: const Text('评论'),
+                    ),
+                  if (ctr.isUgc && ctr.showRelatedVideo)
+                    PopupMenuItem(
+                      onTap: () => _tvPanel(
+                        CustomScrollView(
+                          slivers: [RelatedVideoPanel(heroTag: heroTag)],
+                        ),
+                      ),
+                      child: const Text('相关视频'),
+                    ),
+                  PopupMenuItem(
+                    onTap: ctr.showShootDanmakuSheet,
+                    child: const Text('发弹幕'),
+                  ),
+                ],
+                ..._detailActions(context),
+                tvMenuAction('返回', Get.back),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  });
 
   Widget buildTabBar({
     bool needIndicator = true,
@@ -1464,7 +1635,9 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           if (!videoDetailController.autoPlay) {
             return Positioned.fill(
               child: TvGestureDetector(
-                onTap: handlePlay,
+                onTap: TvNavigation.enabledOf(context) && !isFullScreen
+                    ? null
+                    : handlePlay,
                 behavior: .opaque,
                 child: Obx(
                   () => NetworkImgLayer(
@@ -1484,7 +1657,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           }
           return const SizedBox.shrink();
         }),
-        manualPlayerWidget(height),
+        if (!TvNavigation.enabledOf(context)) manualPlayerWidget(height),
 
         if (videoDetailController.plPlayerController.enableBlock ||
             videoDetailController.continuePlayingPart)
@@ -1840,6 +2013,10 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
 
   // ai总结
   void showAiBottomSheet() {
+    if (TvNavigation.enabledOf(context)) {
+      _tvPanel(AiConclusionPanel(item: ugcIntroController.aiConclusionResult!));
+      return;
+    }
     videoDetailController.childKey.currentState?.showBottomSheet(
       constraints: const BoxConstraints(),
       (context) =>
@@ -1851,12 +2028,19 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     PgcInfoModel videoDetail,
     List<VideoTagItem>? videoTags,
   ) {
+    if (TvNavigation.enabledOf(context)) {
+      _tvPanel(
+        PgcIntroPanel(
+          item: videoDetail,
+          videoTags: videoTags,
+          enableSlide: false,
+        ),
+      );
+      return;
+    }
     videoDetailController.childKey.currentState?.showBottomSheet(
       constraints: const BoxConstraints(),
-      (context) => PgcIntroPanel(
-        item: videoDetail,
-        videoTags: videoTags,
-      ),
+      (context) => PgcIntroPanel(item: videoDetail, videoTags: videoTags),
     );
   }
 
@@ -1874,6 +2058,26 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       videoDetailController.showMediaListPanel(context);
       return;
     }
+    var selectedCid = cid;
+    if (PlatformUtils.isTV && season != null) {
+      final sections = season.sections;
+      if (sections == null || sections.isEmpty) return;
+      final selected = sections.indexWhere(
+        (section) =>
+            section.episodes?.any((e) => e.cid == cid || e.bvid == bvid) ==
+            true,
+      );
+      index = selected < 0
+          ? sections.indexWhere((s) => s.episodes?.isNotEmpty == true)
+          : selected;
+      if (index < 0) return;
+      final current = sections[index].episodes
+          ?.where((e) => e.cid == cid || e.bvid == bvid)
+          .firstOrNull;
+      videoDetailController.seasonIndex.value = index;
+      selectedCid = current?.cid ?? cid;
+      videoDetailController.seasonCid = selectedCid;
+    }
     Widget listSheetContent({bool enableSlide = true}) => EpisodePanel(
       heroTag: heroTag,
       ugcIntroController: videoDetailController.isUgc
@@ -1889,7 +2093,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       initialTabIndex: index ?? 0,
       bvid: bvid!,
       aid: aid,
-      cid: cid,
+      cid: selectedCid,
       seasonId: season?.id,
       list: season != null ? season.sections! : [episodes],
       isReversed: !videoDetailController.isUgc
@@ -2012,6 +2216,12 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
   }
 
   void onShowMemberPage(int? mid) {
+    if (TvNavigation.enabledOf(context) && mid != null) {
+      Get.toNamed(
+        '/member?mid=$mid&from_view_aid=${videoDetailController.aid}',
+      );
+      return;
+    }
     videoDetailController.childKey.currentState?.showBottomSheet(
       constraints: const BoxConstraints(),
       (context) {

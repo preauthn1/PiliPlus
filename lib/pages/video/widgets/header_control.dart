@@ -3,6 +3,7 @@ import 'dart:convert' show jsonDecode, utf8;
 import 'dart:io' show Platform, File;
 import 'dart:typed_data' show Uint8List;
 
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/constants.dart';
@@ -1656,9 +1657,69 @@ class HeaderControlState extends State<HeaderControl>
 
   late final isFileSource = videoDetailCtr.isFileSource;
 
+  List<PopupMenuEntry<void>> tvMenuEntries() => [
+    if (!isFileSource) ...[
+      if (videoDetailCtr.currentVideoQa.value != null)
+        tvMenuAction('画质', showSetVideoQa),
+      if (videoDetailCtr.currentAudioQa != null)
+        tvMenuAction('音质', showSetAudioQa),
+    ],
+    tvMenuAction(
+      plPlayerController.enableShowDanmaku.value ? '关闭弹幕' : '开启弹幕',
+      () {
+        final enabled = !plPlayerController.enableShowDanmaku.value;
+        plPlayerController.enableShowDanmaku.value = enabled;
+        if (!plPlayerController.tempPlayerConf) {
+          setting.put(SettingBoxKey.enableShowDanmaku, enabled);
+        }
+      },
+    ),
+    tvMenuAction('弹幕设置', showSetDanmaku),
+    if (!isFileSource) ...[
+      tvMenuAction('发弹幕', videoDetailCtr.showShootDanmakuSheet),
+      if (videoDetailCtr.isUgc) tvMenuAction('听音频', videoDetailCtr.toAudioPage),
+      tvMenuAction('投屏', videoDetailCtr.onCast),
+      if (plPlayerController.enableSponsorBlock)
+        tvMenuAction('提交片段', () => videoDetailCtr.onBlock(context)),
+      if (videoDetailCtr.segmentProgressList.isNotEmpty)
+        tvMenuAction('片段信息', videoDetailCtr.showSBDetail),
+      if (isFullScreen && plPlayerController.showFSActionItem) ...[
+        tvMenuAction(
+          introController.hasLike.value ? '取消点赞' : '点赞',
+          introController.actionLikeVideo,
+        ),
+        tvMenuAction('三连', introController.actionTriple),
+        if (introController case final UgcIntroController ugc)
+          tvMenuAction('点踩', () => ugc.handleAction(ugc.actionDislikeVideo)),
+        tvMenuAction('投币', introController.actionCoinVideo),
+        tvMenuAction('收藏', () => introController.showFavBottomSheet(context)),
+        tvMenuAction('分享', () => introController.actionShareVideo(context)),
+      ],
+    ],
+    if (Platform.isAndroid && AndroidHelper.isPipAvailable)
+      tvMenuAction('画中画', plPlayerController.enterPip),
+    tvMenuAction('更多设置', showSettingSheet),
+    tvMenuAction('返回主页', plPlayerController.onCloseAll),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final isFullScreen = this.isFullScreen;
+    if (TvNavigation.enabledOf(context)) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        child: Obx(
+          () => Text(
+            introController.videoDetail.value.title ??
+                (videoDetailCtr.args['title'] as String?) ??
+                '视频',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Colors.white),
+          ),
+        ),
+      );
+    }
     final isFSOrPip = isFullScreen || plPlayerController.isDesktopPip;
     final showFSActionItem =
         !isFileSource && plPlayerController.showFSActionItem && isFSOrPip;

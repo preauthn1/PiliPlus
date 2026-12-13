@@ -113,7 +113,9 @@ class _PagesPanelState extends State<PagesPanel> {
                 const Text('视频选集 '),
                 Expanded(
                   child: Text(
-                    ' 正在播放：${pages[pageIndex].part}',
+                    pageIndex >= 0 && pageIndex < pages.length
+                        ? ' 正在播放：${pages[pageIndex].part}'
+                        : '',
                     overflow: .ellipsis,
                     style: TextStyle(fontSize: 12, color: colorScheme.outline),
                   ),
