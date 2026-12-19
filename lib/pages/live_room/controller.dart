@@ -173,6 +173,7 @@ class LiveRoomController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    PlatformUtils.tvMode.addListener(_onModeChanged);
     scrollController = ScrollController()..addListener(listener);
     final account = Accounts.main;
     isLogin = account.isLogin;
@@ -182,7 +183,7 @@ class LiveRoomController extends GetxController {
     if (Accounts.heartbeat.isLogin && !Pref.historyPause) {
       VideoHttp.roomEntryAction(roomId: roomId);
     }
-    if (showSuperChat) {
+    if (!PlatformUtils.isTV && showSuperChat) {
       pageController = PageController();
     }
   }
@@ -384,6 +385,10 @@ class LiveRoomController extends GetxController {
     }
   }
 
+  void _onModeChanged() {
+    if (PlatformUtils.isTV) closeLiveMsg();
+  }
+
   void closeLiveMsg() {
     _msgStream?.close();
     _msgStream = null;
@@ -416,6 +421,7 @@ class LiveRoomController extends GetxController {
   }
 
   void startLiveMsg() {
+    if (PlatformUtils.isTV) return;
     if (messages.isEmpty) {
       prefetch();
       if (showSuperChat) {
@@ -459,6 +465,7 @@ class LiveRoomController extends GetxController {
 
   @override
   void onClose() {
+    PlatformUtils.tvMode.removeListener(_onModeChanged);
     _stopSizeSub();
     closeLiveMsg();
     cancelLikeTimer();
@@ -490,6 +497,7 @@ class LiveRoomController extends GetxController {
   }
 
   void initDm(LiveDmInfoData info) {
+    if (PlatformUtils.isTV || isClosed) return;
     if (info.hostList.isNullOrEmpty) {
       return;
     }

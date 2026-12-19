@@ -61,3 +61,27 @@ class TvPlaybackBar extends StatelessWidget {
     ),
   );
 }
+
+List<PopupMenuEntry<void>> tvPlaybackOptions({
+  VoidCallback? previous,
+  VoidCallback? next,
+  VoidCallback? subtitles,
+  VoidCallback? quality,
+  VoidCallback? audio,
+  VoidCallback? speed,
+  VoidCallback? fit,
+  VoidCallback? route,
+  VoidCallback? segments,
+  VoidCallback? settings,
+}) => [
+  if (previous != null) tvMenuAction('上一集', previous),
+  if (next != null) tvMenuAction('下一集', next),
+  if (subtitles != null) tvMenuAction('字幕', subtitles),
+  if (quality != null) tvMenuAction('画质', quality),
+  if (audio != null) tvMenuAction('音质', audio),
+  if (speed != null) tvMenuAction('倍速', speed),
+  if (fit != null) tvMenuAction('画面比例', fit),
+  if (route != null) tvMenuAction('切换路线', route),
+  if (segments != null) tvMenuAction('分段信息', segments),
+  if (settings != null) tvMenuAction('更多设置', settings),
+];

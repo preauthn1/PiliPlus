@@ -48,10 +48,6 @@ class MainActivity : AudioServiceActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Configure the TV decor before Flutter creates its first RenderView.
-        // Otherwise the first metrics pass can be the phone-compatible,
-        // letterboxed size and remain cached for the Activity lifetime.
-        if (isTelevision()) applyTvWindowMode()
         super.onCreate(savedInstanceState)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             window.attributes.layoutInDisplayCutoutMode =
@@ -62,14 +58,8 @@ class MainActivity : AudioServiceActivity() {
 
     private fun applyTvWindowMode() {
         if (!isTelevision()) return
-        // Do not let the embedding inherit a phone-sized decor/content frame.
-        // AudioServiceActivity creates the Flutter view after onCreate; the
-        // explicit content rectangle keeps that view attached to the whole
-        // TV display rather than a compatibility-mode child window.
-        window.decorView.layoutParams = window.decorView.layoutParams.apply {
-            width = android.view.ViewGroup.LayoutParams.MATCH_PARENT
-            height = android.view.ViewGroup.LayoutParams.MATCH_PARENT
-        }
+        // The decor is not necessarily attached during onCreate. Set the
+        // window bounds below instead of dereferencing decorView.layoutParams.
         window.clearFlags(
             android.view.WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN or
                 android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS or

@@ -109,17 +109,20 @@ void playbackControlsTests() {
                                 icon: const Icon(Icons.fullscreen_exit),
                                 onPressed: () {},
                               ),
-                              more: (_) => [
-                                tvMenuAction(
-                                  '字幕',
-                                  () => showTvChoices<int>(
-                                    context,
-                                    options: const {0: '关闭字幕', 1: '中文'},
-                                    selected: subtitle,
-                                    onSelected: (choice) => subtitle = choice,
-                                  ),
+                              more: (_) => tvPlaybackOptions(
+                                speed: () {},
+                                fit: () {},
+                                settings: () {},
+                                quality: () {},
+                                audio: () {},
+                                segments: () {},
+                                subtitles: () => showTvChoices<int>(
+                                  context,
+                                  options: const {0: '关闭字幕', 1: '中文'},
+                                  selected: subtitle,
+                                  onSelected: (choice) => subtitle = choice,
                                 ),
-                              ],
+                              ),
                             )
                           : const SizedBox.shrink(),
                     ),
@@ -148,7 +151,24 @@ void playbackControlsTests() {
       await press(LogicalKeyboardKey.arrowRight);
       await press(LogicalKeyboardKey.arrowRight);
       await press(LogicalKeyboardKey.select);
-      expect(find.text('字幕'), findsOneWidget);
+      expect(find.byType(TvPopupMenuButton<void>), findsOneWidget);
+      final labels = t
+          .widgetList<ListTile>(find.byType(ListTile))
+          .map((tile) => (tile.title! as Text).data);
+      expect(labels, ['字幕', '画质', '音质', '倍速', '画面比例', '分段信息', '更多设置']);
+      for (final removed in [
+        '发弹幕',
+        '分享',
+        '投屏',
+        '画中画',
+        '截图',
+        '评论',
+        '高能进度条',
+        '锁定',
+        '后台播放',
+      ]) {
+        expect(find.text(removed), findsNothing);
+      }
       await press(LogicalKeyboardKey.select);
       expect(find.text('关闭字幕'), findsOneWidget);
       await press(LogicalKeyboardKey.arrowDown);
@@ -158,9 +178,24 @@ void playbackControlsTests() {
     },
   );
 
+  test('live and offline actions only expose available controls', () {
+    void run() {}
+    Iterable<String?> names(List<PopupMenuEntry<void>> entries) =>
+        entries.cast<PopupMenuItem<void>>().map((e) => (e.child! as Text).data);
+    expect(names(tvPlaybackOptions(quality: run, fit: run, route: run)), [
+      '画质',
+      '画面比例',
+      '切换路线',
+    ]);
+    expect(
+      names(tvPlaybackOptions(previous: run, next: run, speed: run, fit: run)),
+      ['上一集', '下一集', '倍速', '画面比例'],
+    );
+  });
+
   for (final route in ['/videoV', '/liveRoom']) {
     testWidgets(
-      '$route removes full-screen overscan and restores the page inset on Back',
+      '$route keeps the full viewport across dialogs and Back',
       (t) async {
         final nav = GlobalKey<NavigatorState>();
         const player = ValueKey('player');
@@ -190,7 +225,7 @@ void playbackControlsTests() {
         final pageRect = t.getRect(find.byKey(library));
         final screenRect =
             Offset.zero & (t.view.physicalSize / t.view.devicePixelRatio);
-        expect(pageRect.left, greaterThan(0));
+        expect(pageRect, screenRect);
         nav.currentState!.pushNamed(route);
         await t.pumpAndSettle();
         expect(

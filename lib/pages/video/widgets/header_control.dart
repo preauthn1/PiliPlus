@@ -1657,50 +1657,81 @@ class HeaderControlState extends State<HeaderControl>
 
   late final isFileSource = videoDetailCtr.isFileSource;
 
-  List<PopupMenuEntry<void>> tvMenuEntries() => [
-    if (!isFileSource) ...[
-      if (videoDetailCtr.currentVideoQa.value != null)
-        tvMenuAction('画质', showSetVideoQa),
-      if (videoDetailCtr.currentAudioQa != null)
-        tvMenuAction('音质', showSetAudioQa),
-    ],
-    tvMenuAction(
-      plPlayerController.enableShowDanmaku.value ? '关闭弹幕' : '开启弹幕',
-      () {
-        final enabled = !plPlayerController.enableShowDanmaku.value;
-        plPlayerController.enableShowDanmaku.value = enabled;
+  VoidCallback? get tvVideoQuality {
+    if (isFileSource || videoDetailCtr.currentVideoQa.value == null) {
+      return null;
+    }
+    final source = videoDetailCtr.data;
+    final tracks = source.dash?.video;
+    if (tracks == null) return null;
+    final codes = tracks.map((track) => track.id).toSet();
+    final choices = <int, String>{
+      for (final quality in VideoQuality.values)
+        if (codes.contains(quality.code)) quality.code: quality.desc,
+    };
+    if (choices.isEmpty) return null;
+    return () => showTvChoices<int>(
+      context,
+      options: choices,
+      selected: videoDetailCtr.currentVideoQa.value?.code,
+      onSelected: (quality) async {
+        if (!mounted ||
+            !identical(source, videoDetailCtr.data) ||
+            quality == videoDetailCtr.currentVideoQa.value?.code) {
+          return;
+        }
+        videoDetailCtr
+          ..plPlayerController.cacheVideoQa = quality
+          ..currentVideoQa.value = VideoQuality.fromCode(quality)
+          ..updatePlayer();
         if (!plPlayerController.tempPlayerConf) {
-          setting.put(SettingBoxKey.enableShowDanmaku, enabled);
+          await setting.put(
+            await ConnectivityUtils.isWiFi
+                ? SettingBoxKey.defaultVideoQa
+                : SettingBoxKey.defaultVideoQaCellular,
+            quality,
+          );
         }
       },
-    ),
-    tvMenuAction('弹幕设置', showSetDanmaku),
-    if (!isFileSource) ...[
-      tvMenuAction('发弹幕', videoDetailCtr.showShootDanmakuSheet),
-      if (videoDetailCtr.isUgc) tvMenuAction('听音频', videoDetailCtr.toAudioPage),
-      tvMenuAction('投屏', videoDetailCtr.onCast),
-      if (plPlayerController.enableSponsorBlock)
-        tvMenuAction('提交片段', () => videoDetailCtr.onBlock(context)),
-      if (videoDetailCtr.segmentProgressList.isNotEmpty)
-        tvMenuAction('片段信息', videoDetailCtr.showSBDetail),
-      if (isFullScreen && plPlayerController.showFSActionItem) ...[
-        tvMenuAction(
-          introController.hasLike.value ? '取消点赞' : '点赞',
-          introController.actionLikeVideo,
-        ),
-        tvMenuAction('三连', introController.actionTriple),
-        if (introController case final UgcIntroController ugc)
-          tvMenuAction('点踩', () => ugc.handleAction(ugc.actionDislikeVideo)),
-        tvMenuAction('投币', introController.actionCoinVideo),
-        tvMenuAction('收藏', () => introController.showFavBottomSheet(context)),
-        tvMenuAction('分享', () => introController.actionShareVideo(context)),
-      ],
-    ],
-    if (Platform.isAndroid && AndroidHelper.isPipAvailable)
-      tvMenuAction('画中画', plPlayerController.enterPip),
-    tvMenuAction('更多设置', showSettingSheet),
-    tvMenuAction('返回主页', plPlayerController.onCloseAll),
-  ];
+    );
+  }
+
+  VoidCallback? get tvAudioQuality {
+    if (isFileSource || videoDetailCtr.currentAudioQa == null) return null;
+    final source = videoDetailCtr.data;
+    final tracks = source.dash?.audio;
+    if (tracks == null) return null;
+    final codes = tracks.map((track) => track.id).toSet();
+    final choices = <int, String>{
+      for (final quality in AudioQuality.values)
+        if (codes.contains(quality.code)) quality.code: quality.desc,
+    };
+    if (choices.isEmpty) return null;
+    return () => showTvChoices<int>(
+      context,
+      options: choices,
+      selected: videoDetailCtr.currentAudioQa?.code,
+      onSelected: (quality) async {
+        if (!mounted ||
+            !identical(source, videoDetailCtr.data) ||
+            quality == videoDetailCtr.currentAudioQa?.code) {
+          return;
+        }
+        videoDetailCtr
+          ..plPlayerController.cacheAudioQa = quality
+          ..currentAudioQa = AudioQuality.fromCode(quality)
+          ..updatePlayer();
+        if (!plPlayerController.tempPlayerConf) {
+          await setting.put(
+            await ConnectivityUtils.isWiFi
+                ? SettingBoxKey.defaultAudioQa
+                : SettingBoxKey.defaultAudioQaCellular,
+            quality,
+          );
+        }
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

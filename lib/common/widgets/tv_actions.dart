@@ -41,10 +41,11 @@ class TvInkWell extends InkWell {
   @override
   Widget build(BuildContext context) {
     final ink = super.build(context);
-    if (!TvNavigation.enabledOf(context) ||
-        (onLongPress == null && onTapUp == null)) {
-      return ink;
-    }
+    if (!TvNavigation.enabledOf(context)) return ink;
+    final parent = context.findAncestorWidgetOfExactType<TvGestureDetector>();
+    final outer = identical(parent?.child, this) ? parent : null;
+    final more = onLongPress ?? outer?.onLongPress;
+    if (more == null && onTapUp == null) return ink;
     return _TvItemKeys(
       ownFocus: false,
       owner: this,
@@ -52,9 +53,9 @@ class TvInkWell extends InkWell {
       tapDown: onTapDown,
       tapUp: onTapUp,
       cancel: onTapCancel,
-      more: onLongPress,
-      opensMenu: opensMenu,
-      longPressLabel: longPressLabel,
+      more: more,
+      opensMenu: onLongPress != null ? opensMenu : outer?.opensMenu ?? false,
+      longPressLabel: longPressLabel ?? outer?.longPressLabel,
       child: ink,
     );
   }
@@ -88,6 +89,30 @@ class TvGestureDetector extends GestureDetector {
     if (!TvNavigation.enabledOf(context) ||
         (onTap == null && onTapUp == null && onLongPress == null)) {
       return touch;
+    }
+    // A directly wrapped Material action already owns its keyboard stop.
+    if (child case final InkResponse ink
+        when ink.canRequestFocus &&
+            (ink.onTap != null ||
+                ink.onLongPress != null ||
+                ink.onTapUp != null)) {
+      if (ink is TvInkWell || onLongPress == null || ink.onLongPress != null) {
+        return touch;
+      }
+      // Keep the inner InkWell as the only focus stop, but attach the outer
+      // long-press/menu behavior to that same focused owner.
+      return _TvItemKeys(
+        ownFocus: false,
+        tap: ink.onTap,
+        tapDown: ink.onTapDown,
+        tapUp: ink.onTapUp,
+        cancel: ink.onTapCancel,
+        owner: ink,
+        more: onLongPress,
+        opensMenu: opensMenu,
+        longPressLabel: longPressLabel,
+        child: touch,
+      );
     }
     return _TvItemKeys(
       ownFocus: true,

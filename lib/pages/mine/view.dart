@@ -125,7 +125,9 @@ class _MediaPageState extends CommonPageState<MinePage>
             if (widget.showBackBtn) const BackButton(),
             Obx(
               () => OutlinedButton.icon(
-                onPressed: controller.onLogin,
+                onPressed: () => controller.isLogin
+                    ? LoginPageController.switchAccountDialog(context)
+                    : controller.onLogin(),
                 icon: const Icon(Icons.account_circle_outlined),
                 label: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 180),
@@ -146,14 +148,6 @@ class _MediaPageState extends CommonPageState<MinePage>
             TvPopupMenuButton<void>(
               tooltip: '更多个人操作',
               itemBuilder: (_) => [
-                PopupMenuItem(
-                  onTap: () => LoginPageController.switchAccountDialog(context),
-                  child: const Text('切换账号'),
-                ),
-                PopupMenuItem(
-                  onTap: () => controller.onLogin(true),
-                  child: const Text('登录其他账号'),
-                ),
                 for (final entry in const [
                   MineShortcut.downloads,
                   MineShortcut.subscriptions,
@@ -163,26 +157,6 @@ class _MediaPageState extends CommonPageState<MinePage>
                         controller.openShortcut(entry, promptLogin: true),
                     child: Text(entry.title),
                   ),
-                for (final (label, route) in const [
-                  ('动态', 'memberDynamics'),
-                  ('关注', 'follow'),
-                  ('粉丝', 'fan'),
-                ])
-                  PopupMenuItem(
-                    onTap: () => withAccount(() => controller.push(route)),
-                    child: Text(label),
-                  ),
-                if (GStorage.reply != null)
-                  PopupMenuItem(
-                    onTap: () => Get.toNamed('/myReply'),
-                    child: const Text('评论记录'),
-                  ),
-                PopupMenuItem(
-                  onTap: MineController.onChangeAnonymity,
-                  child: Text(
-                    MineController.anonymity.value ? '退出无痕模式' : '进入无痕模式',
-                  ),
-                ),
                 PopupMenuItem(
                   onTap: controller.onChangeTheme,
                   child: Text('切换至${controller.nextThemeType.desc}主题'),

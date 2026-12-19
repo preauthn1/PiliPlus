@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/models/common/setting_type.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
@@ -25,11 +26,7 @@ class _CommonSettingState extends State<CommonSetting> {
     settings = widget.settingType.settings;
   }
 
-  @override
-  void initState() {
-    super.initState();
-    _initSetting();
-  }
+  bool? _tv;
 
   @override
   void didUpdateWidget(CommonSetting oldWidget) {
@@ -43,6 +40,11 @@ class _CommonSettingState extends State<CommonSetting> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     padding = MediaQuery.viewPaddingOf(context);
+    final tv = TvNavigation.enabledOf(context);
+    if (tv != _tv) {
+      _tv = tv;
+      _initSetting();
+    }
   }
 
   @override

@@ -242,7 +242,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
     } else {
       child = childWhenDisabled;
     }
-    if (plPlayerController.keyboardControl) {
+    if (!PlatformUtils.isTV && plPlayerController.keyboardControl) {
       child = PlayerFocus(
         plPlayerController: plPlayerController,
         onSendDanmaku: _liveRoomController.onSendDanmaku,
@@ -253,79 +253,24 @@ class _LiveRoomPageState extends State<LiveRoomPage>
     return Theme(data: ThemeUtils.darkTheme, child: child);
   }
 
-  void _tvChat(int page) {
-    PageUtils.showVideoBottomSheet(
-      context,
-      child: Theme(
-        data: ThemeUtils.darkTheme,
-        child: Material(
-          child: Column(
-            children: [
-              Expanded(child: _buildChatWidget()),
-              _buildInputWidget,
-            ],
-          ),
-        ),
-      ),
+  Widget _tvRoomDetails(BuildContext context) => Obx(() {
+    final room = _liveRoomController;
+    return TvWatchDetails(
+      title: room.title.value,
+      owner: room.roomInfoH5.value?.anchorInfo?.baseInfo?.uname,
+      live: true,
+      fullscreen: true,
+      onPlay: () {
+        if (room.isLoaded.value) {
+          plPlayerController.triggerFullScreen(status: true);
+        } else {
+          room.queryLiveUrl();
+        }
+      },
+      onRefresh: room.queryLiveUrl,
+      onBack: () => Navigator.maybePop(context),
     );
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final controller = _liveRoomController.pageController;
-      if (mounted && controller != null && controller.hasClients) {
-        controller.jumpToPage(page);
-      }
-    });
-  }
-
-  Widget _tvRoomDetails(BuildContext context) => ListView(
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-    children: [
-      Obx(
-        () => Text(
-          _liveRoomController.title.value,
-          maxLines: 3,
-          overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
-      ),
-      Obx(() {
-        final anchor =
-            _liveRoomController.roomInfoH5.value?.anchorInfo?.baseInfo;
-        return Text(anchor?.uname ?? '');
-      }),
-      Wrap(
-        spacing: 6,
-        children: [
-          Obx(
-            () => FilledButton(
-              onPressed: _liveRoomController.isLoaded.value
-                  ? () => plPlayerController.triggerFullScreen(status: true)
-                  : null,
-              child: const Text('全屏播放'),
-            ),
-          ),
-          OutlinedButton(
-            onPressed: () => _tvChat(0),
-            child: const Text('直播聊天'),
-          ),
-          TvPopupMenuButton<void>(
-            tooltip: '更多直播间操作',
-            itemBuilder: (_) => [
-              tvMenuAction('刷新直播', _liveRoomController.queryLiveUrl),
-              if (_liveRoomController.showSuperChat)
-                tvMenuAction('醒目留言', () => _tvChat(1)),
-              tvMenuAction('发弹幕', _liveRoomController.onSendDanmaku),
-              if (_liveRoomController.ruid case final uid?) ...[
-                tvMenuAction('主播空间', () => Get.toNamed('/member?mid=$uid')),
-                tvMenuAction('高能观众', _showRank),
-              ],
-              ..._roomActions(context),
-              tvMenuAction('返回', Get.back),
-            ],
-          ),
-        ],
-      ),
-    ],
-  );
+  });
 
   Widget videoPlayerPanel(
     bool isFullScreen, {
@@ -367,7 +312,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
               liveRoomCtr: _liveRoomController,
               onRefresh: _liveRoomController.queryLiveUrl,
             ),
-            danmuWidget: !needDm
+            danmuWidget: PlatformUtils.isTV || !needDm
                 ? null
                 : LiveDanmaku(
                     liveRoomController: _liveRoomController,
@@ -381,7 +326,8 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         return const SizedBox.shrink();
       },
     );
-    if (_liveRoomController.showSuperChat &&
+    if (!PlatformUtils.isTV &&
+        _liveRoomController.showSuperChat &&
         (isFullScreen || plPlayerController.isDesktopPip)) {
       player = Stack(
         clipBehavior: Clip.none,
@@ -458,29 +404,17 @@ class _LiveRoomPageState extends State<LiveRoomPage>
       );
     }
     final scopeChild = player;
-    Widget buildScope(bool controlsBlockBack, bool superChatOpen) => popScope(
+    Widget buildScope(bool controlsBlockBack) => popScope(
       canPop:
           !isFullScreen &&
           !plPlayerController.isDesktopPip &&
-          !controlsBlockBack &&
-          !superChatOpen,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop && superChatOpen) {
-          _liveRoomController.fsSC.value = null;
-        } else {
-          plPlayerController.onPopInvokedWithResult(didPop, result);
-        }
-      },
+          !controlsBlockBack,
+      onPopInvokedWithResult: plPlayerController.onPopInvokedWithResult,
       child: scopeChild,
     );
     return PlatformUtils.isTV
-        ? Obx(
-            () => buildScope(
-              plPlayerController.showControls.value,
-              _liveRoomController.fsSC.value != null,
-            ),
-          )
-        : buildScope(false, false);
+        ? Obx(() => buildScope(plPlayerController.showControls.value))
+        : buildScope(false);
   }
 
   Widget get childWhenDisabled {

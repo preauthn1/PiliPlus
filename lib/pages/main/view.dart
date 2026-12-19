@@ -90,7 +90,9 @@ class _MainAppState extends PopScopeState<MainApp>
       }
     }
     if (TvNavigation.enabledOf(context)) {
-      _mainController.useBottomNav = false;
+      _mainController
+        ..useTvDestinations()
+        ..useBottomNav = false;
     } else if (!_mainController.useSideBar) {
       _mainController.useBottomNav = MediaQuery.sizeOf(context).isPortrait;
     }
@@ -501,6 +503,7 @@ class _MainAppState extends PopScopeState<MainApp>
       );
     } else {
       child = PageView(
+        key: ObjectKey(_mainController.controller),
         controller: _mainController.controller,
         physics: const NeverScrollableScrollPhysics(),
         children: pages,
@@ -600,7 +603,6 @@ class _MainAppState extends PopScopeState<MainApp>
           );
         },
       ),
-      msgBadge(_mainController),
       if (!_mainController.navigationBars.contains(NavigationBarType.mine))
         userAvatar(colorScheme: _colorScheme, mainController: _mainController),
     ],

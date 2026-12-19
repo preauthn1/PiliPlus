@@ -71,13 +71,12 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         child: TvPlaybackBar(
           play: PlayOrPauseButton(plPlayerController: plPlayerController),
-          status: Align(
-            alignment: Alignment.centerLeft,
-            child: IconButton(
-              tooltip: '刷新直播',
-              color: Colors.white,
-              icon: const Icon(Icons.refresh),
-              onPressed: widget.onRefresh,
+          status: Obx(
+            () => Text(
+              liveRoomCtr.currentQnDesc.value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: Colors.white),
             ),
           ),
           fullscreen: IconButton(
@@ -87,42 +86,29 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
             onPressed: () =>
                 plPlayerController.triggerFullScreen(status: !isFullScreen),
           ),
-          more: (_) => [
-            if (liveRoomCtr.acceptQnList.isNotEmpty)
-              tvMenuAction(
-                '画质',
-                () => showTvChoices<int>(
-                  context,
-                  options: {
-                    for (final qn in liveRoomCtr.acceptQnList) qn.code: qn.desc,
-                  },
-                  selected: liveRoomCtr.currentQn,
-                  onSelected: liveRoomCtr.changeQn,
-                ),
-              ),
-            tvMenuAction(
-              plPlayerController.enableShowLiveDanmaku.value ? '关闭弹幕' : '开启弹幕',
-              _toggleDanmaku,
-            ),
-            tvMenuAction('弹幕设置', () => showSetDanmaku(isLive: true)),
-            tvMenuAction('屏蔽', _block),
-            tvMenuAction(
-              '画面比例',
-              () => showTvChoices<VideoFitType>(
+          more: (_) {
+            final header = liveRoomCtr.headerKey.currentState;
+            return tvPlaybackOptions(
+              quality: liveRoomCtr.acceptQnList.isEmpty
+                  ? null
+                  : () => showTvChoices<int>(
+                      context,
+                      options: {
+                        for (final qn in liveRoomCtr.acceptQnList)
+                          qn.code: qn.desc,
+                      },
+                      selected: liveRoomCtr.currentQn,
+                      onSelected: liveRoomCtr.changeQn,
+                    ),
+              fit: () => showTvChoices<VideoFitType>(
                 context,
                 options: {for (final fit in VideoFitType.values) fit: fit.desc},
                 selected: plPlayerController.videoFit.value,
                 onSelected: plPlayerController.toggleVideoFit,
               ),
-            ),
-            if (isFullScreen && plPlayerController.showFsScreenshotBtn)
-              tvMenuAction('截图', plPlayerController.takeScreenshot),
-            if (isFullScreen && plPlayerController.showFsLockBtn)
-              tvMenuAction('锁定', () => plPlayerController.onLockControl(true)),
-            if (liveRoomCtr.headerKey.currentState
-                case final LiveHeaderControlState header)
-              ...header.tvMenuEntries(),
-          ],
+              route: header is LiveHeaderControlState ? header.tvRoute : null,
+            );
+          },
         ),
       );
     }

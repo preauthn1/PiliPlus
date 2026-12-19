@@ -51,18 +51,6 @@ class AppBarAni extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tv = TvNavigation.enabledOf(context);
-    // Do not inset the whole player surface on TV. The old overscan padding
-    // created a black frame around the full-screen video and its OSD.
-    final inset = EdgeInsets.zero;
-    final content = inset == EdgeInsets.zero
-        ? child
-        : Padding(
-            padding: inset.copyWith(
-              top: isTop ? inset.top : 0,
-              bottom: isTop ? 0 : inset.bottom,
-            ),
-            child: child,
-          );
     final bar = SlideTransition(
       position: controller.drive(isTop ? _topPos : _bottomPos),
       child: DecoratedBox(
@@ -70,11 +58,11 @@ class AppBarAni extends StatelessWidget {
           gradient: isTop ? _topDecoration : _bottomDecoration,
         ),
         child: removeSafeArea
-            ? content
+            ? child
             : ViewSafeArea(
                 left: isFullScreen,
                 right: isFullScreen,
-                child: content,
+                child: child,
               ),
       ),
     );

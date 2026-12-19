@@ -927,106 +927,64 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         ),
         episodes: episodes,
         fullscreen: progressWidget(.fullscreen),
-        more: (_) => [
-          if (episodes != null) ...[
-            tvMenuAction('上一集', () {
-              if (!introController.prevPlay()) SmartDialog.showToast('已经是第一集了');
-            }),
-            tvMenuAction('下一集', () {
-              if (!introController.nextPlay()) {
-                SmartDialog.showToast('已经是最后一集了');
-              }
-            }),
-          ],
-          if (videoDetailController.subtitles.isNotEmpty)
-            tvMenuAction(
-              '字幕',
-              () => showTvChoices<int>(
-                context,
-                options: {
-                  0: '关闭字幕',
-                  for (final (i, sub)
-                      in videoDetailController.subtitles.indexed)
-                    i + 1: sub.lanDoc ?? sub.lan,
-                },
-                selected: videoDetailController.vttSubtitlesIndex.value,
-                onSelected: videoDetailController.setSubtitle,
-              ),
-            ),
-          tvMenuAction(
-            '倍速',
-            () => showTvChoices<double>(
-              context,
-              options: {
-                for (final speed in plPlayerController.speedList)
-                  speed: '${speed}X',
-              },
-              selected: plPlayerController.playbackSpeed,
-              onSelected: plPlayerController.setPlaybackSpeed,
-            ),
-          ),
-          if (plPlayerController.isAnim)
-            tvMenuAction(
-              '超分辨率',
-              () => showTvChoices<SuperResolutionType>(
-                context,
-                options: {
-                  for (final type in SuperResolutionType.values)
-                    type: type.label,
-                },
-                selected: plPlayerController.superResolutionType.value,
-                onSelected: plPlayerController.setShader,
-              ),
-            ),
-          tvMenuAction(
-            '画面比例',
-            () => showTvChoices<VideoFitType>(
+        more: (_) {
+          final current = videoDetailController.headerCtrKey.currentState;
+          final header = current is HeaderControlState ? current : null;
+          return tvPlaybackOptions(
+            previous: episodes == null
+                ? null
+                : () {
+                    if (!introController.prevPlay()) {
+                      SmartDialog.showToast('已经是第一集了');
+                    }
+                  },
+            next: episodes == null
+                ? null
+                : () {
+                    if (!introController.nextPlay()) {
+                      SmartDialog.showToast('已经是最后一集了');
+                    }
+                  },
+            subtitles: videoDetailController.subtitles.isEmpty
+                ? null
+                : () => showTvChoices<int>(
+                    context,
+                    options: {
+                      0: '关闭字幕',
+                      for (final (i, sub)
+                          in videoDetailController.subtitles.indexed)
+                        i + 1: sub.lanDoc ?? sub.lan,
+                    },
+                    selected: videoDetailController.vttSubtitlesIndex.value,
+                    onSelected: videoDetailController.setSubtitle,
+                  ),
+            quality: header?.tvVideoQuality,
+            audio: header?.tvAudioQuality,
+            speed: plPlayerController.speedList.isEmpty
+                ? null
+                : () => showTvChoices<double>(
+                    context,
+                    options: {
+                      for (final speed in plPlayerController.speedList)
+                        speed: '${speed}X',
+                    },
+                    selected: plPlayerController.playbackSpeed,
+                    onSelected: plPlayerController.setPlaybackSpeed,
+                  ),
+            fit: () => showTvChoices<VideoFitType>(
               context,
               options: {for (final fit in VideoFitType.values) fit: fit.desc},
               selected: plPlayerController.videoFit.value,
               onSelected: plPlayerController.toggleVideoFit,
             ),
-          ),
-          if (videoDetailController.languages.value case final langs?
-              when isNotFileSource && langs.isNotEmpty)
-            tvMenuAction(
-              '翻译',
-              () => showTvChoices<String>(
-                context,
-                options: {
-                  '': '关闭翻译',
-                  for (final lang in langs)
-                    if (lang.lang != null) lang.lang!: lang.title ?? lang.lang!,
-                },
-                selected: videoDetailController.currLang.value,
-                onSelected: videoDetailController.setLanguage,
-              ),
-            ),
-          if (plPlayerController.showDmChart &&
-              videoDetailController.dmTrend.value?.dataOrNull?.isNotEmpty ==
-                  true)
-            tvMenuAction(
-              '高能进度条',
-              videoDetailController.showDmTrendChart.toggle,
-            ),
-          if (plPlayerController.showViewPoints &&
-              videoDetailController.viewPointList.isNotEmpty) ...[
-            tvMenuAction('分段信息', () => widget.showViewPoints?.call()),
-            tvMenuAction('切换分段标记', videoDetailController.showVP.toggle),
-          ],
-          if (isFullScreen && plPlayerController.showFsScreenshotBtn) ...[
-            tvMenuAction('截图', plPlayerController.takeScreenshot),
-            if (Platform.isAndroid &&
-                isNotFileSource &&
-                videoDetailController.data.dash?.video?.isNotEmpty == true)
-              tvMenuAction('截取动图', screenshotWebp),
-          ],
-          if (isFullScreen && plPlayerController.showFsLockBtn)
-            tvMenuAction('锁定', () => plPlayerController.onLockControl(true)),
-          if (videoDetailController.headerCtrKey.currentState
-              case final HeaderControlState header)
-            ...header.tvMenuEntries(),
-        ],
+            segments:
+                plPlayerController.showViewPoints &&
+                    videoDetailController.viewPointList.isNotEmpty
+                ? widget.showViewPoints
+                : null,
+            settings: () => Get.toNamed('/setting'),
+          );
+        },
       );
     }
 
@@ -2564,10 +2522,9 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 ),
                 onTap: () => HeaderControl.reportLiveDanmaku(
                   Get.context!,
-                  roomId:
-                      (this.widget.bottomControl as live_bottom.BottomControl)
-                          .liveRoomCtr
-                          .roomId,
+                  roomId: (widget.bottomControl as live_bottom.BottomControl)
+                      .liveRoomCtr
+                      .roomId,
                   msg: item.content.text,
                   extra: extra,
                 ),

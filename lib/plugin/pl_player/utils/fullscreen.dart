@@ -33,6 +33,14 @@ Future<void> exitDesktopFullScreen() async {
 }
 
 List<DeviceOrientation>? _lastOrientation;
+
+/// Release a phone preference only when one was applied before TV detection.
+Future<void>? releasePhoneOrientation() {
+  if (_lastOrientation == null) return null;
+  _lastOrientation = null;
+  return SystemChrome.setPreferredOrientations(const []);
+}
+
 Future<void>? _setPreferredOrientations(List<DeviceOrientation> orientations) {
   // Android TV must not receive any orientation request. Even a landscape
   // request can put Android 12+ into compatibility/letterbox mode when the

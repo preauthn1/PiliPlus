@@ -68,39 +68,59 @@ class LiveHeaderControlState extends State<LiveHeaderControl>
   @override
   bool get isPortrait => widget.isPortrait;
 
-  List<PopupMenuEntry<void>> tvMenuEntries() => [
-    tvMenuAction('发弹幕', widget.onSendDanmaku),
-    tvMenuAction(plPlayerController.onlyPlayAudio.value ? '恢复视频' : '仅播放音频', () {
-      plPlayerController.onlyPlayAudio.toggle();
-      widget.onPlayAudio();
-    }),
-    tvMenuAction(
-      plPlayerController.continuePlayInBackground.value ? '关闭后台播放' : '后台播放',
-      plPlayerController.setContinuePlayInBackground,
-    ),
-    tvMenuAction(
-      '定时关闭',
-      () => shutdownTimerService.showScheduleExitDialog(
-        context,
-        isFullScreen: isFullScreen,
-        isLive: true,
-      ),
-    ),
-    if (Platform.isAndroid && AndroidHelper.isPipAvailable)
-      tvMenuAction('画中画', plPlayerController.enterPip),
-    if (plPlayerController.videoPlayerController case final player?) ...[
-      tvMenuAction('切换路线', _showLiveStreamDialog),
-      tvMenuAction(
-        '播放信息',
-        () => HeaderControlState.showPlayerInfo(context, player: player),
-      ),
-      tvMenuAction(
-        '播放器音量',
-        () =>
-            showPlayerVolumeDialog(context, () {}, onChanged: player.setVolume),
-      ),
-    ],
-  ];
+  VoidCallback? get tvRoute {
+    final room = widget.liveController;
+    if (!room.isLoaded.value || room.videoUrl == null) return null;
+    final source = room.stream;
+    final routes = <(int, int, int, int), String>{
+      for (final (si, stream) in source.indexed)
+        for (final (fi, format) in stream.format.indexed)
+          for (final (ci, codec) in format.codec.indexed)
+            for (final ui in Iterable<int>.generate(codec.urlInfo.length))
+              (
+                si,
+                fi,
+                ci,
+                ui,
+              ): '${stream.protocolName ?? ''} ${format.formatName ?? ''} ${codec.codecName ?? ''} · 线路 ${ui + 1}',
+    };
+    if (routes.length < 2) return null;
+    final current = (
+      room.streamIndex,
+      room.formatIndex,
+      room.codecIndex,
+      room.liveUrlIndex,
+    );
+    return () => showTvChoices(
+      context,
+      options: routes,
+      selected: current,
+      onSelected: (route) {
+        if (!mounted || route == current || !identical(source, room.stream)) {
+          return;
+        }
+        final (si, fi, ci, ui) = route;
+        room.initLiveUrl(
+          streamIndex: si,
+          formatIndex: fi,
+          codecIndex: ci,
+          liveUrlIndex: ui,
+        );
+        final stream = source[si];
+        final format = stream.format[fi];
+        final codec = format.codec[ci];
+        if (stream.protocolName != null &&
+            format.formatName != null &&
+            codec.codecName != null) {
+          GStorage.setting.put(SettingBoxKey.liveStream, [
+            stream.protocolName!,
+            format.formatName!,
+            codec.codecName!,
+          ]);
+        }
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

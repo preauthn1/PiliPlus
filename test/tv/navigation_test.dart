@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 Future<void> mount(WidgetTester tester, Widget body) async {
   await tester.pumpWidget(
     MaterialApp(
+      navigatorObservers: [tvRouteObserver],
       builder: (context, child) => TvNavigation(child: child!),
       home: Scaffold(body: body),
     ),
@@ -173,12 +174,14 @@ void main() {
     await t.sendKeyEvent(LogicalKeyboardKey.select);
     await t.pumpAndSettle();
     expect(second.hasPrimaryFocus, isTrue);
+    expect(TvNavigation.focusRingVisibleOf(second.context!), isTrue);
     second.unfocus();
     await t.pumpAndSettle();
     expect(second.hasPrimaryFocus, isTrue);
     await t.sendKeyEvent(LogicalKeyboardKey.enter);
     await t.pumpAndSettle();
     expect(first.hasPrimaryFocus, isTrue);
+    expect(TvNavigation.focusRingVisibleOf(first.context!), isTrue);
   });
 
   testWidgets('skips unlaid and removed nodes before traversal', (t) async {
@@ -246,5 +249,28 @@ void main() {
     await t.pumpAndSettle();
     expect(PlatformUtils.isTV, isTrue);
     expect(focus.hasPrimaryFocus, isTrue);
+  });
+  testWidgets('only TV suppresses Material ink and restores the owner', (
+    t,
+  ) async {
+    final manager = FocusManager.instance;
+    final previous = manager.highlightStrategy;
+    addTearDown(() => manager.highlightStrategy = previous);
+    manager.highlightStrategy = FocusHighlightStrategy.alwaysTraditional;
+    PlatformUtils.tvMode.value = false;
+    await mount(t, TextButton(onPressed: () {}, child: const Text('内容')));
+    expect(manager.highlightStrategy, FocusHighlightStrategy.alwaysTraditional);
+    PlatformUtils.tvMode.value = true;
+    await t.pumpAndSettle();
+    expect(manager.highlightMode, FocusHighlightMode.touch);
+    await t.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    expect(manager.highlightMode, FocusHighlightMode.touch);
+    PlatformUtils.tvMode.value = false;
+    await t.pumpAndSettle();
+    expect(manager.highlightStrategy, FocusHighlightStrategy.alwaysTraditional);
+    PlatformUtils.tvMode.value = true;
+    await t.pumpAndSettle();
+    await t.pumpWidget(const SizedBox());
+    expect(manager.highlightStrategy, FocusHighlightStrategy.alwaysTraditional);
   });
 }

@@ -302,50 +302,12 @@ class MyApp extends StatelessWidget {
   }
 
   static Widget _builder(BuildContext context, Widget? child) {
-    final uiScale = PlatformUtils.isTV ? 1.0 : Pref.uiScale;
-    final mediaQuery = MediaQuery.of(context);
-    final isTv = PlatformUtils.isTV;
-    final textScaler = TextScaler.linear(Pref.defaultTextScale);
-    if (Platform.isAndroid) child = TvNavigation(child: child!);
-    // TV keeps the platform-provided viewport size unchanged. Replacing
-    // MediaQuery.size with a scaled size creates a centered, black-framed
-    // render surface even when the Android window itself is full screen.
-    if (isTv) {
-      child = MediaQuery(
-        data: mediaQuery.copyWith(
-          textScaler: textScaler,
-          padding: EdgeInsets.zero,
-          viewPadding: EdgeInsets.zero,
-          viewInsets: EdgeInsets.zero,
-        ),
-        child: child!,
-      );
-    } else if (uiScale != 1.0) {
-      child = MediaQuery(
-        data: mediaQuery.copyWith(
-          textScaler: textScaler,
-          size: mediaQuery.size / uiScale,
-          padding: isTv
-              ? EdgeInsets.zero
-              : tmpPadding ?? mediaQuery.padding / uiScale,
-          viewInsets: mediaQuery.viewInsets / uiScale,
-          viewPadding: isTv
-              ? EdgeInsets.zero
-              : tmpPadding ?? mediaQuery.viewPadding / uiScale,
-          devicePixelRatio: mediaQuery.devicePixelRatio * uiScale,
-        ),
-        child: child!,
-      );
-    } else {
-      child = MediaQuery(
-        data: mediaQuery.copyWith(
-          textScaler: textScaler,
-          padding: isTv ? EdgeInsets.zero : tmpPadding,
-          viewPadding: isTv ? EdgeInsets.zero : tmpPadding,
-        ),
-        child: child!,
-      );
-    }
+    child = AppViewport(
+      uiScale: Pref.uiScale,
+      textScaler: TextScaler.linear(Pref.defaultTextScale),
+      padding: tmpPadding,
+      child: Platform.isAndroid ? TvNavigation(child: child!) : child!,
+    );
     if (PlatformUtils.isDesktop || Platform.isAndroid) {
       return BackDetector(
         onBack: _onBack,

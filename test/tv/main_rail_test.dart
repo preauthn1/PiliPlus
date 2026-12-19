@@ -17,6 +17,7 @@ import 'package:PiliPlus/pages/main/view.dart';
 import 'package:PiliPlus/pages/mine/view.dart';
 import 'package:PiliPlus/pages/search/view.dart';
 import 'package:PiliPlus/pages/search/controller.dart';
+import 'package:PiliPlus/models/common/setting_type.dart';
 import 'package:PiliPlus/pages/setting/view.dart';
 import 'package:PiliPlus/services/account_service.dart';
 import 'package:PiliPlus/utils/path_utils.dart';
@@ -35,6 +36,7 @@ void main() {
     storage = await Directory.systemTemp.createTemp('piliplus-tv-test');
     appSupportDirPath = storage.path;
     tmpDirPath = storage.path;
+    downloadPath = storage.path;
     await GStorage.init();
     await GStorage.setting.putAll({
       SettingBoxKey.showTrayIcon: false,
@@ -45,7 +47,7 @@ void main() {
     });
   });
   tearDownAll(() async {
-    await GStorage.close();
+    if (GStorage.setting.isOpen) await GStorage.close();
     await storage.delete(recursive: true);
     Get.reset();
   });
@@ -83,6 +85,7 @@ void main() {
         }
       }
 
+      addTearDown(Get.reset);
       await settlePage();
       for (final (size, ratio) in [
         (const Size(960, 540), 2.0),
@@ -94,8 +97,18 @@ void main() {
         await settlePage();
         expect(t.takeException(), isNull, reason: '$size @ $ratio');
         final rail = find.byType(NavigationRail);
-        for (final index in [1, 2, 0]) {
-          final destination = NavigationBarType.values[index];
+        const destinations = [NavigationBarType.home, NavigationBarType.mine];
+        expect(Get.find<MainController>().navigationBars, destinations);
+        expect(
+          find.descendant(of: rail, matching: find.text('动态')),
+          findsNothing,
+        );
+        expect(
+          find.descendant(of: rail, matching: find.byTooltip('搜索')),
+          findsOneWidget,
+        );
+        for (final index in [1, 0]) {
+          final destination = destinations[index];
           final label = find.descendant(
             of: rail,
             matching: find.text(destination.label),
@@ -104,7 +117,7 @@ void main() {
           final previous = index == 0 ? 1 : index - 1;
           final adjacent = find.descendant(
             of: rail,
-            matching: find.text(NavigationBarType.values[previous].label),
+            matching: find.text(destinations[previous].label),
           );
           Focus.of(t.element(adjacent)).requestFocus();
           await settlePage();
@@ -258,7 +271,9 @@ void libraryEntriesTests() {
         'trending is initialized at the first visible entry for TV mode $tv',
         (t) async {
           PlatformUtils.tvMode.value = tv;
-          await GStorage.setting.put(SettingBoxKey.enableHotKey, true);
+          await t.runAsync(
+            () => GStorage.setting.put(SettingBoxKey.enableHotKey, true),
+          );
           final counter = _Trending();
           Get.put<BaseSearchController>(counter);
           await t.pumpWidget(screen(const SearchPage()));
@@ -280,6 +295,10 @@ void libraryEntriesTests() {
     testWidgets('TV recent keyword submits through search controller', (
       t,
     ) async {
+      // This case exercises navigation, not asynchronous disk persistence.
+      await t.runAsync(
+        () => GStorage.setting.put(SettingBoxKey.recordSearchHistory, false),
+      );
       await t.pumpWidget(screen(const SearchPage()));
       await t.pumpAndSettle();
       expect(find.text('最近搜索'), findsOneWidget);
@@ -292,7 +311,9 @@ void libraryEntriesTests() {
     testWidgets(
       'TV numeric route input and empty history can expand and collapse',
       (t) async {
-        await GStorage.historyWord.delete('cacheList');
+        await t.runAsync(() async {
+          await GStorage.historyWord.delete('cacheList');
+        });
         await t.pumpWidget(screen(const SizedBox()));
         Get.toNamed('/search', parameters: {'text': '12345'});
         await t.pumpAndSettle();
@@ -318,7 +339,9 @@ void libraryEntriesTests() {
       'non-TV search keeps input autofocus and inline history controls',
       (t) async {
         PlatformUtils.tvMode.value = false;
-        await GStorage.setting.put(SettingBoxKey.searchSuggestion, true);
+        await t.runAsync(
+          () => GStorage.setting.put(SettingBoxKey.searchSuggestion, true),
+        );
         await t.pumpWidget(screen(const SearchPage()));
         await t.pumpAndSettle();
         expect(t.widget<TextField>(find.byType(TextField)).autofocus, isTrue);
@@ -399,7 +422,9 @@ void libraryEntriesTests() {
           await t.sendKeyEvent(LogicalKeyboardKey.contextMenu);
           await t.pumpAndSettle();
           expect(find.text('查看封面'), findsOneWidget);
-          expect(find.text(item.bvid!), findsOneWidget);
+          expect(find.text(item.bvid!), findsNothing);
+          expect(find.text('不感兴趣'), findsNothing);
+          expect(find.textContaining('访问：'), findsNothing);
         }
       });
     }
@@ -422,8 +447,49 @@ void libraryEntriesTests() {
         tvFocusBox(login)!.size.width,
         lessThan(t.getSize(find.byType(Scaffold)).width / 2),
       );
+      expect(find.text('稍后再看'), findsOneWidget);
+      expect(find.text('设置'), findsOneWidget);
+      await activate(
+        t,
+        find
+            .descendant(
+              of: find.byTooltip('更多个人操作'),
+              matching: find.byType(Icon),
+            )
+            .first,
+      );
+      expect(find.textContaining('主题'), findsOneWidget);
+      for (final label in ['评论记录', '动态', '关注', '粉丝', '登录其他账号']) {
+        expect(find.text(label), findsNothing);
+      }
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
       await activate(t, find.text('观看记录'));
       expect(Get.currentRoute, '/loginPage');
+    });
+
+    test('TV settings registry excludes comments and phone-only controls', () {
+      final labels = [
+        for (final type in [
+          SettingType.videoSetting,
+          SettingType.playSetting,
+          SettingType.extraSetting,
+          SettingType.styleSetting,
+        ])
+          for (final item in type.settings) item.title,
+      ];
+      expect(labels, contains('自动播放'));
+      expect(labels, contains('默认画质'));
+      expect(labels, contains('自动启用字幕'));
+      for (final title in [
+        '显示视频评论',
+        '界面缩放',
+        '记录评论',
+        '全屏 SC 大小',
+        '弹幕开关',
+      ]) {
+        expect(labels, isNot(contains(title)));
+      }
     });
 
     testWidgets(
@@ -431,7 +497,9 @@ void libraryEntriesTests() {
       (t) async {
         await t.pumpWidget(screen(const SettingPage()));
         await t.pumpAndSettle();
-        expect(find.text('音视频设置'), findsOneWidget);
+        for (final title in ['音视频设置', '播放器设置', '切换账号', '搜索设置']) {
+          expect(find.text(title), findsOneWidget);
+        }
         expect(find.text('隐私设置'), findsNothing);
         final header = find.text('高级设置');
         await t.ensureVisible(header);
@@ -440,6 +508,8 @@ void libraryEntriesTests() {
         await t.sendKeyEvent(LogicalKeyboardKey.select);
         await t.pumpAndSettle();
         expect(find.text('隐私设置'), findsOneWidget);
+        await activate(t, header);
+        expect(find.text('隐私设置'), findsNothing);
       },
     );
   });

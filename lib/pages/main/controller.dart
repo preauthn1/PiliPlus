@@ -14,6 +14,7 @@ import 'package:PiliPlus/services/account_service.dart';
 import 'package:PiliPlus/utils/extension/get_ext.dart';
 import 'package:PiliPlus/utils/extension/iterable_ext.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
+import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
@@ -58,7 +59,23 @@ class MainController extends GetxController
   final enableMYBar = Pref.enableMYBar;
   final floatingNavBar = Pref.floatingNavBar;
   final useSideBar = Pref.useSideBar;
-  final mainTabBarView = Pref.mainTabBarView;
+  bool mainTabBarView = Pref.mainTabBarView;
+
+  void useTvDestinations() {
+    if (identical(navigationBars, tvDestinations)) return;
+    final previous = controller;
+    final selected = navigationBars[selectedIndex.value];
+    final initial = selected == NavigationBarType.mine ? 1 : 0;
+    navigationBars = tvDestinations;
+    hasDyn = false;
+    hasHome = true;
+    _mineIndex = null;
+    mainTabBarView = false;
+    controller = PageController(initialPage: initial);
+    selectedIndex.value = initial;
+    WidgetsBinding.instance.addPostFrameCallback((_) => previous.dispose());
+  }
+
   late final optTabletNav = Pref.optTabletNav;
 
   late bool directExitOnBack = Pref.directExitOnBack;
@@ -165,7 +182,8 @@ class MainController extends GetxController
   }
 
   Future<void> queryUnreadMsg([bool isChangeType = false]) async {
-    if (!accountService.isLogin.value ||
+    if (PlatformUtils.isTV ||
+        !accountService.isLogin.value ||
         !hasHome ||
         msgUnReadTypes.isEmpty ||
         msgBadgeMode == DynamicBadgeMode.hidden) {
@@ -192,7 +210,7 @@ class MainController extends GetxController
   }
 
   void getUnreadDynamic() {
-    if (!accountService.isLogin.value || !hasDyn) {
+    if (PlatformUtils.isTV || !accountService.isLogin.value || !hasDyn) {
       return;
     }
     DynGrpc.dynRed().then((res) {
@@ -221,7 +239,17 @@ class MainController extends GetxController
     }
   }
 
+  static const tvDestinations = [
+    NavigationBarType.home,
+    NavigationBarType.mine,
+  ];
+
   void setNavBarConfig() {
+    if (PlatformUtils.isTV) {
+      this.navigationBars = tvDestinations;
+      selectedIndex.value = 0;
+      return;
+    }
     List<int>? navBarSort =
         (GStorage.setting.get(SettingBoxKey.navBarSort) as List?)?.fromCast();
     late final List<NavigationBarType> navigationBars;

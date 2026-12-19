@@ -148,11 +148,12 @@ class VideoDetailController extends GetxController
   // 预设的解码格式
   late List<VideoDecodeFormatType> preferCodecs = Pref.preferCodecs;
 
-  bool get showReply => isFileSource
-      ? false
-      : isUgc
-      ? plPlayerController.showVideoReply
-      : plPlayerController.showBangumiReply;
+  bool get showReply {
+    if (PlatformUtils.isTV || isFileSource) return false;
+    return isUgc
+        ? plPlayerController.showVideoReply
+        : plPlayerController.showBangumiReply;
+  }
 
   bool get showRelatedVideo =>
       isFileSource ? false : plPlayerController.showRelatedVideo;
@@ -384,7 +385,7 @@ class VideoDetailController extends GetxController
     tabCtr = TabController(
       length: 2,
       vsync: this,
-      initialIndex: Pref.defaultShowComment ? 1 : 0,
+      initialIndex: !PlatformUtils.isTV && Pref.defaultShowComment ? 1 : 0,
     );
   }
 
@@ -518,7 +519,9 @@ class VideoDetailController extends GetxController
   bool get horizontalScreen => plPlayerController.horizontalScreen;
 
   bool get showVideoSheet =>
-      PlatformUtils.isTV || (!horizontalScreen && !isPortrait) || plPlayerController.isDesktopPip;
+      PlatformUtils.isTV ||
+      (!horizontalScreen && !isPortrait) ||
+      plPlayerController.isDesktopPip;
 
   @override
   late final RxString videoLabel = ''.obs;
@@ -563,10 +566,12 @@ class VideoDetailController extends GetxController
               }
             },
             child: SearchText(
-              onLongPress: PlatformUtils.isTV ? (_) {
-                final index = listData.indexOf(item);
-                if (index >= 0) onRemoveItem(index, item);
-              } : null,
+              onLongPress: PlatformUtils.isTV
+                  ? (_) {
+                      final index = listData.indexOf(item);
+                      if (index >= 0) onRemoveItem(index, item);
+                    }
+                  : null,
               bgColor: theme.colorScheme.secondaryContainer.withValues(
                 alpha: 0.8,
               ),
@@ -769,7 +774,9 @@ class VideoDetailController extends GetxController
         _queryPlayInfo();
       }
 
-      if (plPlayerController.showDmChart && dmTrend.value == null) {
+      if (!PlatformUtils.isTV &&
+          plPlayerController.showDmChart &&
+          dmTrend.value == null) {
         _getDmTrend();
       }
     }

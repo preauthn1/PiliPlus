@@ -2,6 +2,7 @@ import 'dart:async' show scheduleMicrotask;
 import 'dart:collection' show Queue;
 import 'dart:ui' show PointerDataPacket;
 
+import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:flutter/gestures.dart' show PointerEventConverter;
 import 'package:flutter/rendering.dart' show RenderView, ViewConfiguration;
 import 'package:flutter/widgets.dart';
@@ -33,6 +34,11 @@ class ScaledWidgetsFlutterBinding extends WidgetsFlutterBinding {
   ///
   static WidgetsBinding ensureInitialized({double scaleFactor = 1.0}) =>
       _binding ??= ScaledWidgetsFlutterBinding._(scaleFactor: scaleFactor);
+
+  /// Resets the render scale when a physical remote enables TV mode after boot.
+  static void setScaleFactorIfInitialized(double scaleFactor) {
+    _binding?.scaleFactor = scaleFactor;
+  }
 
   /// Override the method from [RendererBinding.createViewConfiguration] to
   /// change what size or device pixel ratio the [RenderView] will use.
@@ -117,4 +123,45 @@ class ScaledWidgetsFlutterBinding extends WidgetsFlutterBinding {
       handlePointerEvent(_pendingPointerEvents.removeFirst());
     }
   }
+}
+
+/// The Navigator stays mounted when a remote is detected after phone startup.
+class AppViewport extends StatelessWidget {
+  const AppViewport({
+    super.key,
+    required this.uiScale,
+    required this.textScaler,
+    this.padding,
+    required this.child,
+  });
+  final double uiScale;
+  final TextScaler textScaler;
+  final EdgeInsets? padding;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: PlatformUtils.tvMode,
+    child: child,
+    builder: (context, tv, child) {
+      final media = MediaQuery.of(context);
+      final data = tv
+          ? media.copyWith(textScaler: textScaler)
+          : uiScale == 1.0
+          ? media.copyWith(
+              textScaler: textScaler,
+              padding: padding,
+              viewPadding: padding,
+            )
+          : media.copyWith(
+              textScaler: textScaler,
+              size: media.size / uiScale,
+              padding: padding ?? media.padding / uiScale,
+              viewInsets: media.viewInsets / uiScale,
+              viewPadding: padding ?? media.viewPadding / uiScale,
+              devicePixelRatio: media.devicePixelRatio * uiScale,
+            );
+      return MediaQuery(data: data, child: child!);
+    },
+  );
 }

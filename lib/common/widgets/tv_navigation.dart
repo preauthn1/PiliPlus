@@ -1,5 +1,7 @@
 import 'dart:ui' show KeyEventDeviceType;
 
+import 'package:PiliPlus/common/widgets/scale_app.dart';
+import 'package:PiliPlus/plugin/pl_player/utils/fullscreen.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -153,17 +155,8 @@ class _RailTraversal extends _TvTraversal {
 }
 
 class TvRouteObserver extends NavigatorObserver with ChangeNotifier {
-  // A dialog over playback must leave the video at the same size.
-  bool playerPage = false;
-  final _underPopup = Expando<bool>();
   @override
   void didChangeTop(Route<dynamic> topRoute, Route<dynamic>? previousTopRoute) {
-    if (topRoute is PageRoute) {
-      final path = topRoute.settings.name?.split('?').first;
-      playerPage = path == '/videoV' || path == '/liveRoom';
-    } else {
-      playerPage = _underPopup[topRoute] ??= playerPage;
-    }
     notifyListeners();
   }
 }
@@ -178,6 +171,14 @@ class TvNavigation extends StatefulWidget {
       context.dependOnInheritedWidgetOfExactType<_TvMode>()?.enabled ??
       PlatformUtils.isTV;
 
+  @visibleForTesting
+  static bool focusRingVisibleOf(BuildContext context) =>
+      PlatformUtils.isTV &&
+      (context
+              .findAncestorStateOfType<_TvNavigationState>()
+              ?._focusRingVisible ??
+          false);
+
   @override
   State<TvNavigation> createState() => _TvNavigationState();
 }
@@ -185,37 +186,26 @@ class TvNavigation extends StatefulWidget {
 class _TvNavigationState extends State<TvNavigation> {
   final policy = _TvTraversal();
   final repaint = ValueNotifier(0);
+  bool _focusRingVisible = true;
   Duration? lastDirection;
   int generation = 0;
 
   @override
   void initState() {
     super.initState();
+    _syncHighlight();
     FocusManager.instance
       ..addEarlyKeyEventHandler(_key)
       ..addListener(_recover);
     PlatformUtils.tvMode.addListener(_modeChanged);
     tvRouteObserver.addListener(_routeChanged);
-    if (PlatformUtils.isTV) {
-      _limitCache();
-      // TV detection normally completes before this widget is mounted. Do not
-      // rely on tvMode's listener in that case: the listener only fires on a
-      // false -> true transition, while a cold TV launch already starts true.
-      SystemChrome.setPreferredOrientations(const [
-        DeviceOrientation.landscapeLeft,
-      ]);
-    }
+    if (PlatformUtils.isTV) _limitCache();
     _recover();
   }
 
-  bool _playerPage = false;
   void _routeChanged() {
+    _focusRingVisible = true;
     _recover();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _playerPage != tvRouteObserver.playerPage) {
-        setState(() => _playerPage = tvRouteObserver.playerPage);
-      }
-    });
   }
 
   void _limitCache() {
@@ -224,13 +214,40 @@ class _TvNavigationState extends State<TvNavigation> {
     if (cache.maximumSizeBytes > (64 << 20)) cache.maximumSizeBytes = 64 << 20;
   }
 
+  FocusHighlightStrategy? _previousHighlight;
+
+  void _restoreHighlight() {
+    final previous = _previousHighlight;
+    if (previous == null) return;
+    _previousHighlight = null;
+    if (FocusManager.instance.highlightStrategy ==
+        FocusHighlightStrategy.alwaysTouch) {
+      FocusManager.instance.highlightStrategy = previous;
+    }
+  }
+
+  void _syncHighlight() {
+    if (!PlatformUtils.isTV) {
+      _restoreHighlight();
+      return;
+    }
+    // Suppress Material's focus ink, not keyboard traversal or the TV painter.
+    final manager = FocusManager.instance;
+    _previousHighlight ??= manager.highlightStrategy;
+    manager.highlightStrategy = FocusHighlightStrategy.alwaysTouch;
+  }
+
   void _modeChanged() {
     if (PlatformUtils.isTV) {
-      _limitCache();
-      SystemChrome.setPreferredOrientations(const [
-        DeviceOrientation.landscapeLeft,
-      ]);
+      // A non-TV cold start may have applied portrait/UI-scale preferences.
+      // Clear both constraints when a real remote enables TV later.
+      ScaledWidgetsFlutterBinding.setScaleFactorIfInitialized(1.0);
+      releasePhoneOrientation();
+      hideSystemBar();
     }
+    _syncHighlight();
+    _focusRingVisible = true;
+    if (PlatformUtils.isTV) _limitCache();
     setState(() {});
     _recover();
   }
@@ -250,8 +267,17 @@ class _TvNavigationState extends State<TvNavigation> {
             key == LogicalKeyboardKey.gameButtonA) &&
         defaultTargetPlatform == TargetPlatform.android) {
       PlatformUtils.tvMode.value = true;
+      // Do not activate the old touch layout while switching to TV.
+      return .handled;
     }
     if (!PlatformUtils.isTV) return .ignored;
+    if (event is KeyDownEvent && !event.synthesized) {
+      final visible = direction;
+      if (_focusRingVisible != visible) {
+        _focusRingVisible = visible;
+        repaint.value++;
+      }
+    }
     if (event is KeyRepeatEvent) {
       if (activate ||
           (lastDirection != null &&
@@ -303,6 +329,7 @@ class _TvNavigationState extends State<TvNavigation> {
 
   @override
   void dispose() {
+    _restoreHighlight();
     tvRouteObserver.removeListener(_routeChanged);
     PlatformUtils.tvMode.removeListener(_modeChanged);
     FocusManager.instance
@@ -315,10 +342,6 @@ class _TvNavigationState extends State<TvNavigation> {
   @override
   Widget build(BuildContext context) {
     final enabled = TvNavigation.enabledOf(context);
-    // Player pages own their layout (the details pane and the full-screen
-    // surface apply their own safe margins). The outer shell must not add a
-    // second inset while the route observer is still settling after a push.
-    final playerPage = tvRouteObserver.playerPage;
     return _TvMode(
       enabled: enabled,
       child: FocusTraversalGroup(
@@ -329,11 +352,10 @@ class _TvNavigationState extends State<TvNavigation> {
             return false;
           },
           child: CustomPaint(
-            foregroundPainter: enabled ? _FocusRing(context, repaint) : null,
-            child: TvViewport(
-              edgeToEdge: _playerPage || playerPage,
-              child: widget.child,
-            ),
+            foregroundPainter: enabled
+                ? _FocusRing(context, repaint, () => _focusRingVisible)
+                : null,
+            child: TvViewport(child: widget.child),
           ),
         ),
       ),
@@ -341,40 +363,23 @@ class _TvNavigationState extends State<TvNavigation> {
   }
 }
 
-/// Overscan is applied physically so pages that ignore MediaQuery.padding
-/// still keep their buttons within the visible picture.
+/// Only controls own safe margins. Keep the display geometry and IME intact.
 class TvViewport extends StatelessWidget {
-  const TvViewport({super.key, this.edgeToEdge = false, required this.child});
-  final bool edgeToEdge;
-
-  static EdgeInsets overscan(Size size) => EdgeInsets.symmetric(
-    horizontal: size.width * 0.035,
-    vertical: size.height * 0.035,
-  );
+  const TvViewport({super.key, required this.child});
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final enabled = TvNavigation.enabledOf(context);
     final media = MediaQuery.of(context);
-    // Do not physically inset the TV root. A root padding here letterboxes
-    // every route (not only the player) and produces the user's full-app black
-    // frame. Individual controls/pages must own any safe-area margin.
-    final inset = EdgeInsets.zero;
-    return Padding(
-      padding: inset,
-      child: MediaQuery(
-        data: !enabled
-            ? media
-            : media.copyWith(
-                textScaler: _TvTextScaler(media.textScaler),
-                size: Size(
-                  media.size.width - inset.horizontal,
-                  media.size.height - inset.vertical,
-                ),
-              ),
-        child: child,
-      ),
+    return MediaQuery(
+      data: TvNavigation.enabledOf(context)
+          ? media.copyWith(
+              padding: EdgeInsets.zero,
+              viewPadding: EdgeInsets.zero,
+              textScaler: _TvTextScaler(media.textScaler),
+            )
+          : media,
+      child: child,
     );
   }
 }
@@ -407,11 +412,14 @@ class TvPlayerFocusNode extends FocusNode {
 }
 
 class _FocusRing extends CustomPainter {
-  _FocusRing(this.context, Listenable repaint) : super(repaint: repaint);
+  _FocusRing(this.context, Listenable repaint, this.visible)
+    : super(repaint: repaint);
   final BuildContext context;
+  final bool Function() visible;
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (!visible()) return;
     final focus = FocusManager.instance.primaryFocus;
     if (focus is TvPlayerFocusNode && focus.fullScreen) return;
     final box = tvFocusBox(focus);

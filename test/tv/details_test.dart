@@ -5,6 +5,8 @@ import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart'
 import 'package:PiliPlus/common/widgets/refresh_layout.dart';
 import 'package:PiliPlus/common/widgets/tv_actions.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
+import 'package:PiliPlus/common/widgets/tv_popup_menu.dart';
+import 'package:PiliPlus/pages/video/widgets/tv_playback_layout.dart';
 import 'package:PiliPlus/common/widgets/tv_navigation.dart';
 import 'package:PiliPlus/common/widgets/video_card/video_card_v.dart';
 import 'package:PiliPlus/models/model_rec_video_item.dart';
@@ -50,7 +52,10 @@ void main() {
       );
       await t.pumpAndSettle();
       final context = t.element(find.byKey(key));
-      expect(t.getTopLeft(find.byKey(key)).dx, greaterThan(0));
+      expect(
+        t.getRect(find.byKey(key)),
+        Offset.zero & (t.view.physicalSize / t.view.devicePixelRatio),
+      );
       expect(
         MediaQuery.textScalerOf(context).scale(11),
         greaterThanOrEqualTo(14),
@@ -318,4 +323,82 @@ void main() {
     await t.pumpWidget(const SizedBox());
     Get.reset();
   });
+  for (final kind in ['live', 'single', 'series']) {
+    testWidgets('$kind details have one More and focus playback first', (
+      t,
+    ) async {
+      t.view.physicalSize = const Size(1920, 1080);
+      t.view.devicePixelRatio = 2;
+      addTearDown(t.view.resetPhysicalSize);
+      addTearDown(t.view.resetDevicePixelRatio);
+      final live = kind == 'live';
+      final series = kind == 'series';
+      final events = <String>[];
+      await t.pumpWidget(
+        MaterialApp(
+          navigatorObservers: [tvRouteObserver],
+          builder: (_, child) => TvNavigation(child: child!),
+          home: TvPlaybackLayout(
+            fullScreen: false,
+            player: (w, h) => SizedBox(width: w, height: h),
+            details: (_) => TvWatchDetails(
+              live: live,
+              title: '长标题' * 30,
+              owner: '作者',
+              onPlay: () => events.add('play'),
+              fullscreen: live,
+              episodes: series
+                  ? OutlinedButton(
+                      onPressed: () => events.add('episodes'),
+                      child: const Text('选集'),
+                    )
+                  : null,
+              onRefresh: live ? () => events.add('refresh') : null,
+              onLater: live ? null : () => events.add('later'),
+              onBack: () => events.add('back'),
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.byType(TvPopupMenuButton<void>), findsOneWidget);
+      expect(find.text('选集'), series ? findsOneWidget : findsNothing);
+      expect(
+        Focus.of(t.element(find.text(live ? '全屏播放' : '播放'))).hasPrimaryFocus,
+        isTrue,
+      );
+      Future<void> press(LogicalKeyboardKey key) async {
+        await t.sendKeyEvent(key);
+        await t.pumpAndSettle();
+      }
+
+      await press(LogicalKeyboardKey.select);
+      expect(events, ['play']);
+      await press(LogicalKeyboardKey.arrowRight);
+      if (series) {
+        await press(LogicalKeyboardKey.select);
+        expect(events.last, 'episodes');
+        await press(LogicalKeyboardKey.arrowRight);
+      }
+      await press(LogicalKeyboardKey.select);
+      expect(find.text(live ? '刷新直播' : '稍后再看'), findsOneWidget);
+      for (final label in [
+        '评论',
+        '评论记录',
+        '发弹幕',
+        '直播聊天',
+        '醒目留言',
+        '分享直播间',
+        '高能观众',
+        '举报',
+        '查看笔记',
+      ]) {
+        expect(find.text(label), findsNothing);
+      }
+      await press(LogicalKeyboardKey.select);
+      expect(events.last, live ? 'refresh' : 'later');
+      expect(find.byType(SimpleDialog), findsNothing);
+      expect(t.takeException(), isNull);
+    });
+  }
 }

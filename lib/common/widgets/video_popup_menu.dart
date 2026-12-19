@@ -53,8 +53,15 @@ class VideoPopupMenu extends StatelessWidget {
     );
   }
 
-  List<PopupMenuEntry<void>> buildEntries(BuildContext context) =>
-      [
+  List<PopupMenuEntry<void>> buildEntries(BuildContext context) {
+    if (TvNavigation.enabledOf(context)) {
+      return [
+        if (videoItem.bvid?.isNotEmpty == true && Accounts.main.isLogin)
+          tvMenuAction('稍后再看', () => UserHttp.toViewLater(bvid: videoItem.bvid)),
+        tvMenuAction(MineController.anonymity.value ? '退出无痕模式' : '进入无痕模式', MineController.onChangeAnonymity),
+      ];
+    }
+    return [
             if (videoItem.bvid?.isNotEmpty == true) ...[
               _VideoCustomAction(
                 videoItem.bvid!,
@@ -320,19 +327,11 @@ class VideoPopupMenu extends StatelessWidget {
                 children: [
                   e.icon,
                   const SizedBox(width: 6),
-                  if (TvNavigation.enabledOf(context))
-                    Flexible(
-                      child: Text(
-                        e.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    )
-                  else
-                    Text(e.title, style: const TextStyle(fontSize: 13)),
+                  Text(e.title, style: const TextStyle(fontSize: 13)),
                 ],
               ),
             ),
           )
           .toList();
+  }
 }

@@ -1229,7 +1229,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                   videoDetailCtr: videoDetailController,
                   heroTag: heroTag,
                 ),
-                danmuWidget: isPipMode && pipNoDanmaku
+                danmuWidget: PlatformUtils.isTV || (isPipMode && pipNoDanmaku)
                     ? null
                     : Obx(
                         () => PlDanmaku(
@@ -1280,7 +1280,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     } else {
       child = childWhenDisabledAlmostSquare;
     }
-    if (videoDetailController.plPlayerController.keyboardControl) {
+    if (!PlatformUtils.isTV &&
+        videoDetailController.plPlayerController.keyboardControl) {
       child = PlayerFocus(
         plPlayerController: videoDetailController.plPlayerController,
         introController: introController,
@@ -1371,93 +1372,36 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         : null;
     final title =
         data.title ?? pgc?.title ?? (ctr.args['title'] as String?) ?? '视频';
-    return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      children: [
-        Text(
-          title,
-          maxLines: 3,
-          overflow: TextOverflow.ellipsis,
-          style: theme.textTheme.titleLarge,
-        ),
-        if (data.owner?.name case final name?) Text(name),
-        if (data.argueInfo?.argueMsg case final msg? when msg.isNotEmpty)
-          Text(msg),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            FilledButton.icon(
-              onPressed: () {
-                if (!ctr.autoPlay) {
-                  handlePlay();
-                } else {
-                  ctr.plPlayerController.triggerFullScreen(status: true);
-                }
-              },
-              icon: Icon(ctr.autoPlay ? Icons.fullscreen : Icons.play_arrow),
-              label: Text(ctr.autoPlay ? '全屏播放' : '播放'),
-            ),
-            if (ctr.isUgc &&
-                !ctr.isFileSource &&
-                !ugcIntroController.status.value)
-              OutlinedButton(
-                onPressed: () {
-                  ugcIntroController.queryVideoIntro();
-                  if (ctr.videoUrl == null && !ctr.isQuerying) {
-                    ctr.queryVideoUrl();
-                  }
-                },
-                child: const Text('重新加载'),
-              ),
-            ?_tvEpisodeButton(),
-            TvPopupMenuButton<void>(
-              tooltip: '更多视频操作',
-              itemBuilder: (_) => [
-                if (!ctr.isFileSource) ...[
-                  PopupMenuItem(
-                    child: const Text('视频详情与互动'),
-                    onTap: () {
-                      _tvPanel(
-                        LayoutBuilder(
-                          builder: (_, bounds) => videoIntro(
-                            width: bounds.maxWidth,
-                            height: bounds.maxHeight,
-                            isHorizontal: false,
-                            needRelated: false,
-                            needCtr: false,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                  if (ctr.showReply)
-                    PopupMenuItem(
-                      onTap: () => _tvPanel(videoReplyPanel()),
-                      child: const Text('评论'),
-                    ),
-                  if (ctr.isUgc && ctr.showRelatedVideo)
-                    PopupMenuItem(
-                      onTap: () => _tvPanel(
-                        CustomScrollView(
-                          slivers: [RelatedVideoPanel(heroTag: heroTag)],
-                        ),
-                      ),
-                      child: const Text('相关视频'),
-                    ),
-                  PopupMenuItem(
-                    onTap: ctr.showShootDanmakuSheet,
-                    child: const Text('发弹幕'),
-                  ),
-                ],
-                ..._detailActions(context),
-                tvMenuAction('返回', Get.back),
-              ],
-            ),
-          ],
-        ),
-      ],
+    final online = !ctr.isFileSource;
+    return TvWatchDetails(
+      title: title,
+      owner: data.owner?.name,
+      notice: data.argueInfo?.argueMsg,
+      fullscreen: ctr.autoPlay,
+      onPlay: () {
+        if (ctr.autoPlay) {
+          ctr.plPlayerController.triggerFullScreen(status: true);
+        } else {
+          handlePlay();
+        }
+      },
+      episodes: _tvEpisodeButton(),
+      onRefresh: online && ctr.isUgc && !ugcIntroController.status.value
+          ? () {
+              ugcIntroController.queryVideoIntro();
+              if (ctr.videoUrl == null && !ctr.isQuerying) ctr.queryVideoUrl();
+            }
+          : null,
+      onLater: online ? introController.viewLater : null,
+      onFavorite: online
+          ? () => introController.showFavBottomSheet(context)
+          : null,
+      onRelated: online && ctr.isUgc && ctr.showRelatedVideo
+          ? () => _tvPanel(
+              CustomScrollView(slivers: [RelatedVideoPanel(heroTag: heroTag)]),
+            )
+          : null,
+      onBack: () => Navigator.maybePop(context),
     );
   });
 
