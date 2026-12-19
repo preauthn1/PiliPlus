@@ -20,6 +20,13 @@ TV 启动不指定方向、不开启手机界面缩放。若启动后才收到�
 - 详情与播放器测试使用生产组件和记录回调；验证菜单顺序、单焦点、选择字幕、全屏与弹窗的尺寸。使用测试画面代替原生视频纹理，不覆盖远端鉴权、媒体解码或实际清晰度切换。
 - `flutter analyze --no-pub` 检查 TV 组件、应用入口、相关业务页面、播放器和 `test/tv`，无诊断；补充 `TvInkWell.onTap` 嵌套回归后单独复查该测试文件，无诊断。
 
+## ARM64 成品核验
+
+- 核验对象：GitHub Actions 为源码 `69b591672` 构建的 `arm64-v8a`，版本 `2.1.0-69b591672`（`5218`）。CI 产物摘要匹配；用原有证书重签后，APK v2/v3 签名、对齐及非签名条目逐项内容比对通过。构建与签名信息见随包的 `BUILD_INFO.json`。
+- 用 `aapt dump badging` 和 `aapt2 dump xmltree` 检查签名后的 APK：`com.example.piliplus.MainActivity` 包含 `LEANBACK_LAUNCHER`，不要求触摸屏，`resizeableActivity=true`，未声明 `screenOrientation`。
+- 从合并清单的主题引用反查 `aapt2 dump resources`：`LaunchTheme`（`0x7f120114`）和 `NormalTheme`（`0x7f120128`）在 `sw600dp`、`television`、`sw600dp-v28`、`television-v28`、`television-v31` 中均为 `windowFullscreen=true`、`windowIsTranslucent=false`、`windowNoTitle=true`。这里列出的是成品中的配置，不按源码目录推断独立资源数量。
+- 对照 `8e3b666ba` 的 ARM64 包，上述窗口标志相同。本次还调整了启动和遥控器触发后的布局与缩放；仅凭清单与资源无法确认电视实际选中的主题、系统分配的窗口或屏幕四边。
+
 ## 真机验收（待执行）
 
 安装对应版本后，用受影响电视整屏截图对照首页、搜索、设置、点播、直播和弹窗；确认按键后高亮消失及恢复。记录电视型号、系统版本、显示分辨率与密度。用横竖片源分别核对播放器比例，实测扫码登录、收藏、选集、字幕、音轨、画质与直播换线，再用手机核对触控及评论。没有设备截图前，不能据自动化结果关闭整屏黑边问题。
